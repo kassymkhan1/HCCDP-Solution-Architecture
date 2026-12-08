@@ -1,36 +1,40 @@
 ---
 tags: [huawei, cloud, exam, chapter-12, automation, iac, rfs, terraform, hcl, visual-designer]
-source: "[[12. Automated Deployment.pdf]]"
+source: "12. Automated Deployment.pdf"
 ---
 
 # Chapter 12 — Automated Deployment
 
-> [!info] Источник
-> [[12. Automated Deployment.pdf]] (28 стр.)
+> [!NOTE]
+> **Источник**
+>
+> [12. Automated Deployment.pdf](<../Presentations/12. Automated Deployment.pdf>) (28 стр.)
 > Номера страниц ниже — страницы PDF (ссылки открывают нужный слайд).
 
-> [!abstract] Что нужно уметь после главы
+> [!NOTE]
+> **Что нужно уметь после главы**
+>
 > 1. Объяснить **предпосылки** автоматизированного развёртывания и **IaC**
 > 2. Знать возможности **RFS** (Resource Formation Service) и как он работает
 > 3. Знать **форматы шаблонов** (TF, TF.JSON, ZIP) и **ключевые поля** (provider, resource, data, variable/output/locals)
 > 4. Уметь создать **stack** через **Visual Designer** и через **TF-скрипт**
 
 ## Содержание
-1. [[#1. About Automated Deployment]] — стр. 5–8
-2. [[#2. About RFS]] — стр. 10–19
-   - [[#2.1 RFS — обзор]]
-   - [[#2.2 Форматы шаблонов]]
-   - [[#2.3 ⭐ Ключевые поля шаблона]]
-   - [[#2.4 Visual Designer]]
-3. [[#3. Automated Deployment Demo]] — стр. 21–24
-4. [[#Quiz]] · [[#Шпаргалка перед экзаменом]]
+1. [1. About Automated Deployment](#1-about-automated-deployment) — стр. 5–8
+2. [2. About RFS](#2-about-rfs) — стр. 10–19
+   - [2.1 RFS — обзор](#21-rfs--обзор)
+   - [2.2 Форматы шаблонов](#22-форматы-шаблонов)
+   - [2.3 ⭐ Ключевые поля шаблона](#23--ключевые-поля-шаблона)
+   - [2.4 Visual Designer](#24-visual-designer)
+3. [3. Automated Deployment Demo](#3-automated-deployment-demo) — стр. 21–24
+4. [Quiz](#quiz) · [Шпаргалка перед экзаменом](#шпаргалка-перед-экзаменом)
 
 ---
 
 ## 1. About Automated Deployment
 
 ### 1.1 Как разворачиваются облачные сервисы
-###### [[12. Automated Deployment.pdf#page=5|Стр. 5]]
+###### [Стр. 5](<../Presentations/12. Automated Deployment.pdf#page=5>)
 Все пути ведут к **API облачных сервисов**:
 - **Huawei Cloud console**
 - **Multi-language SDKs**
@@ -38,7 +42,7 @@ source: "[[12. Automated Deployment.pdf]]"
 - **Сторонние или собственные приложения**
 
 ### 1.2 Проблемы ручного развёртывания
-###### [[12. Automated Deployment.pdf#page=6|Стр. 6–7]]
+###### [Стр. 6–7](<../Presentations/12. Automated Deployment.pdf#page=6>)
 
 | Проблема | |
 |---|---|
@@ -56,9 +60,11 @@ source: "[[12. Automated Deployment.pdf]]"
 - Автоматически: сбой → **аларм по AS health check** → **автозамена** → восстановление → **автоуведомление**
 
 ### 1.3 ⭐ Infrastructure as Code (IaC)
-###### [[12. Automated Deployment.pdf#page=8|Стр. 8]]
+###### [Стр. 8](<../Presentations/12. Automated Deployment.pdf#page=8>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **IaC** (programmable infrastructure) — построение, управление и настройка инфраструктуры **кодом**, а не ручными операциями → автоматизация, **DevOps**, эффективная совместная работа.
 
 **Аналогия:** Software: **source code → interpreter → application**. Облако: **descriptive text (JSON или YAML) → Huawei Cloud / third-party tools → ожидаемое приложение**.
@@ -76,9 +82,11 @@ source: "[[12. Automated Deployment.pdf]]"
 ## 2. About RFS
 
 ### 2.1 RFS — обзор
-###### [[12. Automated Deployment.pdf#page=10|Стр. 10–11]]
+###### [Стр. 10–11](<../Presentations/12. Automated Deployment.pdf#page=10>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **RFS** — **final-state IaC engine** (декларативный: описываете **конечное состояние**).
 > - **Полностью поддерживает Terraform** — фактический стандарт индустрии (**HCL и Provider**)
 > - Управляет системными и сервисными ресурсами — **любыми физическими или логическими** сущностями, которые можно найти и описать (**БД, VPC, pipelines, IAM roles**)
@@ -90,11 +98,13 @@ source: "[[12. Automated Deployment.pdf]]"
 
 **⭐ Как работает (стр. 11):** RFS запускает компоненты **в порядке зависимостей**, указанных в шаблоне (VPC → subnets → NAT Gateway, web-сервер, БД, кеш).
 
-> [!tip] Термины
+> [!TIP]
+> **Термины**
+>
 > **Template** — «чертёж» (код). **Stack** — «построенное здание» (набор реально созданных ресурсов, которыми управляют вместе).
 
 ### 2.2 Форматы шаблонов
-###### [[12. Automated Deployment.pdf#page=12|Стр. 12–13]]
+###### [Стр. 12–13](<../Presentations/12. Automated Deployment.pdf#page=12>)
 
 **RFS template** — текстовый файл на **HCL**, описывающий облачные ресурсы: **.tf, .tf.json или .zip**.
 
@@ -112,7 +122,7 @@ source: "[[12. Automated Deployment.pdf]]"
 | **From others** | Использовать **shared templates** напрямую |
 
 ### 2.3 ⭐ Ключевые поля шаблона
-###### [[12. Automated Deployment.pdf#page=14|Стр. 14–16]]
+###### [Стр. 14–16](<../Presentations/12. Automated Deployment.pdf#page=14>)
 
 | Поле | Назначение | Объявление | Ссылка |
 |---|---|---|---|
@@ -124,7 +134,9 @@ source: "[[12. Automated Deployment.pdf]]"
 | **locals** | **Local** — временные переменные, область действия — модуль | `locals {...}` | `local.<name>` |
 | **Metadata** | Встроенные **meta-arguments** Terraform; в блоках provider, resource, data | — | — |
 
-> [!note] Конфигурация Terraform
+> [!NOTE]
+> **Конфигурация Terraform**
+>
 > Файл заканчивается на **.tf** или **.tf.json** и состоит из **providers, resources, data sources и variables**.
 
 **Пример TF (стр. 14–15) — ECS в VPC:**
@@ -159,9 +171,11 @@ output "ecs_address" { value = huaweicloud_compute_instance.rf_doc_ecs.access_ip
 ```
 
 ### 2.4 Visual Designer
-###### [[12. Automated Deployment.pdf#page=17|Стр. 17–19]]
+###### [Стр. 17–19](<../Presentations/12. Automated Deployment.pdf#page=17>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **Графический** инструмент для **создания, отображения и изменения** шаблонов: перетащить элементы на холст, соединить их, настроить в **attribute panel**.
 
 **Интерфейс (стр. 17):** **resource pane** · **design console** (холст) · **control pane** · **attribute panel** · **template area** (код) · **log area**
@@ -182,7 +196,7 @@ output "ecs_address" { value = huaweicloud_compute_instance.rf_doc_ecs.access_ip
 ---
 
 ## 3. Automated Deployment Demo
-###### [[12. Automated Deployment.pdf#page=21|Стр. 21–24]]
+###### [Стр. 21–24](<../Presentations/12. Automated Deployment.pdf#page=21>)
 
 **⭐ Stack через Visual Designer (стр. 21–22) — 5 шагов:**
 1. Открыть **Visual Designer**
@@ -202,48 +216,80 @@ output "ecs_address" { value = huaweicloud_compute_instance.rf_doc_ecs.access_ip
 ---
 
 ## Quiz
-> [!question] (Multiple-choice) Which of the following statements about RFS functions are true?
+> [!IMPORTANT]
+> **(Multiple-choice) Which of the following statements about RFS functions are true?**
+>
 > A. Templates are mandatory when you use RFS to deploy resources.
 > B. RFS templates are compatible with HCL format.
 > C. Templates exported from RFS Visual Designer are in JSON format.
 > D. TF templates downloaded from other cloud platforms can directly deploy Huawei Cloud resources without any modification.
 >
-> > [!success]- Ответ
-> > **ABC**. D — неверно: ресурсы и провайдеры у разных облаков **разные** (`huaweicloud_*`), шаблон нужно адаптировать.
+> <details><summary>Ответ</summary>
+>
+> **ABC**. D — неверно: ресурсы и провайдеры у разных облаков **разные** (`huaweicloud_*`), шаблон нужно адаптировать.
+>
+> </details>
 
-> [!question] (Single-choice) Which keyword is used to query attributes of an existing resource in a Terraform template?
+> [!IMPORTANT]
+> **(Single-choice) Which keyword is used to query attributes of an existing resource in a Terraform template?**
+>
 > A. resource  B. data  C. variable  D. output
 >
-> > [!success]- Ответ
-> > **B — data**. Ссылка: `data.<Type>.<Name>.<Attribute>`.
+> <details><summary>Ответ</summary>
+>
+> **B — data**. Ссылка: `data.<Type>.<Name>.<Attribute>`.
+>
+> </details>
 
-> [!question] (Single-choice) How do you reference an input variable named `ecs_name`?
+> [!IMPORTANT]
+> **(Single-choice) How do you reference an input variable named `ecs_name`?**
+>
 > A. `variable.ecs_name`  B. `var.ecs_name`  C. `local.ecs_name`  D. `${ecs_name}`
 >
-> > [!success]- Ответ
-> > **B — var.ecs_name**.
+> <details><summary>Ответ</summary>
+>
+> **B — var.ecs_name**.
+>
+> </details>
 
-> [!question] (Single-choice) What does RFS create from a template?
+> [!IMPORTANT]
+> **(Single-choice) What does RFS create from a template?**
+>
 > A. Image  B. Stack  C. Pipeline  D. Snapshot
 >
-> > [!success]- Ответ
-> > **B — Stack**.
+> <details><summary>Ответ</summary>
+>
+> **B — Stack**.
+>
+> </details>
 
-> [!question] (Multiple-choice) Which are benefits of IaC?
+> [!IMPORTANT]
+> **(Multiple-choice) Which are benefits of IaC?**
+>
 > A. Less human error  B. Traceability  C. Repeatability  D. Requires no testing
 >
-> > [!success]- Ответ
-> > **ABC** (+ lower costs, rapid deployment, consistency).
-
-> [!question] (True/False) RFS creates resources in the order of dependencies specified in the template.
+> <details><summary>Ответ</summary>
 >
-> > [!success]- Ответ
-> > **True**.
+> **ABC** (+ lower costs, rapid deployment, consistency).
+>
+> </details>
+
+> [!IMPORTANT]
+> **(True/False) RFS creates resources in the order of dependencies specified in the template.**
+>
+>
+> <details><summary>Ответ</summary>
+>
+> **True**.
+>
+> </details>
 
 ---
 
 ## Шпаргалка перед экзаменом
-> [!summary] Must-know
+> [!NOTE]
+> **Must-know**
+>
 > - Способы развёртывания: **console, SDK, KooCLI, сторонние приложения** → API
 > - Проблемы ручного: повторение, ненадёжность, расхождение документации, версионирование, аудит, стандартизация
 > - Автоматизация: **AS health check → аларм → автозамена → автоуведомление**

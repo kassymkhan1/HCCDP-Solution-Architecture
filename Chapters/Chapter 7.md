@@ -1,46 +1,52 @@
 ---
 tags: [huawei, cloud, exam, chapter-7, security, iam, waf, anti-ddos, hss, dew, cts, secmaster]
-source: "[[7. Cloud Security Solution Design.pdf]]"
+source: "7. Cloud Security Solution Design.pdf"
 ---
 
 # Chapter 7 — Cloud Security Solution Design
 
-> [!info] Source
-> [[7. Cloud Security Solution Design.pdf]] (69 pages)
+> [!NOTE]
+> **Source**
+>
+> [7. Cloud Security Solution Design.pdf](<../Presentations/7. Cloud Security Solution Design.pdf>) (69 pages)
 > Page numbers below refer to PDF pages (links open the corresponding slide).
 
-> [!abstract] What you should be able to do after this chapter
+> [!NOTE]
+> **What you should be able to do after this chapter**
+>
 > 1. List Huawei Cloud's security services and **which layer** they belong to
 > 2. Understand the **security model** (Shared Responsibility Model)
 > 3. Know the functions and scenarios of each service: **Security Group, Network ACL, Anti-DDoS, AAD, WAF, HSS, IAM, CBH, DEW, CCM, DBSS, CTS, SecMaster**
 
 ## Contents
-1. [[#1. Huawei Cloud Security Services]] — p. 5
-2. [[#2. Security Model]] — pp. 7–9
-3. [[#3. Access Layer Network Security]] — pp. 11–23
-   - [[#3.1 Security Group]]
-   - [[#3.2 Network ACL]]
-   - [[#3.3 DDoS and Anti-DDoS]]
-   - [[#3.4 AAD — Advanced Anti-DDoS]]
-   - [[#3.5 WAF — Web Application Firewall]]
-4. [[#4. Application Security — HSS]] — pp. 25–28
-5. [[#5. Access Control Security]] — pp. 30–48
-   - [[#5.1 IAM — basics]]
-   - [[#5.2 IAM Policy and authorization]]
-   - [[#5.3 IAM Agency]]
-   - [[#5.4 Identity Federation]]
-   - [[#5.5 IAM Best Practices and limitations]]
-   - [[#5.6 CBH — Cloud Bastion Host]]
-6. [[#6. Data Layer Security]] — pp. 50–57
-7. [[#7. Audit, Tracking, and Incident Response]] — pp. 59–65
-8. [[#Quiz]] · [[#Exam Cheat Sheet]]
+1. [1. Huawei Cloud Security Services](#1-huawei-cloud-security-services) — p. 5
+2. [2. Security Model](#2-security-model) — pp. 7–9
+3. [3. Access Layer Network Security](#3-access-layer-network-security) — pp. 11–23
+   - [3.1 Security Group](#31-security-group)
+   - [3.2 Network ACL](#32-network-acl)
+   - [3.3 DDoS and Anti-DDoS](#33-ddos-and-anti-ddos)
+   - [3.4 AAD — Advanced Anti-DDoS](#34-aad--advanced-anti-ddos)
+   - [3.5 WAF — Web Application Firewall](#35-waf--web-application-firewall)
+4. [4. Application Security — HSS](#4-application-security--hss) — pp. 25–28
+5. [5. Access Control Security](#5-access-control-security) — pp. 30–48
+   - [5.1 IAM — basics](#51-iam--basics)
+   - [5.2 IAM Policy and authorization](#52-iam-policy-and-authorization)
+   - [5.3 IAM Agency](#53-iam-agency)
+   - [5.4 Identity Federation](#54-identity-federation)
+   - [5.5 IAM Best Practices and limitations](#55-iam-best-practices-and-limitations)
+   - [5.6 CBH — Cloud Bastion Host](#56-cbh--cloud-bastion-host)
+6. [6. Data Layer Security](#6-data-layer-security) — pp. 50–57
+7. [7. Audit, Tracking, and Incident Response](#7-audit-tracking-and-incident-response) — pp. 59–65
+8. [Quiz](#quiz) · [Exam Cheat Sheet](#exam-cheat-sheet)
 
 ---
 
 ## 1. Huawei Cloud Security Services
-###### [[7. Cloud Security Solution Design.pdf#page=5|Page 5]]
+###### [Page 5](<../Presentations/7. Cloud Security Solution Design.pdf#page=5>)
 
-> [!important] ⭐ Security services by layer
+> [!IMPORTANT]
+> **⭐ Security services by layer**
+>
 > | Layer | Services | What they protect |
 > |---|---|---|
 > | **Access layer network security** | **Anti-DDoS, AAD** (Advanced Anti-DDoS), **WAF** | Traffic from the Internet to services |
@@ -52,7 +58,7 @@ source: "[[7. Cloud Security Solution Design.pdf]]"
 ---
 
 ## 2. Security Model
-###### [[7. Cloud Security Solution Design.pdf#page=7|Pages 7–9]]
+###### [Pages 7–9](<../Presentations/7. Cloud Security Solution Design.pdf#page=7>)
 
 ### 2.1 Systematic Security Design (p. 7)
 7 elements of the systematic approach:
@@ -65,7 +71,9 @@ source: "[[7. Cloud Security Solution Design.pdf]]"
 7. **Compliance standards**
 
 ### 2.2 ⭐ Shared Responsibility Model (p. 8)
-> [!important] Principle
+> [!IMPORTANT]
+> **Principle**
+>
 > **Huawei Cloud** is responsible for **security OF the cloud** — providing secure services.
 > **The customer (tenant)** is responsible for **security IN the cloud** — using the services securely.
 
@@ -78,7 +86,9 @@ source: "[[7. Cloud Security Solution Design.pdf]]"
 | | **Tenant IAM**, **tenant platform services**, **tenant applications** |
 | | **Custom configurations**: virtual networks, gateways, advanced protection, platforms, applications, data, identity management, key management |
 
-> [!tip] How to remember
+> [!TIP]
+> **How to remember**
+>
 > Anything the customer **can configure themselves** (data, encryption, IAM users, security groups, applications) is **the customer's responsibility**. Hardware, data centers, the platform — **Huawei Cloud**.
 
 ### 2.3 Compliance and certifications (p. 9)
@@ -97,9 +107,11 @@ source: "[[7. Cloud Security Solution Design.pdf]]"
 ## 3. Access Layer Network Security
 
 ### 3.1 Security Group
-###### [[7. Cloud Security Solution Design.pdf#page=11|Pages 11–12]]
+###### [Pages 11–12](<../Presentations/7. Cloud Security Solution Design.pdf#page=11>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **Security group** — a set of access control rules for **ECSs** with **the same security requirements** that **trust each other**.
 
 **Properties (p. 11):**
@@ -113,7 +125,9 @@ source: "[[7. Cloud Security Solution Design.pdf]]"
 - Allow **only specific protocols, ports, and sources**
 - **Limit the number of rules**
 
-> [!example] Example of a three-tier architecture
+> [!NOTE]
+> **Example of a three-tier architecture**
+>
 > | Security group | Inbound rule |
 > |---|---|
 > | **Website SG** | Port **80**, source **0.0.0.0/0** (the whole Internet) |
@@ -123,9 +137,11 @@ source: "[[7. Cloud Security Solution Design.pdf]]"
 ---
 
 ### 3.2 Network ACL
-###### [[7. Cloud Security Solution Design.pdf#page=13|Pages 13–14]]
+###### [Pages 13–14](<../Presentations/7. Cloud Security Solution Design.pdf#page=13>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **Network ACL** — an **optional** layer of protection **for subnets**. Once subnets are associated with an ACL, you can control traffic **into and out of the subnets**.
 
 **Properties (p. 13):**
@@ -146,15 +162,19 @@ source: "[[7. Cloud Security Solution Design.pdf]]"
 | Application | An SG **must be selected when creating an ECS** and is applied automatically | An ACL is **not selected** when creating a subnet: create the ACL → associate subnets → add rules → enable |
 | Filtering | **3-tuple**: protocol, port, peer IP | **5-tuple**: protocol, src port, dst port, src IP, dst IP |
 
-> [!tip] How to remember
+> [!TIP]
+> **How to remember**
+>
 > **SG** — "a guard at the door of each server" (3 parameters). **ACL** — "a barrier at the entrance to the block/subnet" (5 parameters). They are used **together** (defense in depth).
 
 ---
 
 ### 3.3 DDoS and Anti-DDoS
-###### [[7. Cloud Security Solution Design.pdf#page=15|Pages 15–17, 19]]
+###### [Pages 15–17, 19](<../Presentations/7. Cloud Security Solution Design.pdf#page=15>)
 
-> [!important] Definitions
+> [!IMPORTANT]
+> **Definitions**
+>
 > **DoS** (flood attack) — exhausting the target's network/system resources → legitimate users can't get service.
 > **DDoS** — the attacker controls **many compromised** computers to attack the target.
 
@@ -196,9 +216,11 @@ Flow: **Detection center** → **traffic diversion** to the **Scrubbing center**
 ---
 
 ### 3.4 AAD — Advanced Anti-DDoS
-###### [[7. Cloud Security Solution Design.pdf#page=18|Page 18]]
+###### [Page 18](<../Presentations/7. Cloud Security Solution Design.pdf#page=18>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **AAD** uses a **high-defense IP** (VIP) as a **proxy** for origin servers. **All public traffic** goes to the high-defense IP → services on the origin are protected from DDoS.
 
 **How it's connected:**
@@ -216,9 +238,11 @@ Flow: **Detection center** → **traffic diversion** to the **Scrubbing center**
 ---
 
 ### 3.5 WAF — Web Application Firewall
-###### [[7. Cloud Security Solution Design.pdf#page=20|Pages 20–23]]
+###### [Pages 20–23](<../Presentations/7. Cloud Security Solution Design.pdf#page=20>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **WAF** analyzes **website traffic**, detects **malicious requests and unknown threats**, and protects origin servers from attacks and intrusions.
 
 **Scenarios (p. 21):**
@@ -246,9 +270,11 @@ Chain: **Browser/App → AAD → WAF → Origin server** — **two layers of pro
 ---
 
 ## 4. Application Security — HSS
-###### [[7. Cloud Security Solution Design.pdf#page=25|Pages 25–28]]
+###### [Pages 25–28](<../Presentations/7. Cloud Security Solution Design.pdf#page=25>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **HSS (Host Security Service)** protects **server workloads** in **hybrid and multi-cloud** data centers. Combines **server security, container security**, and **Web Tamper Protection (WTP)**.
 
 **⭐ HSS functions (pp. 26–27):**
@@ -268,7 +294,9 @@ Chain: **Browser/App → AAD → WAF → Origin server** — **two layers of pro
 
 Deployment: **Huawei Cloud, hybrid, other public clouds, private cloud, data centers**.
 
-> [!warning] HSS vs WAF
+> [!WARNING]
+> **HSS vs WAF**
+>
 > **HSS** — **host** protection (vulnerabilities, intrusions, baseline, WTP, containers). **WAF** — **web traffic** protection (SQL injection, XSS, **CC attacks**). CC attack protection is **WAF**, not HSS!
 
 ---
@@ -276,9 +304,11 @@ Deployment: **Huawei Cloud, hybrid, other public clouds, private cloud, data cen
 ## 5. Access Control Security
 
 ### 5.1 IAM — basics
-###### [[7. Cloud Security Solution Design.pdf#page=30|Pages 30–33]]
+###### [Pages 30–33](<../Presentations/7. Cloud Security Solution Design.pdf#page=30>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **IAM (Identity and Access Management)** — permission management for secure access control to cloud services and resources.
 
 **Functions (p. 30):**
@@ -304,7 +334,7 @@ Deployment: **Huawei Cloud, hybrid, other public clouds, private cloud, data cen
 ---
 
 ### 5.2 IAM Policy and authorization
-###### [[7. Cloud Security Solution Design.pdf#page=34|Pages 34–35]]
+###### [Pages 34–35](<../Presentations/7. Cloud Security Solution Design.pdf#page=34>)
 
 - Permissions are described in **JSON documents**; documents can be reused in policies
 - **System-defined policies** — maintained by **Huawei Cloud**
@@ -322,7 +352,9 @@ Deployment: **Huawei Cloud, hybrid, other public clouds, private cloud, data cen
 }
 ```
 
-> [!important] Policy elements
+> [!IMPORTANT]
+> **Policy elements**
+>
 > | Element | Question |
 > |---|---|
 > | **Principal** | **To whom** permissions are granted |
@@ -346,9 +378,11 @@ Request → policy filter → Any Deny? ──Yes──► DENY
 ---
 
 ### 5.3 IAM Agency
-###### [[7. Cloud Security Solution Design.pdf#page=36|Pages 36–39]]
+###### [Pages 36–39](<../Presentations/7. Cloud Security Solution Design.pdf#page=36>)
 
-> [!important] Agency (delegation)
+> [!IMPORTANT]
+> **Agency (delegation)**
+>
 > - **No static credentials**
 > - **Inherits permissions** from attached policies
 > - Allows delegating permissions to:
@@ -369,7 +403,7 @@ Steps: **1)** grant the agency permission to call the OBS API → **2)** associa
 ---
 
 ### 5.4 Identity Federation
-###### [[7. Cloud Security Solution Design.pdf#page=40|Pages 40–41]]
+###### [Pages 40–41](<../Presentations/7. Cloud Security Solution Design.pdf#page=40>)
 
 - IAM supports IdPs compatible with **SAML 2.0** and **OpenID Connect (OIDC)**
 - Enterprise accounts log in to Huawei Cloud via **SSO (single sign-on)**
@@ -380,9 +414,11 @@ Steps: **1)** grant the agency permission to call the OBS API → **2)** associa
 ---
 
 ### 5.5 IAM Best Practices and limitations
-###### [[7. Cloud Security Solution Design.pdf#page=42|Pages 42–43]]
+###### [Pages 42–43](<../Presentations/7. Cloud Security Solution Design.pdf#page=42>)
 
-> [!important] ⭐ IAM Security Best Practices (p. 42)
+> [!IMPORTANT]
+> **⭐ IAM Security Best Practices (p. 42)**
+>
 > ❗ **Account (root)** permissions are **not managed by IAM**, therefore:
 > - **Don't use the account** for everyday tasks
 > - **Don't create an access key** for the account
@@ -392,7 +428,9 @@ Steps: **1)** grant the agency permission to call the OBS API → **2)** associa
 > - Set a **strong password policy**
 > - Set a **password expiration period**
 
-> [!warning] IAM limitation (p. 43)
+> [!WARNING]
+> **IAM limitation (p. 43)**
+>
 > IAM controls access **only to Huawei Cloud services**. IAM does **NOT manage**:
 > - **server logins** (→ **CBH**)
 > - **DB access** (→ DBSS, passwords in DEW/CSMS)
@@ -401,9 +439,11 @@ Steps: **1)** grant the agency permission to call the OBS API → **2)** associa
 ---
 
 ### 5.6 CBH — Cloud Bastion Host
-###### [[7. Cloud Security Solution Design.pdf#page=44|Pages 44–48]]
+###### [Pages 44–48](<../Presentations/7. Cloud Security Solution Design.pdf#page=44>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **CBH** — a solution for **secure server login**: monitors O&M actions on each resource, detects **suspicious actions** in real time, protects against unauthorized access by **external and internal** users, sends alarms. Two functions: **Access control** + **Operation audit**.
 
 Users: HQ and branch employees, **temporary** and **third-party** O&M staff → CBH → servers, network devices, cloud servers, applications, DBs.
@@ -417,7 +457,7 @@ Users: HQ and branch employees, **temporary** and **third-party** O&M staff → 
 ---
 
 ## 6. Data Layer Security
-###### [[7. Cloud Security Solution Design.pdf#page=50|Pages 50–57]]
+###### [Pages 50–57](<../Presentations/7. Cloud Security Solution Design.pdf#page=50>)
 
 ### 6.1 Envelope Encryption (p. 50) ⭐
 - Two types of keys:
@@ -449,7 +489,9 @@ DEK  + CMK → Encrypted DEK      (the CMK never leaves DEW)
 - Via the agency, the application obtains the **DB password from CSMS** → connects to **RDS**; to LTS, OBS, Cloud Eye — using AK/SK issued via the agency
 
 ### 6.3 CCM — Cloud Certificate Manager (pp. 54–55) — dynamic data security
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **CCM** — management of the **entire lifecycle of digital certificates**. Includes:
 > - **SCM** (SSL Certificate Manager) — public SSL certificates
 > - **PCA** (Private Certificate Authority) — a private CA
@@ -466,7 +508,9 @@ DEK  + CMK → Encrypted DEK      (the CMK never leaves DEW)
 CAs: DigiCert, GeoTrust, GlobalSign, CFCA, TrustAsia, vTrus.
 
 ### 6.4 DBSS — Database Security Service (pp. 56–57)
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **DBSS** — intelligent DB protection based on **ML and big data**: DB **auditing**, **SQL injection** detection, identification of **dangerous operations**.
 
 **Features (p. 56):**
@@ -481,10 +525,12 @@ CAs: DigiCert, GeoTrust, GlobalSign, CFCA, TrustAsia, vTrus.
 ---
 
 ## 7. Audit, Tracking, and Incident Response
-###### [[7. Cloud Security Solution Design.pdf#page=59|Pages 59–65]]
+###### [Pages 59–65](<../Presentations/7. Cloud Security Solution Design.pdf#page=59>)
 
 ### 7.1 CTS — Cloud Trace Service (pp. 59–61)
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **CTS** records **requests and results of operations (API calls)** on cloud service resources for **querying, auditing, and backtracking**.
 
 Flow: operations on ECS/VPC/EVS → services **report traces** to CTS → traces can be viewed, **transferred to OBS** and **LTS**.
@@ -495,7 +541,9 @@ Flow: operations on ECS/VPC/EVS → services **report traces** to CTS → traces
 - **Fault locating** — find the root cause of a failure (e.g. deletion of a system disk → failed ECS expansion)
 
 ### 7.2 SecMaster (pp. 62–65)
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **SecMaster** — a next-generation **cloud-native security operations platform**: management of **cloud assets, security situation, security information and incidents**, **security orchestration and automatic response** (SOAR).
 
 **5 functions:**
@@ -507,75 +555,119 @@ Flow: operations on ECS/VPC/EVS → services **report traces** to CTS → traces
 | 4 | **Threat operations** | Correlation with **hundreds of millions** of threat intelligence items per day; fewer false alarms; detection models and **playbooks** |
 | 5 | **Security orchestration** | Built-in playbooks automatically handle **> 99% of incidents within minutes**; **drag-and-drop** orchestration |
 
-> [!tip] CTS vs SecMaster
+> [!TIP]
+> **CTS vs SecMaster**
+>
 > **CTS** — the "black box": **who did what** to resources (API audit). **SecMaster** — the "control center": collects data from **all** security services, analyzes threats, and **responds automatically**.
 
 ---
 
 ## Quiz
-> [!question] (Multiple-choice) Huawei Cloud provides a wide range of security services, such as HSS and WAF to help defend against risks and threats on websites, servers, and web applications. Which of the following are functions of HSS?
+> [!IMPORTANT]
+> **(Multiple-choice) Huawei Cloud provides a wide range of security services, such as HSS and WAF to help defend against risks and threats on websites, servers, and web applications. Which of the following are functions of HSS?**
+>
 > A. Asset management
 > B. Multi-vulnerability detection
 > C. CC attack protection
 > D. Web tamper protection
 >
-> > [!success]- Answer
-> > **ABD**. HSS: asset management, vulnerability detection, intrusion detection, baseline check, **WTP**. **CC attack protection is a WAF function**.
+> <details><summary>Answer</summary>
+>
+> **ABD**. HSS: asset management, vulnerability detection, intrusion detection, baseline check, **WTP**. **CC attack protection is a WAF function**.
+>
+> </details>
 
-> [!question] (Single-choice) Which statement about the default security group is correct?
+> [!IMPORTANT]
+> **(Single-choice) Which statement about the default security group is correct?**
+>
 > A. Allows all inbound and outbound traffic
 > B. Denies all inbound traffic and allows all outbound traffic
 > C. Denies all inbound and outbound traffic
 > D. Allows all inbound traffic and denies outbound traffic
 >
-> > [!success]- Answer
-> > **B**. (The default rules of a **network ACL** deny both inbound and outbound → option C.)
+> <details><summary>Answer</summary>
+>
+> **B**. (The default rules of a **network ACL** deny both inbound and outbound → option C.)
+>
+> </details>
 
-> [!question] (Single-choice) Which service mainly protects against SQL injection, XSS and web shells?
+> [!IMPORTANT]
+> **(Single-choice) Which service mainly protects against SQL injection, XSS and web shells?**
+>
 > A. Anti-DDoS  B. AAD  C. WAF  D. HSS
 >
-> > [!success]- Answer
-> > **C — WAF**. AAD/Anti-DDoS — DDoS (NTP/SYN flood).
+> <details><summary>Answer</summary>
+>
+> **C — WAF**. AAD/Anti-DDoS — DDoS (NTP/SYN flood).
+>
+> </details>
 
-> [!question] (Single-choice) What is the recommended way for an application on an ECS to access OBS?
+> [!IMPORTANT]
+> **(Single-choice) What is the recommended way for an application on an ECS to access OBS?**
+>
 > A. Store the account's AK/SK on the ECS
 > B. Create an IAM user and store its AK/SK on the ECS
 > C. Create an IAM agency with OBS permissions and associate it with the ECS
 > D. Make the bucket public
 >
-> > [!success]- Answer
-> > **C** — an agency, with no static credentials.
-
-> [!question] (True/False) If an IAM policy contains both an explicit Allow and an explicit Deny for the same action, access is allowed.
+> <details><summary>Answer</summary>
 >
-> > [!success]- Answer
-> > **False** — **an explicit Deny always wins**.
+> **C** — an agency, with no static credentials.
+>
+> </details>
 
-> [!question] (Single-choice) Which SSL certificate type is recommended for banks and financial institutions?
+> [!IMPORTANT]
+> **(True/False) If an IAM policy contains both an explicit Allow and an explicit Deny for the same action, access is allowed.**
+>
+>
+> <details><summary>Answer</summary>
+>
+> **False** — **an explicit Deny always wins**.
+>
+> </details>
+
+> [!IMPORTANT]
+> **(Single-choice) Which SSL certificate type is recommended for banks and financial institutions?**
+>
 > A. DV  B. OV  C. EV  D. Self-signed
 >
-> > [!success]- Answer
-> > **C — EV** (highest level, 7–10 business days).
+> <details><summary>Answer</summary>
+>
+> **C — EV** (highest level, 7–10 business days).
+>
+> </details>
 
-> [!question] (Single-choice) Which service records API calls on cloud resources for auditing and fault locating?
+> [!IMPORTANT]
+> **(Single-choice) Which service records API calls on cloud resources for auditing and fault locating?**
+>
 > A. SecMaster  B. CTS  C. LTS  D. CBH
 >
-> > [!success]- Answer
-> > **B — CTS**.
+> <details><summary>Answer</summary>
+>
+> **B — CTS**.
+>
+> </details>
 
-> [!question] (Single-choice) Which IAM statement is correct?
+> [!IMPORTANT]
+> **(Single-choice) Which IAM statement is correct?**
+>
 > A. IAM manages server logins and database passwords
 > B. AK/SK can be used to log in to the console
 > C. Each IAM user can have up to two access key pairs
 > D. The account (root) permissions are managed by IAM
 >
-> > [!success]- Answer
-> > **C**. A — IAM manages only Huawei Cloud services; B — AK/SK are **for API only**; D — account permissions are **not managed by IAM**.
+> <details><summary>Answer</summary>
+>
+> **C**. A — IAM manages only Huawei Cloud services; B — AK/SK are **for API only**; D — account permissions are **not managed by IAM**.
+>
+> </details>
 
 ---
 
 ## Exam Cheat Sheet
-> [!summary] Must-know
+> [!NOTE]
+> **Must-know**
+>
 > - Layers: **Access** (Anti-DDoS, AAD, WAF) · **Service** (HSS) · **Data** (DEW, DBSS, CCM) · **Access control** (IAM, CBH) · **Audit** (CTS, SecMaster)
 > - **Shared responsibility**: Huawei — security **OF** the cloud (infrastructure, platform); customer — security **IN** the cloud (data, encryption, IAM users, network, applications, configurations)
 > - Certifications: **ISO 27001/20000/27018, SOC, PCI DSS, DJCP (MLPS), CSA-STAR, EAL3+**

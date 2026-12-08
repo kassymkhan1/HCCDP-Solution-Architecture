@@ -1,44 +1,48 @@
 ---
 tags: [huawei, cloud, exam, chapter-5, network, vpc, vpn, direct-connect, nat, eip, dns]
-source: "[[5. Cloud Network Solution Design.pdf]]"
+source: "5. Cloud Network Solution Design.pdf"
 ---
 
 # Chapter 5 — Cloud Network Solution Design
 
-> [!info] Source
-> [[5. Cloud Network Solution Design.pdf]] (73 pages)
+> [!NOTE]
+> **Source**
+>
+> [5. Cloud Network Solution Design.pdf](<../Presentations/5. Cloud Network Solution Design.pdf>) (73 pages)
 > Page numbers below refer to PDF pages (links open the corresponding slide).
 
-> [!abstract] What you should be able to do after this chapter
+> [!NOTE]
+> **What you should be able to do after this chapter**
+>
 > 1. Know Huawei Cloud's network services
 > 2. Understand the functions, architecture, and scenarios of **VPC, Security Group, Network ACL, EIP, NAT Gateway, Enterprise Router**
 > 3. Choose the right network service for the **5 connectivity scenarios** (see the table below)
-> 4. Apply the **5 design principles** to networking (see [[Chapter 1#4.2 ⭐ The Five Design Principles]])
+> 4. Apply the **5 design principles** to networking (see [Chapter 1](<../Chapters RU/Chapter 1.md#42--the-five-design-principles>))
 
 ## Contents
-1. [[#1. Huawei Cloud Network Service Overview]] — pp. 5–6
-2. [[#2. Cloud Network Solution Design]] — pp. 8–57
-   - [[#2.1 VPC — what it is and how many you need]]
-   - [[#2.2 Choosing a VPC CIDR]]
-   - [[#2.3 Subnets and route tables]]
-   - [[#2.4 Cloud ↔ On-premises: VPN]]
-   - [[#2.5 Cloud ↔ On-premises: Direct Connect]]
-   - [[#2.6 VPC ↔ VPC in the same region: VPC Peering]]
-   - [[#2.7 Enterprise Router]]
-   - [[#2.8 VPC Endpoint (VPCEP)]]
-   - [[#2.9 Between regions: Cloud Connect]]
-   - [[#2.10 Cloud ↔ Internet: EIP]]
-   - [[#2.11 NAT Gateway (SNAT / DNAT)]]
-   - [[#2.12 Elastic Network Interface and Virtual IP]]
-   - [[#2.13 DNS — Domain Name Service]]
-3. [[#3. Five Principles of Network Architecture]] — pp. 59–65
-4. [[#4. Design Cases and Practices]] — p. 67
-5. [[#Quiz]] · [[#Exam Cheat Sheet]]
+1. [1. Huawei Cloud Network Service Overview](#1-huawei-cloud-network-service-overview) — pp. 5–6
+2. [2. Cloud Network Solution Design](#2-cloud-network-solution-design) — pp. 8–57
+   - [2.1 VPC — what it is and how many you need](#21-vpc--what-it-is-and-how-many-you-need)
+   - [2.2 Choosing a VPC CIDR](#22-choosing-a-vpc-cidr)
+   - [2.3 Subnets and route tables](#23-subnets-and-route-tables)
+   - [2.4 Cloud ↔ On-premises: VPN](#24-cloud--on-premises-vpn)
+   - [2.5 Cloud ↔ On-premises: Direct Connect](#25-cloud--on-premises-direct-connect)
+   - [2.6 VPC ↔ VPC in the same region: VPC Peering](#26-vpc--vpc-in-the-same-region-vpc-peering)
+   - [2.7 Enterprise Router](#27-enterprise-router)
+   - [2.8 VPC Endpoint (VPCEP)](#28-vpc-endpoint-vpcep)
+   - [2.9 Between regions: Cloud Connect](#29-between-regions-cloud-connect)
+   - [2.10 Cloud ↔ Internet: EIP](#210-cloud--internet-eip)
+   - [2.11 NAT Gateway (SNAT / DNAT)](#211-nat-gateway-snat--dnat)
+   - [2.12 Elastic Network Interface and Virtual IP](#212-elastic-network-interface-and-virtual-ip)
+   - [2.13 DNS — Domain Name Service](#213-dns--domain-name-service)
+3. [3. Five Principles of Network Architecture](#3-five-principles-of-network-architecture) — pp. 59–65
+4. [4. Design Cases and Practices](#4-design-cases-and-practices) — p. 67
+5. [Quiz](#quiz) · [Exam Cheat Sheet](#exam-cheat-sheet)
 
 ---
 
 ## 1. Huawei Cloud Network Service Overview
-###### [[5. Cloud Network Solution Design.pdf#page=5|Pages 5–6]]
+###### [Pages 5–6](<../Presentations/5. Cloud Network Solution Design.pdf#page=5>)
 
 Network services fall into **3 groups**:
 
@@ -50,7 +54,9 @@ Network services fall into **3 groups**:
 
 Overall topology (p. 6): a **region** contains several **VPCs**; inside a VPC are **subnets**; a **Network ACL** is attached to a subnet, a **Security group** to an ECS. VPCs connect via **Peering**, to a data center via **VPN / Direct Connect**, between regions via **Cloud Connect**, to the Internet via **EIP / SNAT / ELB**, and to services via **VPC Endpoint**.
 
-> [!important] ⭐ 5 connectivity scenarios → which service to choose
+> [!IMPORTANT]
+> **⭐ 5 connectivity scenarios → which service to choose**
+>
 > | Scenario | Services |
 > |---|---|
 > | **Within one VPC** in one region | **VPC and Subnet** (routes, Security group, Network ACL) |
@@ -64,9 +70,11 @@ Overall topology (p. 6): a **region** contains several **VPCs**; inside a VPC ar
 ## 2. Cloud Network Solution Design
 
 ### 2.1 VPC — what it is and how many you need
-###### [[5. Cloud Network Solution Design.pdf#page=9|Pages 9–15]]
+###### [Pages 9–15](<../Presentations/5. Cloud Network Solution Design.pdf#page=9>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **VPC (Virtual Private Cloud)** — **logically isolated**, configurable, and manageable **virtual networks** for cloud servers, containers, and databases. Improves compliance and simplifies network deployment.
 
 **VPC properties (p. 10):**
@@ -102,12 +110,14 @@ Overall topology (p. 6): a **region** contains several **VPCs**; inside a VPC ar
 ---
 
 ### 2.2 Choosing a VPC CIDR
-###### [[5. Cloud Network Solution Design.pdf#page=16|Pages 16–17]]
+###### [Pages 16–17](<../Presentations/5. Cloud Network Solution Design.pdf#page=16>)
 
 - **Subnet** — an IP range within a VPC. ❗ **All VPC resources must be in subnets**
 - The VPC's IP range is specified in **CIDR** (Classless Inter-Domain Routing) notation
 
-> [!important] Recommended VPC CIDRs
+> [!IMPORTANT]
+> **Recommended VPC CIDRs**
+>
 > - **10.0.0.0/8–24**
 > - **172.16.0.0/12–24**
 > - **192.168.0.0/16–24**
@@ -123,12 +133,14 @@ Overall topology (p. 6): a **region** contains several **VPCs**; inside a VPC ar
 ---
 
 ### 2.3 Subnets and route tables
-###### [[5. Cloud Network Solution Design.pdf#page=18|Pages 18–20]]
+###### [Pages 18–20](<../Presentations/5. Cloud Network Solution Design.pdf#page=18>)
 
 #### Reserved addresses (p. 18) ⭐
 Example: VPC `192.168.0.0/22` = **1024 addresses** → 4 `/24` subnets, each with **251** usable addresses (256 − 5).
 
-> [!important] 5 reserved addresses in every subnet (using 192.168.0.0/24 as an example)
+> [!IMPORTANT]
+> **5 reserved addresses in every subnet (using 192.168.0.0/24 as an example)**
+>
 > | Address | Purpose |
 > |---|---|
 > | `192.168.0.0` | **Network address** (not assigned to devices) |
@@ -163,9 +175,11 @@ Example: VPC `192.168.0.0/22` = **1024 addresses** → 4 `/24` subnets, each wit
 ---
 
 ### 2.4 Cloud ↔ On-premises: VPN
-###### [[5. Cloud Network Solution Design.pdf#page=22|Pages 22–26]]
+###### [Pages 22–26](<../Presentations/5. Cloud Network Solution Design.pdf#page=22>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **VPN (Virtual Private Network)** — end-to-end private communication channels. **IPsec VPN** creates **encrypted tunnels** between remote users and a VPC **over the public network (Internet)**.
 
 **Scenarios:**
@@ -195,9 +209,11 @@ Example: VPC `192.168.0.0/22` = **1024 addresses** → 4 `/24` subnets, each wit
 ---
 
 ### 2.5 Cloud ↔ On-premises: Direct Connect
-###### [[5. Cloud Network Solution Design.pdf#page=27|Pages 27–31]]
+###### [Pages 27–31](<../Presentations/5. Cloud Network Solution Design.pdf#page=27>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **Direct Connect** — a **stable, reliable dedicated** connection between an on-premises data center and Huawei Cloud. Fast, secure, **low latency**. Usually **over optical fiber** through a carrier.
 
 When to choose: **strict requirements for transmission quality and security compliance**.
@@ -228,15 +244,19 @@ When to choose: **strict requirements for transmission quality and security comp
 | Time to connect | **Out of the box** (immediate) | Depends on **the carrier's construction speed** |
 | Cost | Cheaper | More expensive |
 
-> [!tip] How to remember
+> [!TIP]
+> **How to remember**
+>
 > **VPN** — fast, cheap, over the Internet. **Direct Connect** — your own "pipe": stable, compliant, but slow to set up and expensive. For HA you can **combine VPN + Direct Connect** (VPN as backup).
 
 ---
 
 ### 2.6 VPC ↔ VPC in the same region: VPC Peering
-###### [[5. Cloud Network Solution Design.pdf#page=33|Pages 33–34]]
+###### [Pages 33–34](<../Presentations/5. Cloud Network Solution Design.pdf#page=33>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **VPC peering connection** — a network connection between two VPCs for communication over **private IP addresses**.
 
 **Characteristics (p. 33):**
@@ -255,9 +275,11 @@ When to choose: **strict requirements for transmission quality and security comp
 ---
 
 ### 2.7 Enterprise Router
-###### [[5. Cloud Network Solution Design.pdf#page=35|Pages 35–36]]
+###### [Pages 35–36](<../Presentations/5. Cloud Network Solution Design.pdf#page=35>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **Enterprise Router (ER)** — a **cloud router** that connects VPCs and on-premises networks. Uses **BGP** to learn routes and **dynamically select/switch** connections → scalability, O&M efficiency, service continuity.
 
 **Scenarios:**
@@ -280,15 +302,19 @@ When to choose: **strict requirements for transmission quality and security comp
 | **VPCs in different regions** | All VPCs attach to the cloud connection | Only **each region's ER** connects via the cloud connection; route learning |
 | **Data center ↔ multiple VPCs** | A **separate** Direct Connect/VPN is needed for each VPC | **Multiple VPCs share** one Direct Connect / VPN via the ER |
 
-> [!tip] Full mesh formula
+> [!TIP]
+> **Full mesh formula**
+>
 > For **n** VPCs you need **n(n−1)/2** peering connections: 4 VPCs → 6, 10 VPCs → 45. The ER turns the mesh into a "star" (hub-and-spoke).
 
 ---
 
 ### 2.8 VPC Endpoint (VPCEP)
-###### [[5. Cloud Network Solution Design.pdf#page=37|Pages 37–38]]
+###### [Pages 37–38](<../Presentations/5. Cloud Network Solution Design.pdf#page=37>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **VPC Endpoint (VPCEP)** — extends VPC capabilities: **secure private channels** from a VPC to **endpoint services** **without an EIP**.
 
 **Two resource types:**
@@ -322,9 +348,11 @@ When to choose: **strict requirements for transmission quality and security comp
 ---
 
 ### 2.9 Between regions: Cloud Connect
-###### [[5. Cloud Network Solution Design.pdf#page=40|Pages 40–41]]
+###### [Pages 40–41](<../Presentations/5. Cloud Network Solution Design.pdf#page=40>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **Cloud Connect** — quickly builds **stable, high-speed** networks between **VPCs in different regions** (and in the same region). Network instances can be your own or **from other accounts** (with their permission).
 
 **Scenarios:**
@@ -350,9 +378,11 @@ When to choose: **strict requirements for transmission quality and security comp
 ---
 
 ### 2.10 Cloud ↔ Internet: EIP
-###### [[5. Cloud Network Solution Design.pdf#page=43|Pages 43–45, 50]]
+###### [Pages 43–45, 50](<../Presentations/5. Cloud Network Solution Design.pdf#page=43>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **EIP (Elastic IP)** — a **public IPv4 address**. Bound to/unbound from an ECS; uses **public bandwidth** to access the Internet.
 
 **Billing (p. 43):**
@@ -377,12 +407,16 @@ When to choose: **strict requirements for transmission quality and security comp
 ---
 
 ### 2.11 NAT Gateway (SNAT / DNAT)
-###### [[5. Cloud Network Solution Design.pdf#page=46|Pages 46–49, 51]]
+###### [Pages 46–49, 51](<../Presentations/5. Cloud Network Solution Design.pdf#page=46>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **NAT Gateway** — an address translation service for servers in a VPC: **multiple servers share one EIP** to **access the Internet** or **provide services** to the Internet.
 
-> [!warning] Rule
+> [!WARNING]
+> **Rule**
+>
 > - Need to **provide a service** to the Internet → you can bind an EIP to the server
 > - Only need to **access the Internet** → binding an EIP to the server is **not recommended**
 > - Need to access the Internet **without the servers being directly reachable** → **NAT Gateway**
@@ -405,7 +439,7 @@ When to choose: **strict requirements for transmission quality and security comp
 ---
 
 ### 2.12 Elastic Network Interface and Virtual IP
-###### [[5. Cloud Network Solution Design.pdf#page=52|Pages 52–53]]
+###### [Pages 52–53](<../Presentations/5. Cloud Network Solution Design.pdf#page=52>)
 
 #### Elastic Network Interface (p. 52)
 - Attached to an ECS for network communication
@@ -423,9 +457,11 @@ When to choose: **strict requirements for transmission quality and security comp
 ---
 
 ### 2.13 DNS — Domain Name Service
-###### [[5. Cloud Network Solution Design.pdf#page=54|Pages 54–57]]
+###### [Pages 54–57](<../Presentations/5. Cloud Network Solution Design.pdf#page=54>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **DNS** — a highly available, scalable **authoritative** DNS service: translates domain names into IP addresses.
 
 **Characteristics (p. 54):**
@@ -450,7 +486,7 @@ When to choose: **strict requirements for transmission quality and security comp
 ---
 
 ## 3. Five Principles of Network Architecture
-###### [[5. Cloud Network Solution Design.pdf#page=59|Pages 59–65]]
+###### [Pages 59–65](<../Presentations/5. Cloud Network Solution Design.pdf#page=59>)
 
 Five principles: **Security · Reliability · Performance · Cost-effectiveness · Maintainability**
 
@@ -500,7 +536,7 @@ Five principles: **Security · Reliability · Performance · Cost-effectiveness 
 ---
 
 ## 4. Design Cases and Practices
-###### [[5. Cloud Network Solution Design.pdf#page=67|Page 67]]
+###### [Page 67](<../Presentations/5. Cloud Network Solution Design.pdf#page=67>)
 
 **Case:** in a complex environment, **one VPC = one independent system** (isolation). VPCs: Production, R&D, Test, **IoV**, **Public VPC** (DNS/NTP, **bastion host**), VPC for financial services.
 
@@ -512,54 +548,91 @@ Discussion questions and answer guidelines:
 ---
 
 ## Quiz
-> [!question] (Single-choice) Which of the following network services allows resources in different VPCs to communicate with each other over a private network and allows a cloud service to access the specified port when accessing backend resources in the peer VPC?
+> [!IMPORTANT]
+> **(Single-choice) Which of the following network services allows resources in different VPCs to communicate with each other over a private network and allows a cloud service to access the specified port when accessing backend resources in the peer VPC?**
+>
 > A. VPC Peering
 > B. VPCEP
 > C. Cloud Connect
 > D. ELB
 >
-> > [!success]- Answer
-> > **B — VPCEP**. The key phrase is "**specified port**": VPC Endpoint exposes **only the ports of a specific service**. Peering opens access to **all** VPC resources; Cloud Connect is a cross-region network; ELB is load balancing.
+> <details><summary>Answer</summary>
+>
+> **B — VPCEP**. The key phrase is "**specified port**": VPC Endpoint exposes **only the ports of a specific service**. Peering opens access to **all** VPC resources; Cloud Connect is a cross-region network; ELB is load balancing.
+>
+> </details>
 
-> [!question] (Single-choice) Two VPCs in different regions need to communicate over a high-quality, compliant private network. Which service is the best choice?
+> [!IMPORTANT]
+> **(Single-choice) Two VPCs in different regions need to communicate over a high-quality, compliant private network. Which service is the best choice?**
+>
 > A. VPC Peering  B. Cloud Connect  C. NAT Gateway  D. EIP
 >
-> > [!success]- Answer
-> > **B — Cloud Connect**. VPC Peering works **only within one region**.
-
-> [!question] (True/False) Two VPCs with overlapping CIDR blocks can be connected using a VPC peering connection.
+> <details><summary>Answer</summary>
 >
-> > [!success]- Answer
-> > **False** — CIDRs must not overlap. Overlap is allowed by **VPC Endpoint**.
+> **B — Cloud Connect**. VPC Peering works **only within one region**.
+>
+> </details>
 
-> [!question] (Single-choice) Multiple ECSs without EIPs need to access the Internet, and must not be directly reachable from the Internet. What should be used?
+> [!IMPORTANT]
+> **(True/False) Two VPCs with overlapping CIDR blocks can be connected using a VPC peering connection.**
+>
+>
+> <details><summary>Answer</summary>
+>
+> **False** — CIDRs must not overlap. Overlap is allowed by **VPC Endpoint**.
+>
+> </details>
+
+> [!IMPORTANT]
+> **(Single-choice) Multiple ECSs without EIPs need to access the Internet, and must not be directly reachable from the Internet. What should be used?**
+>
 > A. Bind an EIP to each ECS  B. NAT Gateway with an SNAT rule  C. NAT Gateway with a DNAT rule  D. VPC Endpoint
 >
-> > [!success]- Answer
-> > **B — SNAT**. DNAT is for inbound traffic.
+> <details><summary>Answer</summary>
+>
+> **B — SNAT**. DNAT is for inbound traffic.
+>
+> </details>
 
-> [!question] (Single-choice) How many reserved IP addresses does each VPC subnet have?
+> [!IMPORTANT]
+> **(Single-choice) How many reserved IP addresses does each VPC subnet have?**
+>
 > A. 2  B. 3  C. 5  D. 8
 >
-> > [!success]- Answer
-> > **C — 5**: network, gateway (.1), system interface (.253), DHCP (.254), broadcast (.255).
+> <details><summary>Answer</summary>
+>
+> **C — 5**: network, gateway (.1), system interface (.253), DHCP (.254), broadcast (.255).
+>
+> </details>
 
-> [!question] (Multiple-choice) Which VPC-related components are charged?
+> [!IMPORTANT]
+> **(Multiple-choice) Which VPC-related components are charged?**
+>
 > A. VPC  B. VPN gateway  C. NAT gateway  D. VPC endpoint  E. Subnet
 >
-> > [!success]- Answer
-> > **BCD**. The core VPC components (VPC, subnet, route table, security group) are free.
+> <details><summary>Answer</summary>
+>
+> **BCD**. The core VPC components (VPC, subnet, route table, security group) are free.
+>
+> </details>
 
-> [!question] (Single-choice) Compared with VPN, which is an advantage of Direct Connect?
+> [!IMPORTANT]
+> **(Single-choice) Compared with VPN, which is an advantage of Direct Connect?**
+>
 > A. Can be used out of the box  B. Lower cost  C. Lower latency and better compliance  D. Uses the Internet
 >
-> > [!success]- Answer
-> > **C**. A, B, D are characteristics of VPN.
+> <details><summary>Answer</summary>
+>
+> **C**. A, B, D are characteristics of VPN.
+>
+> </details>
 
 ---
 
 ## Exam Cheat Sheet
-> [!summary] Must-know
+> [!NOTE]
+> **Must-know**
+>
 > - 3 groups: **access** (ELB, EIP, NAT) · **cloud** (VPC, DNS, VPCEP) · **hybrid** (VPN, Direct Connect, Cloud Connect)
 > - 5 scenarios: within a VPC → **subnet/route**; VPC↔VPC in a region → **Peering / ER / VPCEP**; data center → **VPN / Direct Connect**; between regions → **Cloud Connect**; Internet → **EIP / NAT / DNS**
 > - **VPC** — isolated SDN, **region-specific**; by default VPCs are **not connected** even within one region; region — closer to users

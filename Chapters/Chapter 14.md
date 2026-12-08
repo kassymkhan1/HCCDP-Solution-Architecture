@@ -1,38 +1,42 @@
 ---
 tags: [huawei, cloud, exam, chapter-14, advanced-services, big-data, mrs, dli, dws, dataarts, modelarts, ai, workspace, meeting, live, metastudio]
-source: "[[14. Huawei Cloud Advanced Services.pdf]]"
+source: "14. Huawei Cloud Advanced Services.pdf"
 ---
 
 # Chapter 14 — Huawei Cloud Advanced Services
 
-> [!info] Source
-> [[14. Huawei Cloud Advanced Services.pdf]] (35 pages)
+> [!NOTE]
+> **Source**
+>
+> [14. Huawei Cloud Advanced Services.pdf](<../Presentations/14. Huawei Cloud Advanced Services.pdf>) (35 pages)
 > Page numbers below refer to PDF pages (links open the corresponding slide).
 
-> [!abstract] What you should be able to do after this chapter
+> [!NOTE]
+> **What you should be able to do after this chapter**
+>
 > 1. Know the **big data** services: **MRS, DLI, GaussDB(DWS), DataArts Studio**
 > 2. Know the **AI** services: the **EI** stack, **ModelArts**
 > 3. Know the **media** services: **Workspace**, **Cloud Meeting**, **Live**, **MetaStudio**
 > 4. Match a service to a **scenario**
 
 ## Contents
-1. [[#1. Big Data Services]] — pp. 5–14
-   - [[#1.1 EI — full-stack, all-scenario]]
-   - [[#1.2 MRS — MapReduce Service]]
-   - [[#1.3 DLI — Data Lake Insight]]
-   - [[#1.4 GaussDB(DWS)]]
-   - [[#1.5 Case — game data analysis]]
-   - [[#1.6 DataArts Studio]]
-2. [[#2. AI Services — ModelArts]] — pp. 16–20
-3. [[#3. Media Services]] — pp. 22–31
-4. [[#Quiz]] · [[#Exam Cheat Sheet]]
+1. [1. Big Data Services](#1-big-data-services) — pp. 5–14
+   - [1.1 EI — full-stack, all-scenario](#11-ei--full-stack-all-scenario)
+   - [1.2 MRS — MapReduce Service](#12-mrs--mapreduce-service)
+   - [1.3 DLI — Data Lake Insight](#13-dli--data-lake-insight)
+   - [1.4 GaussDB(DWS)](#14-gaussdbdws)
+   - [1.5 Case — game data analysis](#15-case--game-data-analysis)
+   - [1.6 DataArts Studio](#16-dataarts-studio)
+2. [2. AI Services — ModelArts](#2-ai-services--modelarts) — pp. 16–20
+3. [3. Media Services](#3-media-services) — pp. 22–31
+4. [Quiz](#quiz) · [Exam Cheat Sheet](#exam-cheat-sheet)
 
 ---
 
 ## 1. Big Data Services
 
 ### 1.1 EI — full-stack, all-scenario
-###### [[14. Huawei Cloud Advanced Services.pdf#page=5|Page 5]]
+###### [Page 5](<../Presentations/14. Huawei Cloud Advanced Services.pdf#page=5>)
 
 | Level (top to bottom) | Components |
 |---|---|
@@ -46,9 +50,11 @@ source: "[[14. Huawei Cloud Advanced Services.pdf]]"
 | Deployment | Public cloud, hybrid cloud, **IES** (Intelligent EdgeSite), **IEF** (Intelligent EdgeFabric) |
 
 ### 1.2 MRS — MapReduce Service
-###### [[14. Huawei Cloud Advanced Services.pdf#page=6|Pages 6–7]]
+###### [Pages 6–7](<../Presentations/14. Huawei Cloud Advanced Services.pdf#page=6>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **MRS** provides high-performance **Hadoop** components: **Hudi, ClickHouse, Spark, Flink, Kafka, HBase** — for **data lakes, data warehouses, BI, and AI**. An **all-in-one** big data platform.
 
 **Components (p. 6)**
@@ -72,9 +78,11 @@ source: "[[14. Huawei Cloud Advanced Services.pdf]]"
 | **Real-time data processing** | Processing **on arrival**: anomaly/fraud detection, alarms, process monitoring | **IoE**: tens of thousands of elevators → MRS streaming clusters, real-time alarms |
 
 ### 1.3 DLI — Data Lake Insight
-###### [[14. Huawei Cloud Advanced Services.pdf#page=8|Page 8]]
+###### [Page 8](<../Presentations/14. Huawei Cloud Advanced Services.pdf#page=8>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **DLI** — a **serverless** service for **stream processing, batch processing, and interactive analytics**, fully compatible with **Apache Spark, Apache Flink**, and **openLooKeng** (based on Presto).
 
 **⭐ Features:**
@@ -85,9 +93,11 @@ source: "[[14. Huawei Cloud Advanced Services.pdf]]"
 - Resource pool: **on-demand allocation and auto scaling**
 
 ### 1.4 GaussDB(DWS)
-###### [[14. Huawei Cloud Advanced Services.pdf#page=9|Pages 9–10]]
+###### [Pages 9–10](<../Presentations/14. Huawei Cloud Advanced Services.pdf#page=9>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **GaussDB(DWS)** — an **online data processing** DB (**cloud data warehouse**): a scalable, **fully managed**, out-of-the-box analytics service. Supports **ANSI SQL 99 and SQL 2003**, the **PostgreSQL and Oracle** ecosystems; **petabyte**-scale data analysis.
 
 **How it works:** data is loaded from **OBS, MRS**, or via **CDM**; applications connect via **JDBC/ODBC**.
@@ -104,11 +114,13 @@ source: "[[14. Huawei Cloud Advanced Services.pdf]]"
 
 **Scenarios (p. 10):** **Data warehouse migration** (in-house DWs don't scale and are expensive) · **Converged big data analysis** (PB scale, real-time access) · **Enhanced ETL + real-time BI** (batch and real-time import, joining **trillions** of records within seconds) · **Real-time data analysis** (mobile Internet, IoT).
 
-> [!tip] ⭐ How to tell them apart
+> [!TIP]
+> **⭐ How to tell them apart**
+>
 > **MRS** — a Hadoop cluster "construction kit" (you manage the components). **DLI** — **serverless** Spark/Flink/SQL (pay for queries). **DWS** — a **data warehouse** (SQL, OLAP, PB). **DataArts Studio** — **management** of the entire data lifecycle.
 
 ### 1.5 Case — game data analysis
-###### [[14. Huawei Cloud Advanced Services.pdf#page=11|Pages 11–12]]
+###### [Pages 11–12](<../Presentations/14. Huawei Cloud Advanced Services.pdf#page=11>)
 
 **Pain points:** many sources, complex access, **T+1** analysis (yesterday's data is computed at night → **resources sit idle during the day**), sensitive data — **role-based** access is needed.
 
@@ -124,9 +136,11 @@ source: "[[14. Huawei Cloud Advanced Services.pdf]]"
 - **Worry-free O&M**: DLI is **serverless**
 
 ### 1.6 DataArts Studio
-###### [[14. Huawei Cloud Advanced Services.pdf#page=13|Pages 13–14]]
+###### [Pages 13–14](<../Presentations/14. Huawei Cloud Advanced Services.pdf#page=13>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **DataArts Studio** — a **one-stop** development and operations platform with **data lifecycle management**: **data integration, development, governance, services**. Supports intelligent construction of **industry knowledge bases**; includes storage, compute, and analytics engines.
 
 **⭐ Modules (p. 13)**
@@ -150,7 +164,7 @@ source: "[[14. Huawei Cloud Advanced Services.pdf]]"
 ## 2. AI Services — ModelArts
 
 ### 2.1 ⭐ ModelArts architecture
-###### [[14. Huawei Cloud Advanced Services.pdf#page=16|Page 16]]
+###### [Page 16](<../Presentations/14. Huawei Cloud Advanced Services.pdf#page=16>)
 
 | Principle | Details |
 |---|---|
@@ -162,14 +176,14 @@ source: "[[14. Huawei Cloud Advanced Services.pdf]]"
 **Platforms inside:** **data management** (datasets, **online / team / auto labeling**) → **training** (Notebook, job training, multisearch, ML Studio) → **inference** (model management, compression, **real-time / batch / edge** inference). **AI Hub**. **ExeML**: image classification, object detection, sound classification, predictive analytics, text classification. Scheduling — **Batch/Volcano/CCE**.
 
 ### 2.2 ModelArts — one-stop AI platform
-###### [[14. Huawei Cloud Advanced Services.pdf#page=17|Page 17]]
+###### [Page 17](<../Presentations/14. Huawei Cloud Advanced Services.pdf#page=17>)
 
 **Cycle:** **Data processing** (filtering, **labeling**, team/auto labeling, augmentation) → **Algorithm development** (CodeLab, **PyCharm / VS Code SDK**, JupyterLab, ML Studio, **Mind Studio**) → **Model training** (auto hyperparameter tuning, distributed, few-shot, **federated**, **reinforcement**, elastic training, **ExeML**) → **Model management** (repository, **lineage**, evaluation, conversion, diagnosis) → **Model deployment** (real-time / batch, device-edge-cloud, **auto hard example mining**) → **AI Gallery** (Notebook, datasets, **Pangu** pre-trained) → **KooGallery** (selling models and APIs). **ModelArts Studio (Workflow)** ties the stages together.
 
 **Evolution:** ModelArts 1.0 (2018, inclusive compute) → 2.0 (2019, algorithms) → **Pro** (2020, domain suites) → 3.0 (2020, enterprise) → **MLOps** (2021).
 
 ### 2.3 Case — model training in games
-###### [[14. Huawei Cloud Advanced Services.pdf#page=19|Pages 19–20]]
+###### [Pages 19–20](<../Presentations/14. Huawei Cloud Advanced Services.pdf#page=19>)
 
 **Pain points:** complex AI algorithms are needed (not enough expertise), lots of compute → rising **OpEx**.
 
@@ -182,7 +196,7 @@ source: "[[14. Huawei Cloud Advanced Services.pdf]]"
 ## 3. Media Services
 
 ### 3.1 Cloud office and Workspace
-###### [[14. Huawei Cloud Advanced Services.pdf#page=22|Pages 22–25]]
+###### [Pages 22–25](<../Presentations/14. Huawei Cloud Advanced Services.pdf#page=22>)
 
 **Evolution of the office (p. 22):** **PC** (data stored locally, risk of loss/leakage) → **traditional virtual desktops** (centralized, virtualization) → **cloud office** (data **in the cloud**, unified global deployment, fixed + mobile).
 
@@ -202,7 +216,7 @@ source: "[[14. Huawei Cloud Advanced Services.pdf]]"
 **Scenarios (p. 25):** secure office, **software R&D**, **customer services** (call centers), collaborative office, multi-branch, **media production**, **industrial design**, **game design**, **virtual humans**, **architectural design (BIM)**.
 
 ### 3.2 Huawei Cloud Meeting
-###### [[14. Huawei Cloud Advanced Services.pdf#page=26|Pages 26–28]]
+###### [Pages 26–28](<../Presentations/14. Huawei Cloud Advanced Services.pdf#page=26>)
 
 **Scenarios (p. 26):** office and government (administrative, international, routine meetings, training) + industries (**online education, telemedicine, remote emergency command**).
 
@@ -218,20 +232,24 @@ source: "[[14. Huawei Cloud Advanced Services.pdf]]"
 **Cloud Meeting (p. 28):** **30 years** of Huawei audio/video expertise. **2 solutions** (OneMeeting, SmartRooms) · **5 products** (Cloud meeting, **Webinar**, SmartRooms, **APIs & SDKs**, Professional service) · **N device types** (PC/phone/tablet, **IdeaHub**, partner screens) · **One global media network**.
 
 ### 3.3 ⭐ Huawei Cloud Live
-###### [[14. Huawei Cloud Advanced Services.pdf#page=29|Page 29]]
+###### [Page 29](<../Presentations/14. Huawei Cloud Advanced Services.pdf#page=29>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **Live** — **ingestion and distribution** of live streams + **media processing** (**transcoding, snapshot capturing, recording**) → **UHD** streaming with **low latency** at **high concurrency**. Example platforms: YouTube Live, Twitch (games), Bigo.
 
 - Streamer (mobile/PC, **Streaming SDK**) → **uplink acceleration** → **Live origin server** (transcoding, **authentication**, recording, snapshots, statistics, **delayed playback**) → **downlink acceleration** → viewers (**Player SDK**)
 - Recordings → **OBS**; live and **VOD** distribution; **stream status notifications**
 
 ### 3.4 MetaStudio and media trends
-###### [[14. Huawei Cloud Advanced Services.pdf#page=30|Pages 30–31]]
+###### [Pages 30–31](<../Presentations/14. Huawei Cloud Advanced Services.pdf#page=30>)
 
 **Three peaks of media (p. 30):** **Industrial age** (newspapers, film, TV — declining) → **Internet** (long/short videos, **short videos and livestreams overtake long-form**) → **Virtual-physical integration** (digital twin, real-world 3D, **ray tracing**, VR, **metaverse**).
 
-> [!important] MetaStudio (p. 31)
+> [!IMPORTANT]
+> **MetaStudio (p. 31)**
+>
 > A **3D digital content production pipeline** platform built together with partners.
 > **4 services:** **Modeling** (efficient 3D modeling) · **Asset management** (industry 3D assets) · **Editing** (cloud workstations, Workspace) · **Rendering** (real-time cloud native, device-cloud)
 > **4 production pipelines:** **Virtual human** · **Virtual livestreaming** · **3D enterprise space** · **Virtual-physical integration**
@@ -240,55 +258,92 @@ source: "[[14. Huawei Cloud Advanced Services.pdf]]"
 ---
 
 ## Quiz
-> [!question] (Multiple-choice) Which of the following statements about Huawei Cloud advanced services are true?
+> [!IMPORTANT]
+> **(Multiple-choice) Which of the following statements about Huawei Cloud advanced services are true?**
+>
 > A. MapReduce Service (MRS) provides Hadoop-based high-performance big data components, such as Hudi, ClickHouse, Spark, Flink, Kafka, and HBase for data lakes, data warehouses, business intelligence (BI), and AI.
 > B. DataArts Studio is a one-stop development and operations platform providing data lifecycle management. Its functions include data integration, data development, data governance, and data services. It also supports intelligent construction of industrial knowledge bases, and incorporates data foundations such as big data storage, computing, and analytics engines, helping enterprises quickly build data operations capabilities.
 > C. ModelArts is a one-stop AI platform geared toward developers and data scientists of all skill levels. It enables you to rapidly build, train, and deploy models anywhere (from the cloud to the edge), and manage full-lifecycle AI workflows. ModelArts accelerates AI development and fosters AI innovation with key capabilities, including data preprocessing and auto labeling, distributed training, automated model building, and one-click workflow executing.
 > D. Huawei Cloud Live is the cumulation of years of video expertise. It offers a secure and high-concurrency E2E livestreaming solution while delivering low-latency HD experience.
 >
-> > [!success]- Answer
-> > **ABCD**.
+> <details><summary>Answer</summary>
+>
+> **ABCD**.
+>
+> </details>
 
-> [!question] (Single-choice) Which service provides serverless Spark/Flink with standard SQL and cross-source analysis without data migration?
+> [!IMPORTANT]
+> **(Single-choice) Which service provides serverless Spark/Flink with standard SQL and cross-source analysis without data migration?**
+>
 > A. MRS  B. DLI  C. GaussDB(DWS)  D. DataArts Studio
 >
-> > [!success]- Answer
-> > **B — DLI**.
+> <details><summary>Answer</summary>
+>
+> **B — DLI**.
+>
+> </details>
 
-> [!question] (Single-choice) In the game data analysis solution, which pair decouples storage and compute?
+> [!IMPORTANT]
+> **(Single-choice) In the game data analysis solution, which pair decouples storage and compute?**
+>
 > A. RDS + DWS  B. OBS + DLI  C. DIS + MRS  D. HDFS + HBase
 >
-> > [!success]- Answer
-> > **B — OBS + DLI**.
+> <details><summary>Answer</summary>
+>
+> **B — OBS + DLI**.
+>
+> </details>
 
-> [!question] (Single-choice) Which MRS component is used for second-level queries of vehicle data by vehicle ID in IoV?
+> [!IMPORTANT]
+> **(Single-choice) Which MRS component is used for second-level queries of vehicle data by vehicle ID in IoV?**
+>
 > A. Hive  B. HBase  C. Flink  D. Kafka
 >
-> > [!success]- Answer
-> > **B — HBase**.
+> <details><summary>Answer</summary>
+>
+> **B — HBase**.
+>
+> </details>
 
-> [!question] (Single-choice) Which DataArts Studio module provides metadata collection and lineage analysis?
+> [!IMPORTANT]
+> **(Single-choice) Which DataArts Studio module provides metadata collection and lineage analysis?**
+>
 > A. DataArts Factory  B. DataArts Quality  C. DataArts Catalog  D. DataArts Security
 >
-> > [!success]- Answer
-> > **C — DataArts Catalog**.
+> <details><summary>Answer</summary>
+>
+> **C — DataArts Catalog**.
+>
+> </details>
 
-> [!question] (Multiple-choice) Which AI engines does ModelArts support?
+> [!IMPORTANT]
+> **(Multiple-choice) Which AI engines does ModelArts support?**
+>
 > A. TensorFlow  B. PyTorch  C. MindSpore  D. MoXing
 >
-> > [!success]- Answer
-> > **ABCD** (+ MXNet, Caffe, custom images).
+> <details><summary>Answer</summary>
+>
+> **ABCD** (+ MXNet, Caffe, custom images).
+>
+> </details>
 
-> [!question] (Single-choice) Which protocol does Huawei Cloud Workspace use for desktop delivery?
+> [!IMPORTANT]
+> **(Single-choice) Which protocol does Huawei Cloud Workspace use for desktop delivery?**
+>
 > A. RDP  B. HDP  C. PCoIP  D. ICA
 >
-> > [!success]- Answer
-> > **B — HDP** (Huawei Delivery Protocol).
+> <details><summary>Answer</summary>
+>
+> **B — HDP** (Huawei Delivery Protocol).
+>
+> </details>
 
 ---
 
 ## Exam Cheat Sheet
-> [!summary] Must-know
+> [!NOTE]
+> **Must-know**
+>
 > - **EI** stack: General APIs (**ASR, TTS, OCR, NLP, Face, Image, Moderation**) · **ModelArts / ModelArts Pro / AI Gallery** · **Pangu** · **OptVerse** · data lake **FusionInsight** (**DataArts Studio, MRS, DWS, DLI, GES**) · **MindSpore** · GPU/NPU, x86/Arm · **IES / IEF**
 > - **MRS**: **Hadoop** (Hudi, ClickHouse, **Spark, Flink, Kafka, HBase**, Hive, Presto) for data lake/DW/BI/AI; scenarios — **10 TB in 1 h**, **HBase** for IoV, streaming for IoE
 > - **DLI**: **serverless** stream + batch + interactive; **Spark, Flink, openLooKeng (Presto)**; **ANSI SQL 2003**; **cross-source without migration**; multi-tenant

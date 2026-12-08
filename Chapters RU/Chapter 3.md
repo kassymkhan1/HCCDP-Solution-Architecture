@@ -1,28 +1,32 @@
 ---
 tags: [huawei, cloud, exam, chapter-3, ecs, compute]
-source: "[[3. Cloud Compute Solution Design.pdf]]"
+source: "3. Cloud Compute Solution Design.pdf"
 ---
 
 # Chapter 3 — Cloud Compute Solution Design
 
-> [!info] Источник
-> [[3. Cloud Compute Solution Design.pdf]] (41 стр.)
+> [!NOTE]
+> **Источник**
+>
+> [3. Cloud Compute Solution Design.pdf](<../Presentations/3. Cloud Compute Solution Design.pdf>) (41 стр.)
 
-> [!abstract] Что нужно уметь после главы
+> [!NOTE]
+> **Что нужно уметь после главы**
+>
 > 1. Знать основные compute-сервисы Huawei Cloud: **ECS, BMS, DeH**
 > 2. Выбирать тип/размер инстанса, способ инициализации, тип хранилища
-> 3. Оптимизировать compute-архитектуру по **5 принципам** (см. [[Chapter 1#4.2 ⭐ Пять принципов проектирования (Five Principles)]])
+> 3. Оптимизировать compute-архитектуру по **5 принципам** (см. [Chapter 1](<Chapter 1.md#42--пять-принципов-проектирования-five-principles>))
 
 ## Содержание
-1. [[#1. Typical Huawei Cloud Compute Services]] — стр. 5–29
-   - [[#1.2 ECS — Elastic Cloud Server]]
-   - [[#1.3 Выбор Instance Flavor]]
-   - [[#1.4 Инициализация ECS]]
-   - [[#1.5 Выбор хранилища (Storage)]]
-   - [[#1.6 DeH — Dedicated Host]]
-   - [[#1.7 BMS — Bare Metal Server]]
-2. [[#2. Five Principles of Compute Solution Design]] — стр. 31–37
-3. [[#Quiz]] · [[#Шпаргалка перед экзаменом]]
+1. [1. Typical Huawei Cloud Compute Services](#1-typical-huawei-cloud-compute-services) — стр. 5–29
+   - [1.2 ECS — Elastic Cloud Server](#12-ecs--elastic-cloud-server)
+   - [1.3 Выбор Instance Flavor](#13-выбор-instance-flavor)
+   - [1.4 Инициализация ECS](#14-инициализация-ecs)
+   - [1.5 Выбор хранилища (Storage)](#15-выбор-хранилища-storage)
+   - [1.6 DeH — Dedicated Host](#16-deh--dedicated-host)
+   - [1.7 BMS — Bare Metal Server](#17-bms--bare-metal-server)
+2. [2. Five Principles of Compute Solution Design](#2-five-principles-of-compute-solution-design) — стр. 31–37
+3. [Quiz](#quiz) · [Шпаргалка перед экзаменом](#шпаргалка-перед-экзаменом)
 
 ---
 
@@ -41,7 +45,9 @@ source: "[[3. Cloud Compute Solution Design.pdf]]"
 ### 1.2 ECS — Elastic Cloud Server
 ###### Стр. 6
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **ECS** — масштабируемый облачный сервер **по требованию** для безопасных, гибких и эффективных приложений; обеспечивает **стабильную и непрерывную** работу сервисов.
 
 Состав ECS: **CPU, Memory, Disk, NIC, Image, Network**
@@ -63,7 +69,9 @@ source: "[[3. Cloud Compute Solution Design.pdf]]"
 | `8xlarge` | **Specifications** — число vCPU | small, medium, large, xlarge, 2xlarge, 4xlarge, 8xlarge… |
 | `4` | **Memory/vCPU ratio** | 4 → **4 GiB памяти на каждый vCPU** |
 
-> [!example] Посчитать
+> [!NOTE]
+> **Посчитать**
+>
 > `c6.8xlarge.4` → xlarge = 4 vCPU, значит 8xlarge = **32 vCPU**; RAM = 32 × 4 = **128 GiB**
 > *(в Huawei Cloud: large = 2 vCPU, xlarge = 4 vCPU, 2xlarge = 8 vCPU и т.д.)*
 
@@ -79,7 +87,9 @@ General computing · General computing-basic · Large-memory · Disk-intensive �
    - менять тип, если ресурсы простаивают
    - продолжать мониторинг
 
-> [!important] Ключевая мысль
+> [!IMPORTANT]
+> **Ключевая мысль**
+>
 > Инстанс выбирают **не по отрасли или приложению**, а **по компонентам**, которые на нём работают.
 
 #### Пример: игровое приложение (разные компоненты → разные инстансы)
@@ -111,7 +121,7 @@ General computing · General computing-basic · Large-memory · Disk-intensive �
 | Billing mode, **Region & AZ**, Instance type, **Boot image**, Disk | **VPC & subnet**, **Security group**, **EIP** & traffic | ECS name, **Server backup**, **Server group**, Advanced options (user data) | Проверка и оплата |
 
 #### Способ 1: Image (IMS)
-![[Chapter 2-1796107949959.webp|387]]
+![Chapter 2-1796107949959](<../assets/Chapter-2-1796107949959.webp>)
 **Image** — **шаблон среды ECS**:
 - содержит **ограничения на тип ВМ**
 - содержит **ОС**
@@ -142,7 +152,9 @@ General computing · General computing-basic · Large-memory · Disk-intensive �
 | ✅ Плюсы | **Быстрый старт** (нужен только образ); простота | **Гибкость**, обновления почти в реальном времени (через OBS — сразу для новых серверов); **стабильно, контролируемо, изменения отслеживаемы** |
 | ❌ Минусы | **Медленное обновление** образа; **платное хранение**; создание образа трудоёмко; нужно **управлять историей образов** | **Медленное выполнение** сложных скриптов; **высокие требования** к навыкам написания |
 
-> [!important] Принцип выбора — **комбинировать (Coordination)**
+> [!IMPORTANT]
+> **Принцип выбора — **комбинировать (Coordination)****
+>
 > - **Image** — для компонентов, которые **редко меняются**
 > - **Script** — для **динамической** подстановки содержимого
 
@@ -177,7 +189,9 @@ General computing · General computing-basic · Large-memory · Disk-intensive �
 | Доступ из Интернета | **Нет**, только подключён к серверу | **Нет** | **Нет** — монтируется к серверу по сетевому адресу | **Да** (при наличии прав) |
 | Сценарии | Нагрузки на «традиционных» дисках | Swap, кэш | **Общие файлы**, медиа-обработка, контент-менеджмент | **Big data**, архивы, раздача данных в Интернет, большие объёмы |
 
-> [!tip] Мнемоника надёжности
+> [!TIP]
+> **Мнемоника надёжности**
+>
 > **EVS 9 → SFS 10 → OBS 12** девяток; Local disk — без гарантий.
 
 ---
@@ -185,7 +199,9 @@ General computing · General computing-basic · Large-memory · Disk-intensive �
 ### 1.6 DeH — Dedicated Host
 ###### Стр. 25–26
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **DeH** — **физический сервер, полностью выделенный** под ваши сервисы. Обеспечивает производительность за счёт **изоляции вычислительных ресурсов**. На DeH вы запускаете **свои ECS** (single-tenant), а не делите хост с другими арендаторами (multi-tenant).
 
 - Пользователь **видит использование ресурсов** на DeH и может **динамически распределять ВМ** по хосту
@@ -202,7 +218,9 @@ General computing · General computing-basic · Large-memory · Disk-intensive �
 ### 1.7 BMS — Bare Metal Server
 ###### Стр. 27–29
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **BMS** — выделенный **физический сервер** в single-tenant среде. Сочетает **масштабируемость ECS** и **стабильность физического сервера**. **Нет накладных расходов на виртуализацию** (no virtualization overhead).
 
 #### Функции BMS
@@ -279,19 +297,26 @@ General computing · General computing-basic · Large-memory · Disk-intensive �
 ---
 
 ## Quiz
-> [!question] (Multiple-choice) Which statements about using scripts to initialize a server are true?
+> [!IMPORTANT]
+> **(Multiple-choice) Which statements about using scripts to initialize a server are true?**
+>
 > A. Various types of scripts can be used, such as Bash and PowerShell.
 > B. If the scripts are too big, you can store them in an OBS bucket and inject them as files that can be downloaded and run after a server is created.
 > C. To update the scripts, you can modify the scripts on the started server.
 > D. Before the execution is complete, you can log in to the server.
 >
-> > [!success]- Ответ
-> > **ABD**. C — неверно: user data выполняется **один раз** при первом запуске; изменение на запущенном сервере не действует.
+> <details><summary>Ответ</summary>
+>
+> **ABD**. C — неверно: user data выполняется **один раз** при первом запуске; изменение на запущенном сервере не действует.
+>
+> </details>
 
 ---
 
 ## Шпаргалка перед экзаменом
-> [!summary] Must-know
+> [!NOTE]
+> **Must-know**
+>
 > - **Compute-сервисы**: ECS, BMS, DeH (VM/physical) · CCE, CCI (container) · FunctionGraph (function) · IMS, AS (value-added)
 > - **Flavor `c6.8xlarge.4`**: тип · поколение · размер (vCPU) · GiB RAM на vCPU
 > - **s** general, **c** compute, **m** memory; **больше поколение → выгоднее**

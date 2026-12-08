@@ -1,28 +1,32 @@
 ---
 tags: [huawei, cloud, exam, chapter-3, ecs, compute]
-source: "[[3. Cloud Compute Solution Design.pdf]]"
+source: "3. Cloud Compute Solution Design.pdf"
 ---
 
 # Chapter 3 — Cloud Compute Solution Design
 
-> [!info] Source
-> [[3. Cloud Compute Solution Design.pdf]] (41 pages)
+> [!NOTE]
+> **Source**
+>
+> [3. Cloud Compute Solution Design.pdf](<../Presentations/3. Cloud Compute Solution Design.pdf>) (41 pages)
 
-> [!abstract] What you should be able to do after this chapter
+> [!NOTE]
+> **What you should be able to do after this chapter**
+>
 > 1. Know the main Huawei Cloud compute services: **ECS, BMS, DeH**
 > 2. Choose the instance type/size, initialization method, and storage type
-> 3. Optimize the compute architecture according to the **5 principles** (see [[Chapter 1#4.2 ⭐ The Five Design Principles]])
+> 3. Optimize the compute architecture according to the **5 principles** (see [Chapter 1](<../Chapters RU/Chapter 1.md#42--the-five-design-principles>))
 
 ## Contents
-1. [[#1. Typical Huawei Cloud Compute Services]] — pp. 5–29
-   - [[#1.2 ECS — Elastic Cloud Server]]
-   - [[#1.3 Choosing an Instance Flavor]]
-   - [[#1.4 ECS Initialization]]
-   - [[#1.5 Choosing Storage]]
-   - [[#1.6 DeH — Dedicated Host]]
-   - [[#1.7 BMS — Bare Metal Server]]
-2. [[#2. Five Principles of Compute Solution Design]] — pp. 31–37
-3. [[#Quiz]] · [[#Exam Cheat Sheet]]
+1. [1. Typical Huawei Cloud Compute Services](#1-typical-huawei-cloud-compute-services) — pp. 5–29
+   - [1.2 ECS — Elastic Cloud Server](#12-ecs--elastic-cloud-server)
+   - [1.3 Choosing an Instance Flavor](#13-choosing-an-instance-flavor)
+   - [1.4 ECS Initialization](#14-ecs-initialization)
+   - [1.5 Choosing Storage](#15-choosing-storage)
+   - [1.6 DeH — Dedicated Host](#16-deh--dedicated-host)
+   - [1.7 BMS — Bare Metal Server](#17-bms--bare-metal-server)
+2. [2. Five Principles of Compute Solution Design](#2-five-principles-of-compute-solution-design) — pp. 31–37
+3. [Quiz](#quiz) · [Exam Cheat Sheet](#exam-cheat-sheet)
 
 ---
 
@@ -41,7 +45,9 @@ source: "[[3. Cloud Compute Solution Design.pdf]]"
 ### 1.2 ECS — Elastic Cloud Server
 ###### Page 6
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **ECS** — a scalable, **on-demand** cloud server for secure, flexible, and efficient applications; ensures **stable and continuous** service operation.
 
 ECS components: **CPU, Memory, Disk, NIC, Image, Network**
@@ -63,7 +69,9 @@ Positioning:
 | `8xlarge` | **Specifications** — number of vCPUs | small, medium, large, xlarge, 2xlarge, 4xlarge, 8xlarge… |
 | `4` | **Memory/vCPU ratio** | 4 → **4 GiB of memory per vCPU** |
 
-> [!example] Calculation
+> [!NOTE]
+> **Calculation**
+>
 > `c6.8xlarge.4` → xlarge = 4 vCPUs, so 8xlarge = **32 vCPUs**; RAM = 32 × 4 = **128 GiB**
 > *(in Huawei Cloud: large = 2 vCPUs, xlarge = 4 vCPUs, 2xlarge = 8 vCPUs, etc.)*
 
@@ -79,7 +87,9 @@ General computing · General computing-basic · Large-memory · Disk-intensive �
    - change the type if resources sit idle
    - keep monitoring
 
-> [!important] Key idea
+> [!IMPORTANT]
+> **Key idea**
+>
 > An instance is chosen **not by industry or application**, but **by the components** that run on it.
 
 #### Example: a gaming application (different components → different instances)
@@ -111,7 +121,7 @@ Example: 2 large servers (50 users each) **vs** 4 small ones (25 each)
 | Billing mode, **Region & AZ**, Instance type, **Boot image**, Disk | **VPC & subnet**, **Security group**, **EIP** & traffic | ECS name, **Server backup**, **Server group**, Advanced options (user data) | Review and payment |
 
 #### Method 1: Image (IMS)
-![[Chapter 2-1796107949959.webp|387]]
+![Chapter 2-1796107949959](<../assets/Chapter-2-1796107949959.webp>)
 **Image** — a **template of the ECS environment**:
 - contains **VM type restrictions**
 - contains the **OS**
@@ -142,7 +152,9 @@ Example: 2 large servers (50 users each) **vs** 4 small ones (25 each)
 | ✅ Pros | **Fast startup** (only the image is needed); simplicity | **Flexibility**, near-real-time updates (via OBS — immediately for new servers); **stable, controllable, changes are traceable** |
 | ❌ Cons | **Slow image updates**; **paid storage**; creating images is laborious; you must **manage image history** | **Slow execution** of complex scripts; **high skill requirements** for writing them |
 
-> [!important] Selection principle — **combine them (Coordination)**
+> [!IMPORTANT]
+> **Selection principle — **combine them (Coordination)****
+>
 > - **Image** — for components that **rarely change**
 > - **Script** — for **dynamic** content injection
 
@@ -177,7 +189,9 @@ Example: 2 large servers (50 users each) **vs** 4 small ones (25 each)
 | Internet access | **No**, only attached to a server | **No** | **No** — mounted to a server via a network address | **Yes** (with permissions) |
 | Scenarios | Workloads on "traditional" disks | Swap, cache | **Shared files**, media processing, content management | **Big data**, archives, serving data to the Internet, large volumes |
 
-> [!tip] Reliability mnemonic
+> [!TIP]
+> **Reliability mnemonic**
+>
 > **EVS 9 → SFS 10 → OBS 12** nines; Local disk — no guarantees.
 
 ---
@@ -185,7 +199,9 @@ Example: 2 large servers (50 users each) **vs** 4 small ones (25 each)
 ### 1.6 DeH — Dedicated Host
 ###### Pages 25–26
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **DeH** — a **physical server fully dedicated** to your services. Delivers performance through **isolation of compute resources**. On a DeH you run **your own ECSs** (single-tenant) instead of sharing the host with other tenants (multi-tenant).
 
 - The user **can see resource usage** on the DeH and can **dynamically place VMs** on the host
@@ -202,7 +218,9 @@ Example: 2 large servers (50 users each) **vs** 4 small ones (25 each)
 ### 1.7 BMS — Bare Metal Server
 ###### Pages 27–29
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **BMS** — a dedicated **physical server** in a single-tenant environment. Combines the **scalability of ECS** with the **stability of a physical server**. **No virtualization overhead**.
 
 #### BMS features
@@ -279,19 +297,26 @@ Example: 2 large servers (50 users each) **vs** 4 small ones (25 each)
 ---
 
 ## Quiz
-> [!question] (Multiple-choice) Which statements about using scripts to initialize a server are true?
+> [!IMPORTANT]
+> **(Multiple-choice) Which statements about using scripts to initialize a server are true?**
+>
 > A. Various types of scripts can be used, such as Bash and PowerShell.
 > B. If the scripts are too big, you can store them in an OBS bucket and inject them as files that can be downloaded and run after a server is created.
 > C. To update the scripts, you can modify the scripts on the started server.
 > D. Before the execution is complete, you can log in to the server.
 >
-> > [!success]- Answer
-> > **ABD**. C is false: user data runs **once** on first boot; changing it on a running server has no effect.
+> <details><summary>Answer</summary>
+>
+> **ABD**. C is false: user data runs **once** on first boot; changing it on a running server has no effect.
+>
+> </details>
 
 ---
 
 ## Exam Cheat Sheet
-> [!summary] Must-know
+> [!NOTE]
+> **Must-know**
+>
 > - **Compute services**: ECS, BMS, DeH (VM/physical) · CCE, CCI (container) · FunctionGraph (function) · IMS, AS (value-added)
 > - **Flavor `c6.8xlarge.4`**: type · generation · size (vCPU) · GiB RAM per vCPU
 > - **s** general, **c** compute, **m** memory; **newer generation → more cost-effective**

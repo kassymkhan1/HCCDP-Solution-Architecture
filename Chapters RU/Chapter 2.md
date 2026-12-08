@@ -1,40 +1,46 @@
 ---
 tags: [huawei, cloud, exam, chapter-2, architecture, ha, evolution]
-source: "[[2. Typical Service Implementation Solutions on the Cloud.pdf]]"
+source: "2. Typical Service Implementation Solutions on the Cloud.pdf"
 ---
 
 # Chapter 2 — Typical Service Implementation Solutions on the Cloud
 
-> [!info] Источник
-> [[2. Typical Service Implementation Solutions on the Cloud.pdf]] (38 стр.)
+> [!NOTE]
+> **Источник**
+>
+> [2. Typical Service Implementation Solutions on the Cloud.pdf](<../Presentations/2. Typical Service Implementation Solutions on the Cloud.pdf>) (38 стр.)
 > Номера страниц — страницы PDF (ссылки открывают нужный слайд).
 
-> [!abstract] Что нужно уметь после главы
+> [!NOTE]
+> **Что нужно уметь после главы**
+>
 > 1. Объяснить **распространённые архитектуры приложений**: 3-layer, 4-layer, MVC, microservices
 > 2. Знать **базовые инфраструктурные сервисы** Huawei Cloud (ECS, VPC, Security Group, Subnet, Network ACL, EIP, RDS, OBS, CTS, CES, IAM)
 > 3. Знать **12 шагов эволюции HA-архитектуры** и какой сервис Huawei Cloud закрывает каждый шаг
 
-> [!tip] Главная мысль главы
+> [!TIP]
+> **Главная мысль главы**
+>
 > **Application instance** — **минимальная единица** развёртывания и миграции сервиса в облако. Архитектура развивается постепенно: от одного сервера до микросервисов, и каждый шаг решает проблему предыдущего.
 
 ## Содержание
-1. [[#1. Typical Service System Construction on the Cloud]] — стр. 5–13
-   - [[#1.1 Application и Application Instance]]
-   - [[#1.2 Слои приложения (Application Layering)]]
-   - [[#1.3 Пример: интернет-магазин в облаке]]
-   - [[#1.4 Список базовых сервисов]]
-2. [[#2. Discussion on Cloud-based HA Architecture Design]] — стр. 15–34
-   - [[#2.1 Проблемы базовой архитектуры]]
-   - [[#2.2 ⭐ 12 шагов эволюции архитектуры]]
-   - [[#2.3 Подробно по шагам]]
-3. [[#Quiz]] · [[#Шпаргалка перед экзаменом]]
+1. [1. Typical Service System Construction on the Cloud](#1-typical-service-system-construction-on-the-cloud) — стр. 5–13
+   - [1.1 Application и Application Instance](#11-application-и-application-instance)
+   - [1.2 Слои приложения (Application Layering)](#12-слои-приложения-application-layering)
+   - [1.3 Пример: интернет-магазин в облаке](#13-пример-интернет-магазин-в-облаке)
+   - [1.4 Список базовых сервисов](#14-список-базовых-сервисов)
+2. [2. Discussion on Cloud-based HA Architecture Design](#2-discussion-on-cloud-based-ha-architecture-design) — стр. 15–34
+   - [2.1 Проблемы базовой архитектуры](#21-проблемы-базовой-архитектуры)
+   - [2.2 ⭐ 12 шагов эволюции архитектуры](#22--12-шагов-эволюции-архитектуры)
+   - [2.3 Подробно по шагам](#23-подробно-по-шагам)
+3. [Quiz](#quiz) · [Шпаргалка перед экзаменом](#шпаргалка-перед-экзаменом)
 
 ---
 
 ## 1. Typical Service System Construction on the Cloud
 
 ### 1.1 Application и Application Instance
-###### [[2. Typical Service Implementation Solutions on the Cloud.pdf#page=5|Стр. 5–6]]
+###### [Стр. 5–6](<../Presentations/2. Typical Service Implementation Solutions on the Cloud.pdf#page=5>)
 
 #### Определения (стр. 5)
 | Понятие | Определение |
@@ -45,14 +51,18 @@ source: "[[2. Typical Service Implementation Solutions on the Cloud.pdf]]"
 Иерархия (capability framework): **Business domain → Business sub-domain → Business capability → Business service** ↔ **Application domain/group → Application → Application system module → Application service**; данные: **Conceptual → Logical → Physical model**.
 
 #### Application vs Application Instance (стр. 6) ⭐
-> [!important] Application
+> [!IMPORTANT]
+> **Application**
+>
 > **Наименьшая единица ПО**, которая может **самостоятельно выполнить сервисный процесс** для клиента. Обязательно два элемента:
 > - **Only one vendor** — один поставщик, отвечает за **любые изменения кода**
 > - **Only one owner** — один владелец со стороны заказчика, отвечает за **жизненный цикл** (upgrade, update, replacement, elimination), решает **когда делать cutover** и **принимает** приложение
 >
 > Application = набор программных систем с уникальными vendor и owner, **без привязки к среде выполнения**.
 
-> [!important] Application Instance
+> [!IMPORTANT]
+> **Application Instance**
+>
 > **Независимая среда выполнения** приложения. Имеет **атрибуты окружения**: учётную запись и пароль, адрес доступа, переменные окружения.
 
 | Факт | Значение |
@@ -63,7 +73,7 @@ source: "[[2. Typical Service Implementation Solutions on the Cloud.pdf]]"
 ---
 
 ### 1.2 Слои приложения (Application Layering)
-###### [[2. Typical Service Implementation Solutions on the Cloud.pdf#page=7|Стр. 7–10]]
+###### [Стр. 7–10](<../Presentations/2. Typical Service Implementation Solutions on the Cloud.pdf#page=7>)
 
 #### Трёхуровневая архитектура (3-layer) (стр. 7)
 Сверху вниз:
@@ -100,13 +110,15 @@ source: "[[2. Typical Service Implementation Solutions on the Cloud.pdf]]"
 - Каждый микросервис **проектирует, разрабатывает и тестирует независимая команда**; **деплоится отдельно**
 - У каждого — **своя функция** и **свой data persistence layer** (пример: Payment, User information, Recommendation, Product catalogs)
 
-> [!tip] Как запомнить эволюцию
+> [!TIP]
+> **Как запомнить эволюцию**
+>
 > **3-layer** (просто, но раздувается) → **4-layer** (+Manager для общих вещей) → **MVC** (отделить UI от логики) → **Microservices** (независимые сервисы, команды и деплой)
 
 ---
 
 ### 1.3 Пример: интернет-магазин в облаке
-###### [[2. Typical Service Implementation Solutions on the Cloud.pdf#page=12|Стр. 11–12]]
+###### [Стр. 11–12](<../Presentations/2. Typical Service Implementation Solutions on the Cloud.pdf#page=12>)
 
 Типовая 3-layer архитектура в регионе **cn-east-3**:
 
@@ -120,7 +132,7 @@ source: "[[2. Typical Service Implementation Solutions on the Cloud.pdf]]"
 ---
 
 ### 1.4 Список базовых сервисов
-###### [[2. Typical Service Implementation Solutions on the Cloud.pdf#page=13|Стр. 13]] ⭐
+###### [Стр. 13](<../Presentations/2. Typical Service Implementation Solutions on the Cloud.pdf#page=13>) ⭐
 
 | Сервис | Суть (для экзамена) |
 |---|---|
@@ -136,13 +148,17 @@ source: "[[2. Typical Service Implementation Solutions on the Cloud.pdf]]"
 | **CES (Cloud Eye)** | **Многомерный мониторинг** (ECS, bandwidth…): метрики, **alarm rules**, выявление аномалий |
 | **IAM** | **Управление правами доступа** к облачным сервисам и ресурсам |
 
-> [!warning] Security Group vs Network ACL
+> [!WARNING]
+> **Security Group vs Network ACL**
+>
 > | | Security Group | Network ACL |
 > |---|---|---|
 > | Уровень | **Инстанс** (ECS, контейнер, БД) | **Подсеть** |
 > | Обязателен? | Да, ресурс всегда в SG | **Опционален** |
 
-> [!warning] CTS vs Cloud Eye
+> [!WARNING]
+> **CTS vs Cloud Eye**
+>
 > **CTS** = **кто и что сделал** (аудит операций) · **Cloud Eye (CES)** = **как работают ресурсы** (метрики и алармы)
 
 ---
@@ -150,15 +166,17 @@ source: "[[2. Typical Service Implementation Solutions on the Cloud.pdf]]"
 ## 2. Discussion on Cloud-based HA Architecture Design
 
 ### 2.1 Проблемы базовой архитектуры
-###### [[2. Typical Service Implementation Solutions on the Cloud.pdf#page=15|Стр. 15–16]]
-Архитектура из п. 1.3 реализует **базовые функции** сайта, но имеет много проблем. Их анализируют по **5 принципам**: **Security · Reliability · Performance · Cost-effectiveness · Maintainability** (см. [[Chapter 1#4.2 ⭐ Пять принципов проектирования (Five Principles)]]).
+###### [Стр. 15–16](<../Presentations/2. Typical Service Implementation Solutions on the Cloud.pdf#page=15>)
+Архитектура из п. 1.3 реализует **базовые функции** сайта, но имеет много проблем. Их анализируют по **5 принципам**: **Security · Reliability · Performance · Cost-effectiveness · Maintainability** (см. [Chapter 1](<Chapter 1.md#42--пять-принципов-проектирования-five-principles>)).
 
 ---
 
 ### 2.2 ⭐ 12 шагов эволюции архитектуры
-###### [[2. Typical Service Implementation Solutions on the Cloud.pdf#page=17|Стр. 17]]
+###### [Стр. 17](<../Presentations/2. Typical Service Implementation Solutions on the Cloud.pdf#page=17>)
 
-> [!note] Важно
+> [!NOTE]
+> **Важно**
+>
 > 12 шагов **не обязательно выполнять по порядку**, и **не каждый шаг обязателен** — применять **гибко, по необходимости**.
 
 | # | Шаг | Сервисы Huawei Cloud | Решает | Новая проблема |
@@ -177,7 +195,9 @@ source: "[[2. Typical Service Implementation Solutions on the Cloud.pdf]]"
 | 11 | **Multi-site & multi-active DR** | ELB (L4+L7) + **CBR** + RDS (P/S); 3rd-party: **intelligent DNS, GSLB** | Нагрузка одного сайта, доступность | Растут требования к поиску/аналитике |
 | 12 | **Microservice** | **FusionStage**, **CCE / CCI** + **SWR**, **ASM** (service mesh) | Скорость итераций, CD | Сложность распределённой системы |
 
-> [!tip] Как запомнить порядок
+> [!TIP]
+> **Как запомнить порядок**
+>
 > **Один сервер → разделить app/DB → кластер app → разделить read/write → кэш → поиск → шардинг → NoSQL → очередь → CDN → multi-site → микросервисы**
 > Логика: каждый шаг снимает «узкое место», которое было «недостатком» предыдущего.
 
@@ -186,19 +206,19 @@ source: "[[2. Typical Service Implementation Solutions on the Cloud.pdf]]"
 ### 2.3 Подробно по шагам
 
 #### Step 1: Single-Node Deployment
-###### [[2. Typical Service Implementation Solutions on the Cloud.pdf#page=18|Стр. 18]]
+###### [Стр. 18](<../Presentations/2. Typical Service Implementation Solutions on the Cloud.pdf#page=18>)
 - Всё ПО на **одном компьютере**: JVM-контейнер (**Tomcat, Jetty, JBoss**), фреймворки (JSP/Servlet, Maven + Spring + Struts + Hibernate / Spring MVC + MyBatis), СУБД (**MySQL, SQL Server, Oracle**) через **JDBC**
 - Сервис: **ECS**
 - ❌ **Resource contention** между приложением и БД; один узел не тянет нагрузку
 
 #### Step 2: Separation of Applications and Data
-###### [[2. Typical Service Implementation Solutions on the Cloud.pdf#page=19|Стр. 19]]
+###### [Стр. 19](<../Presentations/2. Typical Service Implementation Solutions on the Cloud.pdf#page=19>)
 - **БД-сервер отдельно от web-сервера** → растут **нагрузочная способность** и **DR**
 - Сервисы: **ECS + ECS (self-managed DB)** или **ECS + RDS**
 - ❌ Один app-сервер не справляется с ростом трафика; **SPOF**
 
 #### Step 3: Application Server Clusters
-###### [[2. Typical Service Implementation Solutions on the Cloud.pdf#page=20|Стр. 20–21]]
+###### [Стр. 20–21](<../Presentations/2. Typical Service Implementation Solutions on the Cloud.pdf#page=20>)
 | | **Primary/Standby** (стр. 20) | **Load Balancing** (стр. 21) |
 |---|---|---|
 | Как | ≥ 2 app-сервера, общая БД; переключение через **keepalived**; оба связаны с одним **virtual IP** | ≥ 2 app-сервера, общая БД; **ELB** распределяет трафик по алгоритму |
@@ -207,7 +227,7 @@ source: "[[2. Typical Service Implementation Solutions on the Cloud.pdf]]"
 | ❌ | **Нет балансировки** — работает только один; ограничена мощность одного сервера | Нужно обрабатывать **сессии** (cookie carrying sessions); **нагрузка на БД всё ещё высокая** |
 
 #### Step 4: Isolating Read & Write Databases
-###### [[2. Typical Service Implementation Solutions on the Cloud.pdf#page=22|Стр. 22]]
+###### [Стр. 22](<../Presentations/2. Typical Service Implementation Solutions on the Cloud.pdf#page=22>)
 - Просто разделить БД на две части нельзя → **данные станут неконсистентными**
 - Решение: **read/write isolation** + **primary/standby replication**: **запись → primary**, **чтение → standby** (синхронизация)
 - Сервисы: ECS + **RDS (primary/standby)** + ELB
@@ -215,7 +235,7 @@ source: "[[2. Typical Service Implementation Solutions on the Cloud.pdf]]"
 - ❌ **Приложение само должно выбирать источник данных** среди нескольких standby
 
 #### Step 5: Reducing the Database Read Pressure with Cache
-###### [[2. Typical Service Implementation Solutions on the Cloud.pdf#page=23|Стр. 23]]
+###### [Стр. 23](<../Presentations/2. Typical Service Implementation Solutions on the Cloud.pdf#page=23>)
 - **Правило 80/20**: малая часть **редко изменяемых, но часто читаемых** данных → кэш
 - **Local cache** — быстрый, но **без совместного доступа и HA**; **cache cluster** — **HA, shared, большая ёмкость**
 - Сервисы: ECS + RDS (P/S) + ELB + **DCS** (Distributed Cache Service, Redis)
@@ -223,7 +243,7 @@ source: "[[2. Typical Service Implementation Solutions on the Cloud.pdf]]"
 - ❌ **Неэффективный fuzzy keyword search**
 
 #### Step 6: Improving Read Efficiency Through a Search Engine
-###### [[2. Typical Service Implementation Solutions on the Cloud.pdf#page=24|Стр. 24]]
+###### [Стр. 24](<../Presentations/2. Typical Service Implementation Solutions on the Cloud.pdf#page=24>)
 - Поиск товаров по названию через **SQL `LIKE`** — **дорого и неточно**
 - Решение: **inverted index** поискового движка
 - Сервисы: … + **Elasticsearch (ES)**
@@ -231,7 +251,7 @@ source: "[[2. Typical Service Implementation Solutions on the Cloud.pdf]]"
 - ❌ **Высокая нагрузка на запись** в БД
 
 #### Step 7: Database Sharding
-###### [[2. Typical Service Implementation Solutions on the Cloud.pdf#page=25|Стр. 25–27]]
+###### [Стр. 25–27](<../Presentations/2. Typical Service Implementation Solutions on the Cloud.pdf#page=25>)
 Сервисы: ECS + RDS (P/S) + ELB + DCS + ES + **DDM** (Distributed Database Middleware)
 
 | | **Vertical partitioning** | **Horizontal partitioning** |
@@ -244,7 +264,7 @@ source: "[[2. Typical Service Implementation Solutions on the Cloud.pdf]]"
 ❌ Все пользователи ходят на **центральный сайт** → **высокая задержка** для удалённых.
 
 #### Step 8: Introducing the NoSQL Database
-###### [[2. Typical Service Implementation Solutions on the Cloud.pdf#page=28|Стр. 28]]
+###### [Стр. 28](<../Presentations/2. Typical Service Implementation Solutions on the Cloud.pdf#page=28>)
 - Проблемы реляционной БД: сбор отчётов падает на больших данных, сложные запросы тормозят остальные; **не подходит для full-text** и **переменных структур данных**
 - Решения по сценариям:
   - **MRS HDFS** — хранение огромного числа файлов
@@ -256,7 +276,7 @@ source: "[[2. Typical Service Implementation Solutions on the Cloud.pdf]]"
 - ❌ Больше компонентов → **обновления и итерации сложнее** (слишком много кода в каждом приложении)
 
 #### Step 9: Asynchronous Decoupling with Message-oriented Middleware
-###### [[2. Typical Service Implementation Solutions on the Cloud.pdf#page=29|Стр. 29]]
+###### [Стр. 29](<../Presentations/2. Typical Service Implementation Solutions on the Cloud.pdf#page=29>)
 - Проблема: подсистемы **сложные и сильно связаны** → трудно разрабатывать и поддерживать
 - **DMS** (Distributed Message Service) — fully managed очередь сообщений; **HTTP API, TCP SDK, Kafka SDK**
 - 3 сценария:
@@ -266,7 +286,7 @@ source: "[[2. Typical Service Implementation Solutions on the Cloud.pdf]]"
 - Система делится на центры: **Product center, User center, Transaction center**, связанные через message middleware
 
 #### Step 10: Nearby Access and Content Decoupling (CDN)
-###### [[2. Typical Service Implementation Solutions on the Cloud.pdf#page=30|Стр. 30]]
+###### [Стр. 30](<../Presentations/2. Typical Service Implementation Solutions on the Cloud.pdf#page=30>)
 - **Dynamic/static content decoupling**: статика отделяется от backend; кэшируется на **CDN** у провайдеров → пользователь берёт её из **ближайшего узла**
 - Как работает CDN (8 шагов):
   1. Пользователь открывает `www.example.com` → запрос в **Local DNS**
@@ -281,7 +301,7 @@ source: "[[2. Typical Service Implementation Solutions on the Cloud.pdf]]"
 - ❌ **Обновление кэша статики**, стоимость обновления front/back
 
 #### Step 11: Multi-site and Multi-active for Improved DR
-###### [[2. Typical Service Implementation Solutions on the Cloud.pdf#page=31|Стр. 31]]
+###### [Стр. 31](<../Presentations/2. Typical Service Implementation Solutions on the Cloud.pdf#page=31>)
 - Один сайт не выдерживает большой нагрузки → **DR-сайт**, **active-active** повышает конкурентность и доступность
 - Пример: on-prem production DC (80 % трафика) + Huawei Cloud (20 %), связь **private line**; **DRS** — real-time DR базы; **Auto Scaling** web/app серверов
 - Сервисы: **ELB (L4 и L7)** + **CBR** + **RDS (P/S)**; third-party: **intelligent DNS, GSLB**, application-level DR
@@ -289,7 +309,7 @@ source: "[[2. Typical Service Implementation Solutions on the Cloud.pdf]]"
 - ❌ Растут требования к поиску и аналитике — одной реляционной БД мало
 
 #### Step 12: Microservice
-###### [[2. Typical Service Implementation Solutions on the Cloud.pdf#page=32|Стр. 32–34]]
+###### [Стр. 32–34](<../Presentations/2. Typical Service Implementation Solutions on the Cloud.pdf#page=32>)
 | Часть | Суть | Сервис Huawei Cloud |
 |---|---|---|
 | **Architecture** (стр. 32) | Сервисы → компоненты, быстро собираются в систему, деплоятся независимо. Проблемы распределённости: **registration & discovery, unified access & permissions, LB, конфигурация, circuit breaker, monitoring**. Ответ: компоненты **registration/discovery, gateway, LB, tracing, centralized configuration, circuit breaker** | **FusionStage** |
@@ -299,50 +319,77 @@ source: "[[2. Typical Service Implementation Solutions on the Cloud.pdf]]"
 ---
 
 ## Quiz
-> [!question] (Multiple-choice) Which of the following statements about Huawei Cloud infrastructure service features are **false**?
+> [!IMPORTANT]
+> **(Multiple-choice) Which of the following statements about Huawei Cloud infrastructure service features are **false**?**
+>
 > A. A VPC is a logically isolated network. By default, VPCs can interconnect with each other, and subnets in a VPC are isolated from each other.
 > B. SFS provides file storage services on the cloud and has good cross-region read and write performance.
 > C. RDS is a one-stop data service provided by Huawei Cloud and has good cross-AZ HA capabilities.
 > D. IAM is a permissions management service provided by Huawei Cloud to authorize cross-account access.
 >
-> > [!success]- Ответ
-> > **AB**.
-> > A — наоборот: **VPC по умолчанию изолированы друг от друга**, а **подсети внутри одного VPC по умолчанию связаны**.
-> > B — SFS работает **внутри региона** (в пределах VPC); хорошей cross-region производительности нет.
-> > C — верно: RDS primary/standby может разворачиваться **в разных AZ**.
-> > D — верно: IAM управляет правами, а через **agency (делегирование)** даёт доступ другим аккаунтам.
+> <details><summary>Ответ</summary>
+>
+> **AB**.
+> A — наоборот: **VPC по умолчанию изолированы друг от друга**, а **подсети внутри одного VPC по умолчанию связаны**.
+> B — SFS работает **внутри региона** (в пределах VPC); хорошей cross-region производительности нет.
+> C — верно: RDS primary/standby может разворачиваться **в разных AZ**.
+> D — верно: IAM управляет правами, а через **agency (делегирование)** даёт доступ другим аккаунтам.
+>
+> </details>
 
-> [!question] (Single-choice) What is the minimum unit for migrating an application to the cloud?
+> [!IMPORTANT]
+> **(Single-choice) What is the minimum unit for migrating an application to the cloud?**
+>
 > A. Application  B. Application instance  C. Business service  D. Application group
 >
-> > [!success]- Ответ
-> > **B — application instance** (application : instance = 1 : N).
+> <details><summary>Ответ</summary>
+>
+> **B — application instance** (application : instance = 1 : N).
+>
+> </details>
 
-> [!question] (Single-choice) Which layer is added in the four-layer architecture compared with the three-layer architecture?
+> [!IMPORTANT]
+> **(Single-choice) Which layer is added in the four-layer architecture compared with the three-layer architecture?**
+>
 > A. Web  B. Service  C. Manager  D. DAO
 >
-> > [!success]- Ответ
-> > **C — Manager** (general processing layer: кэш, middleware, комбинирование DAO, обработка ответов сторонних платформ).
+> <details><summary>Ответ</summary>
+>
+> **C — Manager** (general processing layer: кэш, middleware, комбинирование DAO, обработка ответов сторонних платформ).
+>
+> </details>
 
-> [!question] (Single-choice) Product search via SQL LIKE is slow and inaccurate. Which step of the architecture evolution solves this?
+> [!IMPORTANT]
+> **(Single-choice) Product search via SQL LIKE is slow and inaccurate. Which step of the architecture evolution solves this?**
+>
 > A. Cache (DCS)  B. Search engine (Elasticsearch)  C. Database sharding (DDM)  D. CDN
 >
-> > [!success]- Ответ
-> > **B** — inverted index поискового движка.
+> <details><summary>Ответ</summary>
+>
+> **B** — inverted index поискового движка.
+>
+> </details>
 
-> [!question] (Multiple-choice) Which are problems of horizontal database partitioning?
+> [!IMPORTANT]
+> **(Multiple-choice) Which are problems of horizontal database partitioning?**
+>
 > A. SQL routing  B. Auto-increment primary keys cannot be used directly  C. Pagination queries become harder  D. Session data must be shared
 >
-> > [!success]- Ответ
-> > **ABC**. D — проблема шага 3 (load balancing).
+> <details><summary>Ответ</summary>
+>
+> **ABC**. D — проблема шага 3 (load balancing).
+>
+> </details>
 
-> [!note]
+> [!NOTE]
 > Первый вопрос — со слайда 35; остальные составлены для самопроверки по материалу главы.
 
 ---
 
 ## Шпаргалка перед экзаменом
-> [!summary] Must-know
+> [!NOTE]
+> **Must-know**
+>
 > - **Application** = 1 vendor + 1 owner, без среды выполнения · **Application instance** = среда (account/password, адрес, env vars) · **1 : N** · **instance = минимальная единица миграции**
 > - **3-layer**: UIL (Web) → BLL (Service/Domain) → DAL (DAO) · недостаток: **BLL раздувается**
 > - **4-layer**: Web → Service → **Manager** → DAO (MySQL, Oracle, HBase)

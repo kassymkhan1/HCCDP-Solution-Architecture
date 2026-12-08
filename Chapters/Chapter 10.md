@@ -1,15 +1,19 @@
 ---
 tags: [huawei, cloud, exam, chapter-10, scalability, auto-scaling, akf, cloud-eye, elb]
-source: "[[10. Highly Scalable System Design.pdf]]"
+source: "10. Highly Scalable System Design.pdf"
 ---
 
 # Chapter 10 — Highly Scalable System Design
 
-> [!info] Source
-> [[10. Highly Scalable System Design.pdf]] (50 pages)
+> [!NOTE]
+> **Source**
+>
+> [10. Highly Scalable System Design.pdf](<../Presentations/10. Highly Scalable System Design.pdf>) (50 pages)
 > Page numbers below refer to PDF pages (links open the corresponding slide).
 
-> [!abstract] What you should be able to do after this chapter
+> [!NOTE]
+> **What you should be able to do after this chapter**
+>
 > 1. Understand what a **scalable system** is and why it's needed
 > 2. Know the **AKF Scale Cube** (X / Y / Z) and **scale-up vs scale-out**
 > 3. Know **Auto Scaling**: groups, configurations, policies, instance removal, protection, bandwidth scaling
@@ -17,20 +21,22 @@ source: "[[10. Highly Scalable System Design.pdf]]"
 > 5. Walk through the **e-commerce (VMALL)** example
 
 ## Contents
-1. [[#1. What Is a Scalable System?]] — pp. 5–19
-2. [[#2. Scalable System Design and Implementation on Huawei Cloud]] — pp. 21–35
-3. [[#3. Five Aspects of Scalable System Design]] — pp. 37–42
-4. [[#4. Scalable System Design and Practices]] — pp. 44–46
-5. [[#Quiz]] · [[#Exam Cheat Sheet]]
+1. [1. What Is a Scalable System?](#1-what-is-a-scalable-system) — pp. 5–19
+2. [2. Scalable System Design and Implementation on Huawei Cloud](#2-scalable-system-design-and-implementation-on-huawei-cloud) — pp. 21–35
+3. [3. Five Aspects of Scalable System Design](#3-five-aspects-of-scalable-system-design) — pp. 37–42
+4. [4. Scalable System Design and Practices](#4-scalable-system-design-and-practices) — pp. 44–46
+5. [Quiz](#quiz) · [Exam Cheat Sheet](#exam-cheat-sheet)
 
 ---
 
 ## 1. What Is a Scalable System?
 
 ### 1.1 Requirements and why scalability matters
-###### [[10. Highly Scalable System Design.pdf#page=5|Pages 5–9]]
+###### [Pages 5–9](<../Presentations/10. Highly Scalable System Design.pdf#page=5>)
 
-> [!quote] Customer requirements
+> [!NOTE]
+> **Customer requirements**
+>
 > The whole cluster runs and **waits for peaks** — wasteful. How many servers are really needed? Can servers be **added/removed automatically**? How do you quickly replace a **faulty** server?
 
 **⭐ Why scalability (p. 6):**
@@ -45,7 +51,7 @@ source: "[[10. Highly Scalable System Design.pdf]]"
 - During promotions, the number of requests grows **hundreds of times** → server overload, bandwidth exhaustion, DB crashes, **system collapse** or high latency
 
 ### 1.2 ⭐ AKF Scale Cube
-###### [[10. Highly Scalable System Design.pdf#page=10|Pages 10–12]]
+###### [Pages 10–12](<../Presentations/10. Highly Scalable System Design.pdf#page=10>)
 
 | Axis | What it means | When to apply | Analogy (Ford) |
 |---|---|---|---|
@@ -62,20 +68,20 @@ source: "[[10. Highly Scalable System Design.pdf]]"
 | Difficulty | Replicas **share nothing** → must be **stateless** | Storage is **stateful** → **data consistency** (algorithms such as **Paxos**) |
 
 ### 1.3 ⭐ Scale-up vs Scale-out
-###### [[10. Highly Scalable System Design.pdf#page=13|Page 13]]
+###### [Page 13](<../Presentations/10. Highly Scalable System Design.pdf#page=13>)
 
 | | **Scale-up** (vertical) | **Scale-out** (horizontal) |
 |---|---|---|
 | How | Add **CPU, memory**, upgrade disks (**SAS → SSD**) | Add **nodes** (a node handles 1000 TPS → add more) |
 
 ### 1.4 Fault tolerance and availability
-###### [[10. Highly Scalable System Design.pdf#page=15|Pages 15–16]]
+###### [Pages 15–16](<../Presentations/10. Highly Scalable System Design.pdf#page=15>)
 
 - **Fault tolerance**: Auto Scaling watches the servers and **replaces faulty ones** with new ones → performance stays stable
 - **Availability (cross-AZ)**: if an AZ becomes unavailable, traffic **stops going** there, and new servers are created in a **healthy AZ**. After the AZ recovers, you can **manually remove** the added servers → the system **rebalances** servers across AZs
 
 ### 1.5 Scalability factors
-###### [[10. Highly Scalable System Design.pdf#page=17|Pages 17–19]]
+###### [Pages 17–19](<../Presentations/10. Highly Scalable System Design.pdf#page=17>)
 
 **1. Robust network architecture (p. 17)**
 - Cloud access: **ELB, EIP, NAT Gateway, IPv4/IPv6, DNS**
@@ -95,14 +101,16 @@ source: "[[10. Highly Scalable System Design.pdf]]"
 ## 2. Scalable System Design and Implementation on Huawei Cloud
 
 ### 2.1 Key elements
-###### [[10. Highly Scalable System Design.pdf#page=21|Pages 21–23]]
+###### [Pages 21–23](<../Presentations/10. Highly Scalable System Design.pdf#page=21>)
 
-> [!important] Two steps to scalability
+> [!IMPORTANT]
+> **Two steps to scalability**
+>
 > 1. **Perceivable** — know **when** to add/remove resources → **Cloud Eye**
 > 2. **Scalable** — scale **immediately** → **Auto Scaling**
 
 ### 2.2 Auto Scaling — overview
-###### [[10. Highly Scalable System Design.pdf#page=24|Pages 24–27]]
+###### [Pages 24–27](<../Presentations/10. Highly Scalable System Design.pdf#page=24>)
 
 **Capabilities (p. 24):**
 - **Starts and stops ECSs**; a group's ECSs can be in **multiple AZs**
@@ -128,7 +136,7 @@ source: "[[10. Highly Scalable System Design.pdf]]"
 **Scalable website (p. 27):** targets — **ECS and EIP bandwidth**; alarm-based (CPU, memory, network) for **fluctuating** traffic; scheduled/periodic for **predictable** traffic; flexible management: **lifecycle hooks, instance protection, standby instances**.
 
 ### 2.3 ⭐ Auto Scaling basic concepts
-###### [[10. Highly Scalable System Design.pdf#page=28|Page 28]]
+###### [Page 28](<../Presentations/10. Highly Scalable System Design.pdf#page=28>)
 
 | Concept | Contains |
 |---|---|
@@ -140,7 +148,7 @@ source: "[[10. Highly Scalable System Design.pdf]]"
 | **Bandwidth scaling** | Scaling **EIP bandwidth** according to policies |
 
 ### 2.4 ⭐ Precautions
-###### [[10. Highly Scalable System Design.pdf#page=29|Pages 29–30]]
+###### [Pages 29–30](<../Presentations/10. Highly Scalable System Design.pdf#page=29>)
 
 - **Proper scaling configuration**: **image + initialization script** = the instance works immediately after startup
 - **Proper health check**: **ELB health check > ECS health check > no checks** (order of preference)
@@ -151,7 +159,7 @@ source: "[[10. Highly Scalable System Design.pdf]]"
 - **Use existing ECS** — copy the **vCPU, memory, image, disk, type** of an existing ECS
 
 ### 2.5 ⭐ Instance removal and protection
-###### [[10. Highly Scalable System Design.pdf#page=32|Pages 32–33]]
+###### [Pages 32–33](<../Presentations/10. Highly Scalable System Design.pdf#page=32>)
 
 **Removal order:**
 1. **AZ balancing**: first instances **not in the group's AZs**, then from the AZ that has **more** instances than the others
@@ -162,17 +170,19 @@ source: "[[10. Highly Scalable System Design.pdf]]"
    - **Newest instance created from oldest AS configuration**
 3. **Manually added instances** are removed **only after** all instances added by AS have been removed; **FIFO**; manual instances — **removal, but not deletion** (taken out of the group but not deleted)
 
-> [!warning] Instance protection (p. 33)
+> [!WARNING]
+> **Instance protection (p. 33)**
+>
 > Protects selected instances from **automatic removal** during scale-in. **Does not protect** instances that **failed the health check** or that are **removed manually**.
 
 ### 2.6 Bandwidth scaling policy
-###### [[10. Highly Scalable System Design.pdf#page=34|Page 34]]
+###### [Page 34](<../Presentations/10. Highly Scalable System Design.pdf#page=34>)
 - Basic information: name, resource type, policy type, conditions
 - Types: **Alarm, Scheduled, Periodic**
 - Metrics: **inbound/outbound bandwidth**, **inbound/outbound traffic**, **outbound bandwidth usage**
 
 ### 2.7 Auto Scaling limitations
-###### [[10. Highly Scalable System Design.pdf#page=35|Page 35]]
+###### [Page 35](<../Presentations/10. Highly Scalable System Design.pdf#page=35>)
 - AS has a **"slope"** — resources catch up with load with a delay
 - In **extreme** cases, **manual scaling** helps
 - **Tuning** AS settings → ideal scalability
@@ -182,11 +192,11 @@ source: "[[10. Highly Scalable System Design.pdf]]"
 ## 3. Five Aspects of Scalable System Design
 
 ### 3.1 Typical architecture (p. 37)
-###### [[10. Highly Scalable System Design.pdf#page=37|Page 37]]
+###### [Page 37](<../Presentations/10. Highly Scalable System Design.pdf#page=37>)
 A region (e.g. **cn-east-3**), **2 AZs**, a VPC with subnets: **external access** (NAT Gateway, ELB) → **front-end** (web servers + **AS**) → **application** (app servers + **AS**, ELB) → **data** (primary/standby DB, **cache**). Outside: **DNS, CDN, OBS**, **VPC Endpoint**.
 
 ### 3.2 Five aspects
-###### [[10. Highly Scalable System Design.pdf#page=38|Pages 38–42]]
+###### [Pages 38–42](<../Presentations/10. Highly Scalable System Design.pdf#page=38>)
 
 | Aspect | Key points |
 |---|---|
@@ -199,7 +209,7 @@ A region (e.g. **cn-east-3**), **2 AZs**, a VPC with subnets: **external access*
 ---
 
 ## 4. Scalable System Design and Practices
-###### [[10. Highly Scalable System Design.pdf#page=44|Pages 44–46]]
+###### [Pages 44–46](<../Presentations/10. Highly Scalable System Design.pdf#page=44>)
 
 **E-commerce scenarios (p. 44):** front-end (PC, WAP, apps, booking, flash sale) → middle-end (**OMS**, PMS, user center, promotion, inventory; RPC framework, message bus, monitoring, config center) → back-end (**OFS, WMS**, invoicing, settlement, ERP) + third-party (payment, credit, logistics).
 
@@ -208,7 +218,9 @@ A region (e.g. **cn-east-3**), **2 AZs**, a VPC with subnets: **external access*
 - **Idle resources** after promotions
 - **Attacks and scalpers**
 
-> [!example] Highly scalable e-commerce architecture (p. 46)
+> [!NOTE]
+> **Highly scalable e-commerce architecture (p. 46)**
+>
 > - **Dual-AZ** — high availability and reliability
 > - **ELB + Auto Scaling** — fast response to sudden and forecast spikes
 > - **Horizontal and vertical** scaling of **GaussDB** nodes
@@ -218,54 +230,91 @@ A region (e.g. **cn-east-3**), **2 AZs**, a VPC with subnets: **external access*
 ---
 
 ## Quiz
-> [!question] (Multiple-choice) Which of the following are key services in elastic system design on Huawei Cloud?
+> [!IMPORTANT]
+> **(Multiple-choice) Which of the following are key services in elastic system design on Huawei Cloud?**
+>
 > A. Auto Scaling
 > B. ELB
 > C. Cloud Eye
 > D. CDN
 >
-> > [!success]- Answer
-> > **ABC**. Cloud Eye — **perceivable** (when), Auto Scaling — **scalable** (scale), ELB — distribution to healthy ECSs. CDN speeds up content but isn't a key element of elasticity.
+> <details><summary>Answer</summary>
+>
+> **ABC**. Cloud Eye — **perceivable** (when), Auto Scaling — **scalable** (scale), ELB — distribution to healthy ECSs. CDN speeds up content but isn't a key element of elasticity.
+>
+> </details>
 
-> [!question] (Single-choice) Splitting a monolith into microservices and scaling specific microservices corresponds to which AKF axis?
+> [!IMPORTANT]
+> **(Single-choice) Splitting a monolith into microservices and scaling specific microservices corresponds to which AKF axis?**
+>
 > A. X  B. Y  C. Z  D. None
 >
-> > [!success]- Answer
-> > **B — Y-axis** (function decoupling). X — cloning, Z — data partitioning (e.g. by region).
+> <details><summary>Answer</summary>
+>
+> **B — Y-axis** (function decoupling). X — cloning, Z — data partitioning (e.g. by region).
+>
+> </details>
 
-> [!question] (Single-choice) Replacing a SAS disk with an SSD and adding memory is an example of:
+> [!IMPORTANT]
+> **(Single-choice) Replacing a SAS disk with an SSD and adding memory is an example of:**
+>
 > A. Scale-out  B. Scale-up  C. Z-axis scaling  D. Data replication
 >
-> > [!success]- Answer
-> > **B — Scale-up** (vertical).
+> <details><summary>Answer</summary>
+>
+> **B — Scale-up** (vertical).
+>
+> </details>
 
-> [!question] (Single-choice) A website has predictable traffic peaks every evening at 22:00. Which AS policy is most suitable?
+> [!IMPORTANT]
+> **(Single-choice) A website has predictable traffic peaks every evening at 22:00. Which AS policy is most suitable?**
+>
 > A. Alarm-based  B. Scheduled / Periodic  C. Manual only  D. Bandwidth only
 >
-> > [!success]- Answer
-> > **B** — proactive scaling for predictable load.
-
-> [!question] (True/False) Instance protection prevents an instance from being removed even if it fails a health check.
+> <details><summary>Answer</summary>
 >
-> > [!success]- Answer
-> > **False** — protection **does not apply** to instances that fail the health check or are removed manually.
+> **B** — proactive scaling for predictable load.
+>
+> </details>
 
-> [!question] (Single-choice) Which health check is preferred for an AS group?
+> [!IMPORTANT]
+> **(True/False) Instance protection prevents an instance from being removed even if it fails a health check.**
+>
+>
+> <details><summary>Answer</summary>
+>
+> **False** — protection **does not apply** to instances that fail the health check or are removed manually.
+>
+> </details>
+
+> [!IMPORTANT]
+> **(Single-choice) Which health check is preferred for an AS group?**
+>
 > A. No health check  B. ECS health check  C. ELB health check  D. DNS health check
 >
-> > [!success]- Answer
-> > **C — ELB health check** (> ECS > none).
+> <details><summary>Answer</summary>
+>
+> **C — ELB health check** (> ECS > none).
+>
+> </details>
 
-> [!question] (Multiple-choice) Which are AS instance removal policies?
+> [!IMPORTANT]
+> **(Multiple-choice) Which are AS instance removal policies?**
+>
 > A. Oldest instance  B. Newest instance  C. Oldest instance created from oldest AS configuration  D. Instance with highest CPU
 >
-> > [!success]- Answer
-> > **ABC** (+ **Newest instance created from oldest AS configuration**).
+> <details><summary>Answer</summary>
+>
+> **ABC** (+ **Newest instance created from oldest AS configuration**).
+>
+> </details>
 
 ---
 
 ## Exam Cheat Sheet
-> [!summary] Must-know
+> [!NOTE]
+> **Must-know**
+>
 > - Why scalability: **lower costs** + **replacing faulty servers**; non-scalable e-commerce wastes **> 70%**; during promotions load grows ×**hundreds**
 > - **AKF Scale Cube**: **X** — cloning (product launch) · **Y** — functional decomposition/microservices (complex logic, large teams) · **Z** — data partitioning (region, large systems)
 > - X-axis: **load balancing** (stateless replicas; reverse proxy, DNS polling, consistent hashing) and **data replication** (primary/secondary, dual-active; consistency — **Paxos**)

@@ -1,15 +1,19 @@
 ---
 tags: [huawei, cloud, exam, chapter-11, dr, ha, rto, rpo, sla, chaos-engineering, two-city-three-center]
-source: "[[11. Disaster Recovery System Design.pdf]]"
+source: "11. Disaster Recovery System Design.pdf"
 ---
 
 # Chapter 11 — Disaster Recovery System Design
 
-> [!info] Источник
-> [[11. Disaster Recovery System Design.pdf]] (50 стр.)
+> [!NOTE]
+> **Источник**
+>
+> [11. Disaster Recovery System Design.pdf](<../Presentations/11. Disaster Recovery System Design.pdf>) (50 стр.)
 > Номера страниц ниже — страницы PDF (ссылки открывают нужный слайд). В PDF номер на слайде местами не совпадает с номером страницы — ориентируйтесь на ссылки.
 
-> [!abstract] Что нужно уметь после главы
+> [!NOTE]
+> **Что нужно уметь после главы**
+>
 > 1. Объяснить важность **backup и DR**, понятия **RTO / RPO**
 > 2. Различать **HA** и **fault tolerance**, считать **availability** (MTBF / MTTR), знать таблицу **SLA**
 > 3. Понимать **chaos engineering** и **blast radius**
@@ -17,19 +21,21 @@ source: "[[11. Disaster Recovery System Design.pdf]]"
 > 5. Оценивать DR-архитектуру по **5 аспектам**; разобрать **VMALL**
 
 ## Содержание
-1. [[#1. Importance of Backup and DR]] — стр. 5
-2. [[#2. Definition of Service HA]] — стр. 7–20
-3. [[#3. ⭐ DR-решения — cross-AZ и cross-region HA]] — стр. 22–33
-4. [[#4. Review of DR Architecture from Five Aspects]] — стр. 35–40
-5. [[#5. DR Solution Design and Practices — VMALL]] — стр. 42–46
-6. [[#Quiz]] · [[#Шпаргалка перед экзаменом]]
+1. [1. Importance of Backup and DR](#1-importance-of-backup-and-dr) — стр. 5
+2. [2. Definition of Service HA](#2-definition-of-service-ha) — стр. 7–20
+3. [3. ⭐ DR-решения — cross-AZ и cross-region HA](#3--dr-решения--cross-az-и-cross-region-ha) — стр. 22–33
+4. [4. Review of DR Architecture from Five Aspects](#4-review-of-dr-architecture-from-five-aspects) — стр. 35–40
+5. [5. DR Solution Design and Practices — VMALL](#5-dr-solution-design-and-practices--vmall) — стр. 42–46
+6. [Quiz](#quiz) · [Шпаргалка перед экзаменом](#шпаргалка-перед-экзаменом)
 
 ---
 
 ## 1. Importance of Backup and DR
-###### [[11. Disaster Recovery System Design.pdf#page=5|Стр. 5]]
+###### [Стр. 5](<../Presentations/11. Disaster Recovery System Design.pdf#page=5>)
 
-> [!quote] Customer requirements
+> [!NOTE]
+> **Customer requirements**
+>
 > Система растёт и работает хорошо, но если что-то случится — пострадает **непрерывность бизнеса**. Нужно построить **DR-систему с нуля**.
 
 ---
@@ -37,19 +43,23 @@ source: "[[11. Disaster Recovery System Design.pdf]]"
 ## 2. Definition of Service HA
 
 ### 2.1 ⭐ RTO и RPO
-###### [[11. Disaster Recovery System Design.pdf#page=8|Стр. 8]]
+###### [Стр. 8](<../Presentations/11. Disaster Recovery System Design.pdf#page=8>)
 
-> [!important] Объективные критерии «хорошего» DR
+> [!IMPORTANT]
+> **Объективные критерии «хорошего» DR**
+>
 > | Метрика | Вопрос | Смысл |
 > |---|---|---|
 > | **RTO** — Recovery Time Objective | Сколько времени **восстанавливаться**? | **Скорость** восстановления (от сбоя до восстановления приложения) |
 > | **RPO** — Recovery Point Objective | К какому **моменту** восстанавливаемся? | **Сколько данных потеряно** (от последнего бэкапа до сбоя) |
 
-> [!tip] Как запомнить
+> [!TIP]
+> **Как запомнить**
+>
 > **RP**O — **P**oint → «точка» в прошлом, **данные**. **RT**O — **T**ime → «время» в будущем, **простой**.
 
 ### 2.2 HA vs Fault tolerance
-###### [[11. Disaster Recovery System Design.pdf#page=9|Стр. 9]]
+###### [Стр. 9](<../Presentations/11. Disaster Recovery System Design.pdf#page=9>)
 
 | | Определение |
 |---|---|
@@ -57,7 +67,7 @@ source: "[[11. Disaster Recovery System Design.pdf]]"
 | **HA** | При катастрофе система **восстанавливается за определённое время без ручного вмешательства** |
 
 ### 2.3 ⭐ SLA — таблица простоев
-###### [[11. Disaster Recovery System Design.pdf#page=11|Стр. 11]]
+###### [Стр. 11](<../Presentations/11. Disaster Recovery System Design.pdf#page=11>)
 
 | Availability | В год | В месяц | В день |
 |---|---|---|---|
@@ -68,9 +78,11 @@ source: "[[11. Disaster Recovery System Design.pdf]]"
 | **99,999 %** | **5,26 мин** | 26,28 с | 0,86 с |
 
 ### 2.4 ⭐ Формула доступности
-###### [[11. Disaster Recovery System Design.pdf#page=12|Стр. 12]]
+###### [Стр. 12](<../Presentations/11. Disaster Recovery System Design.pdf#page=12>)
 
-> [!important] Availability = MTBF / (MTBF + MTTR)
+> [!IMPORTANT]
+> **Availability = MTBF / (MTBF + MTTR)**
+>
 > - **MTBF** (Mean Time Between Failures, «средняя жизнь») → **Reliability**
 > - **MTTR** (Mean Time To Recover) → **Maintainability**
 > - Выражается как 0,999… или «**x nines**»
@@ -80,9 +92,11 @@ source: "[[11. Disaster Recovery System Design.pdf]]"
 - Пример: SLA **OBS = 99,995 %** → за **100 000 минут (~69 дней)** недоступность **< 5 минут**
 
 ### 2.5 Цель DR-дизайна и меры
-###### [[11. Disaster Recovery System Design.pdf#page=13|Стр. 13–14]]
+###### [Стр. 13–14](<../Presentations/11. Disaster Recovery System Design.pdf#page=13>)
 
-> [!warning] HA = высокая стоимость
+> [!WARNING]
+> **HA = высокая стоимость**
+>
 > Цель — **автоматическое восстановление за приемлемое время при приемлемой стоимости**. Это определяет **бизнес**.
 
 | Направление | Меры |
@@ -93,9 +107,11 @@ source: "[[11. Disaster Recovery System Design.pdf]]"
 | **Improved security capabilities** | **Automated testing**, **DR drills** |
 
 ### 2.6 ⭐ Chaos Engineering
-###### [[11. Disaster Recovery System Design.pdf#page=15|Стр. 15–19]]
+###### [Стр. 15–19](<../Presentations/11. Disaster Recovery System Design.pdf#page=15>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **Chaos Engineering** — дисциплина **экспериментов над системой** для уверенности в её способности выдерживать **турбулентные условия в production**. Лучше следить в реальном времени, чем реагировать постфактум.
 
 **Online acceptance (стр. 16):** availability = **low fault rate** + **fast fault recovery** → анализ сценариев сбоев, отказоустойчивая архитектура, планы восстановления, **fault simulations**, детерминированное восстановление.
@@ -122,7 +138,7 @@ source: "[[11. Disaster Recovery System Design.pdf]]"
 - Многие **боятся** chaos-тестов в production, т.к. blast radius трудно контролировать
 
 ### 2.7 HA Architecture Design
-###### [[11. Disaster Recovery System Design.pdf#page=20|Стр. 20]]
+###### [Стр. 20](<../Presentations/11. Disaster Recovery System Design.pdf#page=20>)
 
 HA **не независим** — реализуется вместе с: scalability design · software update & rollback · **blast radius reduction** · **tipping point test** · architecture redundancy · **AZ-level fault design** · **flow control** · incorrect content management · dependency management · fault test · **queue design** · pressure test.
 
@@ -131,7 +147,7 @@ HA **не независим** — реализуется вместе с: scala
 ## 3. ⭐ DR-решения — cross-AZ и cross-region HA
 
 ### 3.1 Solution 1: Cold Standby DR
-###### [[11. Disaster Recovery System Design.pdf#page=22|Стр. 22–24]]
+###### [Стр. 22–24](<../Presentations/11. Disaster Recovery System Design.pdf#page=22>)
 
 **Схема:** production — **свой ЦОД**; DR — Huawei Cloud.
 - Standby-**серверы созданы, но не запущены**; standby-**БД запущены**, данные синхронизируются
@@ -153,7 +169,7 @@ HA **не независим** — реализуется вместе с: scala
 | Кому | Нужен DR приложения, **не требуется очень низкий RTO**, **чувствительны к TCO** |
 
 ### 3.2 Solution 2: Hot Standby DR
-###### [[11. Disaster Recovery System Design.pdf#page=25|Стр. 25–26]]
+###### [Стр. 25–26](<../Presentations/11. Disaster Recovery System Design.pdf#page=25>)
 
 - Standby-серверы **запущены, но не обслуживают** трафик
 - БД синхронизируются (**DRS** или сторонние инструменты)
@@ -168,7 +184,7 @@ HA **не независим** — реализуется вместе с: scala
 | Кому | Нужен DR приложения с **высокими требованиями к RTO** |
 
 ### 3.3 Solution 3: Application Active-Active DR
-###### [[11. Disaster Recovery System Design.pdf#page=27|Стр. 27–28]]
+###### [Стр. 27–28](<../Presentations/11. Disaster Recovery System Design.pdf#page=27>)
 
 - Standby-серверы **запущены и обслуживают** трафик
 - **Intelligent DNS** делит трафик по политике (напр. **80 % / 20 %**); при катастрофе (по **health check домена**) — 100 % на DR
@@ -183,7 +199,7 @@ HA **не независим** — реализуется вместе с: scala
 | Кому | DR приложений с **высокой надёжностью** |
 
 ### 3.4 Solution 4: On-Cloud Intra-Region Active-Active DR
-###### [[11. Disaster Recovery System Design.pdf#page=29|Стр. 29–30]]
+###### [Стр. 29–30](<../Presentations/11. Disaster Recovery System Design.pdf#page=29>)
 
 - Одинаковые серверы в **двух AZ**, трафик поровну через **ELB**; **health check** исключает нездоровые
 - **Cross-AZ backbone** + **RDS multi-AZ** (primary/standby в разных AZ)
@@ -199,7 +215,7 @@ HA **не независим** — реализуется вместе с: scala
 | Кому | DR **в облаке, intra-city**, **zero RPO** |
 
 ### 3.5 Solution 5: On-Cloud Two-City Three-Center DR
-###### [[11. Disaster Recovery System Design.pdf#page=31|Стр. 31–32]]
+###### [Стр. 31–32](<../Presentations/11. Disaster Recovery System Design.pdf#page=31>)
 
 - На базе active-active (2 AZ в Region 1) + **standby-центр в другом регионе**
 - **DNS** маршрутизирует трафик (100 % production → при катастрофе 100 % DR)
@@ -225,7 +241,7 @@ HA **не независим** — реализуется вместе с: scala
 | **Two-city three-center** | 2 AZ + другой регион | 0 / зависит | ≈ 0 / минуты | **Самая высокая** | ELB + DNS |
 
 ### 3.7 Рекомендации по DR (стр. 33)
-###### [[11. Disaster Recovery System Design.pdf#page=33|Стр. 33]]
+###### [Стр. 33](<../Presentations/11. Disaster Recovery System Design.pdf#page=33>)
 1. **Начать планирование DR** — с простого
 2. Определить направление оптимизации **по бизнес-целям**
 3. Спроектировать и внедрить; **регулярные DR-учения** обязательны
@@ -235,9 +251,11 @@ HA **не независим** — реализуется вместе с: scala
 ## 4. Review of DR Architecture from Five Aspects
 
 ### 4.1 Huawei Cloud Two-City Three-Center DR
-###### [[11. Disaster Recovery System Design.pdf#page=35|Стр. 35]]
+###### [Стр. 35](<../Presentations/11. Disaster Recovery System Design.pdf#page=35>)
 
-> [!example] Решение
+> [!NOTE]
+> **Решение**
+>
 > **Сервисы:** **ECS, DNS, ELB, Auto Scaling, RDS, OBS** (+ AAD, WAF, Cloud Eye)
 > - Production и DR — в **двух разных регионах**
 > - Production — **2 AZ**, AS работает между AZ; DR — **1 AZ**
@@ -249,7 +267,7 @@ HA **не независим** — реализуется вместе с: scala
 > - DNS может делить нагрузку; DR обслуживает **read-only и аналитику**
 
 ### 4.2 Пять аспектов
-###### [[11. Disaster Recovery System Design.pdf#page=36|Стр. 36–40]]
+###### [Стр. 36–40](<../Presentations/11. Disaster Recovery System Design.pdf#page=36>)
 
 | Аспект | Ключевые моменты |
 |---|---|
@@ -262,7 +280,7 @@ HA **не независим** — реализуется вместе с: scala
 ---
 
 ## 5. DR Solution Design and Practices — VMALL
-###### [[11. Disaster Recovery System Design.pdf#page=42|Стр. 42–46]]
+###### [Стр. 42–46](<../Presentations/11. Disaster Recovery System Design.pdf#page=42>)
 
 **⭐ Core requirements (стр. 43)**
 
@@ -284,60 +302,102 @@ HA **не независим** — реализуется вместе с: scala
 ---
 
 ## Quiz
-> [!question] (Single-choice) When an AZ at the production site fails, which of the following services is used to switch services to the other AZ?
+> [!IMPORTANT]
+> **(Single-choice) When an AZ at the production site fails, which of the following services is used to switch services to the other AZ?**
+>
 > A. Auto Scaling
 > B. Content Delivery Network (CDN)
 > C. Domain Name Service (DNS)
 > D. Elastic Load Balance (ELB)
 >
-> > [!success]- Ответ
-> > **D — ELB** (cross-AZ, health check). **DNS** — переключение между **регионами / сайтами**.
+> <details><summary>Ответ</summary>
+>
+> **D — ELB** (cross-AZ, health check). **DNS** — переключение между **регионами / сайтами**.
+>
+> </details>
 
-> [!question] (Single-choice) Which metric describes how much data can be lost?
+> [!IMPORTANT]
+> **(Single-choice) Which metric describes how much data can be lost?**
+>
 > A. RTO  B. RPO  C. MTTR  D. SLA
 >
-> > [!success]- Ответ
-> > **B — RPO**. RTO — сколько времени на восстановление.
+> <details><summary>Ответ</summary>
+>
+> **B — RPO**. RTO — сколько времени на восстановление.
+>
+> </details>
 
-> [!question] (Single-choice) A system has MTBF = 999 h and MTTR = 1 h. What is its availability?
+> [!IMPORTANT]
+> **(Single-choice) A system has MTBF = 999 h and MTTR = 1 h. What is its availability?**
+>
 > A. 99 %  B. 99,9 %  C. 99,99 %  D. 90 %
 >
-> > [!success]- Ответ
-> > **B** — 999 / (999 + 1) = **99,9 %**.
+> <details><summary>Ответ</summary>
+>
+> **B** — 999 / (999 + 1) = **99,9 %**.
+>
+> </details>
 
-> [!question] (Single-choice) What is the approximate yearly downtime for 99.99 % availability?
+> [!IMPORTANT]
+> **(Single-choice) What is the approximate yearly downtime for 99.99 % availability?**
+>
 > A. 8.76 hours  B. 52.56 minutes  C. 5.26 minutes  D. 3.65 days
 >
-> > [!success]- Ответ
-> > **B — 52,56 мин**.
+> <details><summary>Ответ</summary>
+>
+> **B — 52,56 мин**.
+>
+> </details>
 
-> [!question] (Single-choice) Which DR solution achieves RPO = 0 and an RTO of seconds at a low cost?
+> [!IMPORTANT]
+> **(Single-choice) Which DR solution achieves RPO = 0 and an RTO of seconds at a low cost?**
+>
 > A. Cold standby  B. Hot standby  C. Application active-active  D. On-cloud intra-region active-active
 >
-> > [!success]- Ответ
-> > **D** — 2 AZ + ELB health check + RDS multi-AZ.
+> <details><summary>Ответ</summary>
+>
+> **D** — 2 AZ + ELB health check + RDS multi-AZ.
+>
+> </details>
 
-> [!question] (Single-choice) In red/blue testing, which team creates faults?
+> [!IMPORTANT]
+> **(Single-choice) In red/blue testing, which team creates faults?**
+>
 > A. Red  B. Blue  C. Both  D. Neither
 >
-> > [!success]- Ответ
-> > **B — Blue** создаёт сбои, **Red** устраняет.
-
-> [!question] (True/False) High reliability always means high availability.
+> <details><summary>Ответ</summary>
 >
-> > [!success]- Ответ
-> > **False** — нужна ещё высокая **maintainability** (низкий MTTR).
+> **B — Blue** создаёт сбои, **Red** устраняет.
+>
+> </details>
 
-> [!question] (Single-choice) In cold standby DR, how are web/app servers at the DR site configured normally?
+> [!IMPORTANT]
+> **(True/False) High reliability always means high availability.**
+>
+>
+> <details><summary>Ответ</summary>
+>
+> **False** — нужна ещё высокая **maintainability** (низкий MTTR).
+>
+> </details>
+
+> [!IMPORTANT]
+> **(Single-choice) In cold standby DR, how are web/app servers at the DR site configured normally?**
+>
 > A. Running and serving traffic  B. Running but idle  C. Created via image + AS with minimum instances = 0, not started  D. Not created
 >
-> > [!success]- Ответ
-> > **C**.
+> <details><summary>Ответ</summary>
+>
+> **C**.
+>
+> </details>
 
 ---
 
 ## Шпаргалка перед экзаменом
-> [!summary] Must-know
+> [!NOTE]
+> **Must-know**
+>
 > - **RTO** — время восстановления (скорость) · **RPO** — точка восстановления (потеря данных)
 > - **Fault tolerance** — пользователь не замечает сбоя · **HA** — восстановление за время **без ручного вмешательства**
 > - SLA: **99,9 % = 8,76 ч/год** · **99,99 % = 52,56 мин/год** · **99,999 % = 5,26 мин/год**

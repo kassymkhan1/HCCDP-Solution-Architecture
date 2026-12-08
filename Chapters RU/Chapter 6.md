@@ -1,43 +1,49 @@
 ---
 tags: [huawei, cloud, exam, chapter-6, database, rds, gaussdb, geminidb, dds, ddm, drs, dcs, cache]
-source: "[[6. Cloud Database Solution Design.pdf]]"
+source: "6. Cloud Database Solution Design.pdf"
 ---
 
 # Chapter 6 — Cloud Database Solution Design
 
-> [!info] Источник
-> [[6. Cloud Database Solution Design.pdf]] (82 стр.)
+> [!NOTE]
+> **Источник**
+>
+> [6. Cloud Database Solution Design.pdf](<../Presentations/6. Cloud Database Solution Design.pdf>) (82 стр.)
 > Номера страниц ниже — страницы PDF (ссылки открывают нужный слайд).
 
-> [!abstract] Что нужно уметь после главы
+> [!NOTE]
+> **Что нужно уметь после главы**
+>
 > 1. Знать сервисы БД Huawei Cloud: **RDS, GaussDB, DDS, GeminiDB, DDM, DRS, UGO, DCS**
 > 2. Выбирать **SQL vs NoSQL** и способ масштабирования (**scale up / out, read replicas, sharding**)
 > 3. Проектировать **кэширование** (CDN, Redis, write-through / lazy loading)
-> 4. Применять **5 принципов** проектирования к БД (см. [[Chapter 1#4.2 ⭐ Пять принципов проектирования (Five Principles)]])
+> 4. Применять **5 принципов** проектирования к БД (см. [Chapter 1](<Chapter 1.md#42--пять-принципов-проектирования-five-principles>))
 
 ## Содержание
-1. [[#1. Database Overview]] — стр. 5–10
-2. [[#2. Typical Database Services of Huawei Cloud]] — стр. 12–49
-   - [[#2.1 Портфель БД Huawei Cloud]]
-   - [[#2.2 RDS и GaussDB]]
-   - [[#2.3 HA-архитектура, бэкапы, read replicas]]
-   - [[#2.4 NoSQL — DDS]]
-   - [[#2.5 GeminiDB]]
-   - [[#2.6 Масштабирование БД — Scale up vs Scale out]]
-   - [[#2.7 DDM — Distributed Database Middleware]]
-   - [[#2.8 DRS и UGO — миграция и репликация]]
-3. [[#3. Data Caching]] — стр. 51–68
-4. [[#4. Database Solution Design Principles]] — стр. 70–76
-5. [[#5. Database Solution Design Cases]] — стр. 78
-6. [[#Quiz]] · [[#Шпаргалка перед экзаменом]]
+1. [1. Database Overview](#1-database-overview) — стр. 5–10
+2. [2. Typical Database Services of Huawei Cloud](#2-typical-database-services-of-huawei-cloud) — стр. 12–49
+   - [2.1 Портфель БД Huawei Cloud](#21-портфель-бд-huawei-cloud)
+   - [2.2 RDS и GaussDB](#22-rds-и-gaussdb)
+   - [2.3 HA-архитектура, бэкапы, read replicas](#23-ha-архитектура-бэкапы-read-replicas)
+   - [2.4 NoSQL — DDS](#24-nosql--dds)
+   - [2.5 GeminiDB](#25-geminidb)
+   - [2.6 Масштабирование БД — Scale up vs Scale out](#26-масштабирование-бд--scale-up-vs-scale-out)
+   - [2.7 DDM — Distributed Database Middleware](#27-ddm--distributed-database-middleware)
+   - [2.8 DRS и UGO — миграция и репликация](#28-drs-и-ugo--миграция-и-репликация)
+3. [3. Data Caching](#3-data-caching) — стр. 51–68
+4. [4. Database Solution Design Principles](#4-database-solution-design-principles) — стр. 70–76
+5. [5. Database Solution Design Cases](#5-database-solution-design-cases) — стр. 78
+6. [Quiz](#quiz) · [Шпаргалка перед экзаменом](#шпаргалка-перед-экзаменом)
 
 ---
 
 ## 1. Database Overview
-###### [[6. Cloud Database Solution Design.pdf#page=5|Стр. 5–10]]
+###### [Стр. 5–10](<../Presentations/6. Cloud Database Solution Design.pdf#page=5>)
 
 ### 1.1 Требования клиента и выбор движка (стр. 5–8)
-> [!example] Кейс
+> [!NOTE]
+> **Кейс**
+>
 > «Нужна система управления пользователями (БД для **информации о пользователях**) + сбор **рабочих данных умных устройств**: **очень много записей**, но **каждая маленькая**. **HA серверов не важна**, но **надёжность БД обязательна**».
 >
 > Разбор: пользователи — **структурированные** данные → **реляционная** БД (MySQL/PostgreSQL → **RDS**). Данные устройств (много мелких записей, полуструктурированные) → **NoSQL** (MongoDB/Cassandra → **DDS / GeminiDB**). Надёжность — бэкапы в **OBS**.
@@ -76,7 +82,7 @@ source: "[[6. Cloud Database Solution Design.pdf]]"
 ## 2. Typical Database Services of Huawei Cloud
 
 ### 2.1 Портфель БД Huawei Cloud
-###### [[6. Cloud Database Solution Design.pdf#page=12|Стр. 12]]
+###### [Стр. 12](<../Presentations/6. Cloud Database Solution Design.pdf#page=12>)
 
 | Категория | Сервисы |
 |---|---|
@@ -87,15 +93,19 @@ source: "[[6. Cloud Database Solution Design.pdf]]"
 ---
 
 ### 2.2 RDS и GaussDB
-###### [[6. Cloud Database Solution Design.pdf#page=13|Стр. 13–14]]
+###### [Стр. 13–14](<../Presentations/6. Cloud Database Solution Design.pdf#page=13>)
 
-> [!important] RDS — Relational Database Service
+> [!IMPORTANT]
+> **RDS — Relational Database Service**
+>
 > - **Облачный онлайн реляционный** сервис БД
 > - Движки: **MySQL, PostgreSQL, SQL Server, MariaDB**
 > - Режимы: **single** или **primary/standby**; создание инстанса **за минуты**
 > - Даёт: **HA, DR, backup & restore, elastic scaling, мониторинг производительности** → меньше сложность и затраты O&M
 
-> [!important] GaussDB
+> [!IMPORTANT]
+> **GaussDB**
+>
 > - **Enterprise-grade распределённая реляционная** БД Huawei на базе экосистемы **openGauss**
 > - **HTAP** (hybrid transactional/analytical processing)
 > - **Strong consistency** для распределённых транзакций
@@ -106,7 +116,7 @@ source: "[[6. Cloud Database Solution Design.pdf]]"
 ---
 
 ### 2.3 HA-архитектура, бэкапы, read replicas
-###### [[6. Cloud Database Solution Design.pdf#page=15|Стр. 15–19]]
+###### [Стр. 15–19](<../Presentations/6. Cloud Database Solution Design.pdf#page=15>)
 
 #### Простая архитектура (стр. 15)
 **ELB → App Servers → RDS (Primary)**, бэкапы в **OBS**.
@@ -135,20 +145,24 @@ source: "[[6. Cloud Database Solution Design.pdf]]"
 - Репликация **между AZ** в пределах региона
 - Снимают нагрузку **чтения** с primary
 
-> [!question] Обсуждение (стр. 20): а если много **конкурентных записей**?
+> [!IMPORTANT]
+> **Обсуждение (стр. 20): а если много **конкурентных записей**?**
+>
 > Read replicas помогают только с чтением. Для записи → **шардинг (DDM)**, **NoSQL**, **кэш (DCS / GeminiDB Redis)**.
 
 ---
 
 ### 2.4 NoSQL — DDS
-###### [[6. Cloud Database Solution Design.pdf#page=22|Стр. 22–25]]
+###### [Стр. 22–25](<../Presentations/6. Cloud Database Solution Design.pdf#page=22>)
 
 **Характеристики NoSQL (стр. 22):**
 1. Каждая запись — **структурированный документ**
 2. Данные ищутся **по ключу**, а не сложными запросами
 3. **Нет логических связей** между записями коллекции
 
-> [!important] DDS — Document Database Service
+> [!IMPORTANT]
+> **DDS — Document Database Service**
+>
 > - **100 % совместимость с MongoDB**
 > - Разные типы инстансов, гибкое масштабирование
 > - Визуальное управление, многоуровневая безопасность, богатые O&M-инструменты
@@ -168,9 +182,11 @@ source: "[[6. Cloud Database Solution Design.pdf]]"
 ---
 
 ### 2.5 GeminiDB
-###### [[6. Cloud Database Solution Design.pdf#page=26|Стр. 26–30]]
+###### [Стр. 26–30](<../Presentations/6. Cloud Database Solution Design.pdf#page=26>)
 
-> [!important] GeminiDB
+> [!IMPORTANT]
+> **GeminiDB**
+>
 > **Распределённая multi-model NoSQL** БД с **decoupled compute and storage** (разделение вычислений и хранения).
 > Совместима с API: **Cassandra, MongoDB, Redis, InfluxDB**.
 
@@ -193,7 +209,7 @@ source: "[[6. Cloud Database Solution Design.pdf]]"
 ---
 
 ### 2.6 Масштабирование БД — Scale up vs Scale out
-###### [[6. Cloud Database Solution Design.pdf#page=33|Стр. 33–36]]
+###### [Стр. 33–36](<../Presentations/6. Cloud Database Solution Design.pdf#page=33>)
 
 #### 3 проблемы single-node архитектуры (стр. 33)
 | Проблема | Суть |
@@ -210,14 +226,18 @@ Single-node подходит только для **малых и средних*
 | ✅ | **Просто**, масштабируется независимо | Простые устройства, **неограниченная** масштабируемость, **выше доступность** |
 | ❌ | **Быстро упирается в storage** | Нужны **технологии координации** |
 
-> [!question] Вопрос (стр. 35): если структура сложная и нужен **database/table sharding** — как упростить работу с БД? → **DDM**
+> [!IMPORTANT]
+> **Вопрос (стр. 35): если структура сложная и нужен **database/table sharding** — как упростить работу с БД? → **DDM****
+>
 
 ---
 
 ### 2.7 DDM — Distributed Database Middleware
-###### [[6. Cloud Database Solution Design.pdf#page=37|Стр. 37–44]]
+###### [Стр. 37–44](<../Presentations/6. Cloud Database Solution Design.pdf#page=37>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **DDM** — **MySQL-совместимое** middleware для решения проблем **распределённого масштабирования**.
 > Использует **RDS как storage engine**; полный lifecycle O&M: **автодеплой, database & table sharding, auto scaling, HA**.
 
@@ -252,15 +272,19 @@ Single-node подходит только для **малых и средних*
 
 **Архитектура DDM (стр. 44):** приложение → DDM → **primary + standby + read replicas** (синхронизация данных).
 
-> [!tip] Когда DDM?
+> [!TIP]
+> **Когда DDM?**
+>
 > Большие объёмы данных и высокая конкурентность на **MySQL**, когда одна RDS уже не справляется по storage/compute/записи, а переписывать приложение не хочется.
 
 ---
 
 ### 2.8 DRS и UGO — миграция и репликация
-###### [[6. Cloud Database Solution Design.pdf#page=46|Стр. 46–49]]
+###### [Стр. 46–49](<../Presentations/6. Cloud Database Solution Design.pdf#page=46>)
 
-> [!important] DRS — Data Replication Service
+> [!IMPORTANT]
+> **DRS — Data Replication Service**
+>
 > Миграция БД в облако **без простоя (no downtime)**. Поддерживает миграцию между **homogeneous, heterogeneous, distributed и sharded** БД. Интеграция данных БД → БД / DWH / big data **за секунды**.
 
 **Как устроено (стр. 46):** DRS instance (VM) — **data extraction** из source DB через **JDBC** → **data replay** в destination DB через JDBC.
@@ -281,7 +305,9 @@ Single-node подходит только для **малых и средних*
 
 Каналы: **public network / VPN / Direct Connect / VPC**.
 
-> [!important] UGO — Database and Application Migration UGO (стр. 49)
+> [!IMPORTANT]
+> **UGO — Database and Application Migration UGO (стр. 49)**
+>
 > Для **heterogeneous** миграции: **schema migration** и **конвертация SQL** приложения. Даёт: **оценку БД, миграцию объектов, автоконвертацию синтаксиса**.
 >
 > Связка: **UGO** — миграция **схемы** (heterogeneous) → **DRS** — миграция и **верификация данных** (логи изменений в real time). Цели: **RDS, GaussDB**.
@@ -289,7 +315,7 @@ Single-node подходит только для **малых и средних*
 ---
 
 ## 3. Data Caching
-###### [[6. Cloud Database Solution Design.pdf#page=51|Стр. 51–68]]
+###### [Стр. 51–68](<../Presentations/6. Cloud Database Solution Design.pdf#page=51>)
 
 ### 3.1 Данные по «температуре» (стр. 51–52)
 
@@ -328,10 +354,14 @@ Single-node подходит только для **малых и средних*
 
 ### 3.5 DCS и GeminiDB Redis API (стр. 62–64)
 
-> [!important] DCS — Distributed Cache Service
+> [!IMPORTANT]
+> **DCS — Distributed Cache Service**
+>
 > **In-memory** кэш, **совместимый с Redis**; онлайн, распределённый, надёжный, масштабируемый, простой в управлении; для **высокой конкурентности и быстрого доступа**.
 
-> [!important] GeminiDB Redis API
+> [!IMPORTANT]
+> **GeminiDB Redis API**
+>
 > - **Cloud-native, распределённая** архитектура, **decoupled storage and compute**
 > - **Полная совместимость с Redis 5.0** и ниже
 > - Enterprise-фичи: **выделенные ресурсы**, **нет traffic limiting для шардов**, масштабирование **за секунды**, единая БД упрощает архитектуру
@@ -363,7 +393,7 @@ Single-node подходит только для **малых и средних*
 ---
 
 ## 4. Database Solution Design Principles
-###### [[6. Cloud Database Solution Design.pdf#page=70|Стр. 70–76]]
+###### [Стр. 70–76](<../Presentations/6. Cloud Database Solution Design.pdf#page=70>)
 
 Пять принципов: **Security · Reliability · Performance · Cost-effectiveness · Maintainability**
 
@@ -414,9 +444,11 @@ Single-node подходит только для **малых и средних*
 ---
 
 ## 5. Database Solution Design Cases
-###### [[6. Cloud Database Solution Design.pdf#page=78|Стр. 78]]
+###### [Стр. 78](<../Presentations/6. Cloud Database Solution Design.pdf#page=78>)
 
-> [!example] Кейс: БД для flash sales (e-commerce)
+> [!NOTE]
+> **Кейс: БД для flash sales (e-commerce)**
+>
 > Требования:
 > - Каждый клиент может купить товар **только один раз** (ограниченный запас)
 > - **Огромная конкурентность**, **консистентность и надёжность** данных
@@ -434,60 +466,97 @@ Single-node подходит только для **малых и средних*
 ---
 
 ## Quiz
-> [!question] (Single-choice) When you design a database solution using Huawei Cloud services, which of the following services is recommended for reducing the impact of high-concurrency workloads on databases in a single-service scenario?
+> [!IMPORTANT]
+> **(Single-choice) When you design a database solution using Huawei Cloud services, which of the following services is recommended for reducing the impact of high-concurrency workloads on databases in a single-service scenario?**
+>
 > A. GaussDB
 > B. DCS
 > C. RDS
 > D. EVS
 >
-> > [!success]- Ответ
-> > **B — DCS** (in-memory кэш, Redis-совместимый). Кэш принимает на себя высокую конкурентную нагрузку и снижает обращения к БД. GaussDB и RDS — сами БД; EVS — блочное хранилище.
+> <details><summary>Ответ</summary>
+>
+> **B — DCS** (in-memory кэш, Redis-совместимый). Кэш принимает на себя высокую конкурентную нагрузку и снижает обращения к БД. GaussDB и RDS — сами БД; EVS — блочное хранилище.
+>
+> </details>
 
-> [!question] (Single-choice) Which DDS instance type is recommended for small and medium applications that require high availability?
+> [!IMPORTANT]
+> **(Single-choice) Which DDS instance type is recommended for small and medium applications that require high availability?**
+>
 > A. Single node  B. Replica set  C. Cluster  D. Read replica
 >
-> > [!success]- Ответ
-> > **B — Replica set**. Cluster — HA + масштабируемость; single node — некритичные данные.
+> <details><summary>Ответ</summary>
+>
+> **B — Replica set**. Cluster — HA + масштабируемость; single node — некритичные данные.
+>
+> </details>
 
-> [!question] (Single-choice) Which service is used for heterogeneous database schema migration and application SQL conversion?
+> [!IMPORTANT]
+> **(Single-choice) Which service is used for heterogeneous database schema migration and application SQL conversion?**
+>
 > A. DRS  B. DDM  C. UGO  D. DAS
 >
-> > [!success]- Ответ
-> > **C — UGO**. DRS переносит и верифицирует **данные**; DDM — шардинг.
-
-> [!question] (True/False) In the lazy loading caching strategy, data is written to both the cache and the database.
+> <details><summary>Ответ</summary>
 >
-> > [!success]- Ответ
-> > **False** — это **write-through**. При lazy loading данные пишутся только в БД, а в кэш попадают при cache miss.
+> **C — UGO**. DRS переносит и верифицирует **данные**; DDM — шардинг.
+>
+> </details>
 
-> [!question] (Multiple-choice) Which statements about GeminiDB are correct?
+> [!IMPORTANT]
+> **(True/False) In the lazy loading caching strategy, data is written to both the cache and the database.**
+>
+>
+> <details><summary>Ответ</summary>
+>
+> **False** — это **write-through**. При lazy loading данные пишутся только в БД, а в кэш попадают при cache miss.
+>
+> </details>
+
+> [!IMPORTANT]
+> **(Multiple-choice) Which statements about GeminiDB are correct?**
+>
 > A. Uses decoupled compute and storage
 > B. Compatible with Cassandra, MongoDB, Redis and InfluxDB APIs
 > C. Adding compute nodes requires copying all data
 > D. Compute nodes are stateless
 >
-> > [!success]- Ответ
-> > **ABD**. При добавлении узлов данные **не копируются** — узлы делят общие файлы данных.
+> <details><summary>Ответ</summary>
+>
+> **ABD**. При добавлении узлов данные **не копируются** — узлы делят общие файлы данных.
+>
+> </details>
 
-> [!question] (Single-choice) What is the reliability of backup data stored in OBS compared with online data on EVS?
+> [!IMPORTANT]
+> **(Single-choice) What is the reliability of backup data stored in OBS compared with online data on EVS?**
+>
 > A. 9 nines vs 12 nines  B. 12 nines vs 9 nines  C. Both 12 nines  D. Both 9 nines
 >
-> > [!success]- Ответ
-> > **B** — backup в OBS: **12 девяток**, online на EVS: **9 девяток**.
+> <details><summary>Ответ</summary>
+>
+> **B** — backup в OBS: **12 девяток**, online на EVS: **9 девяток**.
+>
+> </details>
 
-> [!question] (Single-choice) Read/write splitting in DDM is most suitable for:
+> [!IMPORTANT]
+> **(Single-choice) Read/write splitting in DDM is most suitable for:**
+>
 > A. Write-intensive, strongly consistent workloads
 > B. Read-intensive, time-insensitive queries
 > C. Distributed transactions across shards
 > D. Schema migration
 >
-> > [!success]- Ответ
-> > **B** — чтение с реплик имеет **weak consistency** (задержка доли секунды).
+> <details><summary>Ответ</summary>
+>
+> **B** — чтение с реплик имеет **weak consistency** (задержка доли секунды).
+>
+> </details>
 
 ---
 
 ## Шпаргалка перед экзаменом
-> [!summary] Must-know
+> [!NOTE]
+> **Must-know**
+>
 > - **Unstructured → OBS**, **structured → SQL (RDS)**, **semi-structured → NoSQL (DDS/GeminiDB)**
 > - **SQL**: таблицы, целостность движком, **strong consistency**, **транзакции**, scale: primary + read replicas. **NoSQL**: целостность приложением, strong/**eventual**, **нет транзакций**, scale: cluster + read replicas
 > - Cloud-native БД: клиенту остаются только **разработка и оптимизация**

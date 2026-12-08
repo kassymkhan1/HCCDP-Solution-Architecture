@@ -1,0 +1,12 @@
+# Obsidian
+.obsidian/
+.trash/
+
+# macOS
+.DS_Store
+
+# Office temp files
+~$*
+
+# Training timetable (private)
+*TrainingTimetable*

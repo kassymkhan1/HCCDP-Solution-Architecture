@@ -1,43 +1,49 @@
 ---
 tags: [huawei, cloud, exam, chapter-6, database, rds, gaussdb, geminidb, dds, ddm, drs, dcs, cache]
-source: "[[6. Cloud Database Solution Design.pdf]]"
+source: "6. Cloud Database Solution Design.pdf"
 ---
 
 # Chapter 6 — Cloud Database Solution Design
 
-> [!info] Source
-> [[6. Cloud Database Solution Design.pdf]] (82 pages)
+> [!NOTE]
+> **Source**
+>
+> [6. Cloud Database Solution Design.pdf](<../Presentations/6. Cloud Database Solution Design.pdf>) (82 pages)
 > Page numbers below refer to PDF pages (links open the corresponding slide).
 
-> [!abstract] What you should be able to do after this chapter
+> [!NOTE]
+> **What you should be able to do after this chapter**
+>
 > 1. Know Huawei Cloud's database services: **RDS, GaussDB, DDS, GeminiDB, DDM, DRS, UGO, DCS**
 > 2. Choose **SQL vs NoSQL** and the scaling method (**scale up / out, read replicas, sharding**)
 > 3. Design **caching** (CDN, Redis, write-through / lazy loading)
-> 4. Apply the **5 design principles** to databases (see [[Chapter 1#4.2 ⭐ The Five Design Principles]])
+> 4. Apply the **5 design principles** to databases (see [Chapter 1](<../Chapters RU/Chapter 1.md#42--the-five-design-principles>))
 
 ## Contents
-1. [[#1. Database Overview]] — pp. 5–10
-2. [[#2. Typical Database Services of Huawei Cloud]] — pp. 12–49
-   - [[#2.1 Huawei Cloud database portfolio]]
-   - [[#2.2 RDS and GaussDB]]
-   - [[#2.3 HA architecture, backups, read replicas]]
-   - [[#2.4 NoSQL — DDS]]
-   - [[#2.5 GeminiDB]]
-   - [[#2.6 Database scaling — Scale up vs Scale out]]
-   - [[#2.7 DDM — Distributed Database Middleware]]
-   - [[#2.8 DRS and UGO — migration and replication]]
-3. [[#3. Data Caching]] — pp. 51–68
-4. [[#4. Database Solution Design Principles]] — pp. 70–76
-5. [[#5. Database Solution Design Cases]] — p. 78
-6. [[#Quiz]] · [[#Exam Cheat Sheet]]
+1. [1. Database Overview](#1-database-overview) — pp. 5–10
+2. [2. Typical Database Services of Huawei Cloud](#2-typical-database-services-of-huawei-cloud) — pp. 12–49
+   - [2.1 Huawei Cloud database portfolio](#21-huawei-cloud-database-portfolio)
+   - [2.2 RDS and GaussDB](#22-rds-and-gaussdb)
+   - [2.3 HA architecture, backups, read replicas](#23-ha-architecture-backups-read-replicas)
+   - [2.4 NoSQL — DDS](#24-nosql--dds)
+   - [2.5 GeminiDB](#25-geminidb)
+   - [2.6 Database scaling — Scale up vs Scale out](#26-database-scaling--scale-up-vs-scale-out)
+   - [2.7 DDM — Distributed Database Middleware](#27-ddm--distributed-database-middleware)
+   - [2.8 DRS and UGO — migration and replication](#28-drs-and-ugo--migration-and-replication)
+3. [3. Data Caching](#3-data-caching) — pp. 51–68
+4. [4. Database Solution Design Principles](#4-database-solution-design-principles) — pp. 70–76
+5. [5. Database Solution Design Cases](#5-database-solution-design-cases) — p. 78
+6. [Quiz](#quiz) · [Exam Cheat Sheet](#exam-cheat-sheet)
 
 ---
 
 ## 1. Database Overview
-###### [[6. Cloud Database Solution Design.pdf#page=5|Pages 5–10]]
+###### [Pages 5–10](<../Presentations/6. Cloud Database Solution Design.pdf#page=5>)
 
 ### 1.1 Customer requirements and engine selection (pp. 5–8)
-> [!example] Case
+> [!NOTE]
+> **Case**
+>
 > "We need a user management system (a DB for **user information**) + collection of **operational data from smart devices**: **a huge number of records**, but **each one is small**. **Server HA is not important**, but **DB reliability is mandatory**."
 >
 > Analysis: users are **structured** data → a **relational** DB (MySQL/PostgreSQL → **RDS**). Device data (many small, semi-structured records) → **NoSQL** (MongoDB/Cassandra → **DDS / GeminiDB**). Reliability — backups in **OBS**.
@@ -76,7 +82,7 @@ Levels of responsibility (bottom to top): buildings → power/cooling → hardwa
 ## 2. Typical Database Services of Huawei Cloud
 
 ### 2.1 Huawei Cloud database portfolio
-###### [[6. Cloud Database Solution Design.pdf#page=12|Page 12]]
+###### [Page 12](<../Presentations/6. Cloud Database Solution Design.pdf#page=12>)
 
 | Category | Services |
 |---|---|
@@ -87,15 +93,19 @@ Levels of responsibility (bottom to top): buildings → power/cooling → hardwa
 ---
 
 ### 2.2 RDS and GaussDB
-###### [[6. Cloud Database Solution Design.pdf#page=13|Pages 13–14]]
+###### [Pages 13–14](<../Presentations/6. Cloud Database Solution Design.pdf#page=13>)
 
-> [!important] RDS — Relational Database Service
+> [!IMPORTANT]
+> **RDS — Relational Database Service**
+>
 > - A **cloud-based online relational** database service
 > - Engines: **MySQL, PostgreSQL, SQL Server, MariaDB**
 > - Modes: **single** or **primary/standby**; instance creation **in minutes**
 > - Provides: **HA, DR, backup & restore, elastic scaling, performance monitoring** → lower O&M complexity and cost
 
-> [!important] GaussDB
+> [!IMPORTANT]
+> **GaussDB**
+>
 > - Huawei's **enterprise-grade distributed relational** DB based on the **openGauss** ecosystem
 > - **HTAP** (hybrid transactional/analytical processing)
 > - **Strong consistency** for distributed transactions
@@ -106,7 +116,7 @@ Levels of responsibility (bottom to top): buildings → power/cooling → hardwa
 ---
 
 ### 2.3 HA architecture, backups, read replicas
-###### [[6. Cloud Database Solution Design.pdf#page=15|Pages 15–19]]
+###### [Pages 15–19](<../Presentations/6. Cloud Database Solution Design.pdf#page=15>)
 
 #### Simple architecture (p. 15)
 **ELB → App Servers → RDS (Primary)**, backups in **OBS**.
@@ -135,20 +145,24 @@ Levels of responsibility (bottom to top): buildings → power/cooling → hardwa
 - Replication **across AZs** within a region
 - Offload **read** traffic from the primary
 
-> [!question] Discussion (p. 20): what if there are many **concurrent writes**?
+> [!IMPORTANT]
+> **Discussion (p. 20): what if there are many **concurrent writes**?**
+>
 > Read replicas only help with reads. For writes → **sharding (DDM)**, **NoSQL**, **cache (DCS / GeminiDB Redis)**.
 
 ---
 
 ### 2.4 NoSQL — DDS
-###### [[6. Cloud Database Solution Design.pdf#page=22|Pages 22–25]]
+###### [Pages 22–25](<../Presentations/6. Cloud Database Solution Design.pdf#page=22>)
 
 **NoSQL characteristics (p. 22):**
 1. Each record is a **structured document**
 2. Data is looked up **by key**, not via complex queries
 3. **No logical relationships** between records in a collection
 
-> [!important] DDS — Document Database Service
+> [!IMPORTANT]
+> **DDS — Document Database Service**
+>
 > - **100% MongoDB compatible**
 > - Various instance types, flexible scaling
 > - Visual management, multi-layer security, rich O&M tools
@@ -168,9 +182,11 @@ Levels of responsibility (bottom to top): buildings → power/cooling → hardwa
 ---
 
 ### 2.5 GeminiDB
-###### [[6. Cloud Database Solution Design.pdf#page=26|Pages 26–30]]
+###### [Pages 26–30](<../Presentations/6. Cloud Database Solution Design.pdf#page=26>)
 
-> [!important] GeminiDB
+> [!IMPORTANT]
+> **GeminiDB**
+>
 > A **distributed multi-model NoSQL** DB with **decoupled compute and storage**.
 > Compatible with the APIs of: **Cassandra, MongoDB, Redis, InfluxDB**.
 
@@ -193,7 +209,7 @@ Levels of responsibility (bottom to top): buildings → power/cooling → hardwa
 ---
 
 ### 2.6 Database scaling — Scale up vs Scale out
-###### [[6. Cloud Database Solution Design.pdf#page=33|Pages 33–36]]
+###### [Pages 33–36](<../Presentations/6. Cloud Database Solution Design.pdf#page=33>)
 
 #### 3 problems of a single-node architecture (p. 33)
 | Problem | Essence |
@@ -210,14 +226,18 @@ Single-node is only suitable for **small and medium** systems.
 | ✅ | **Simple**, scales independently | Simple devices, **unlimited** scalability, **higher availability** |
 | ❌ | **Quickly hits the storage limit** | Requires **coordination technologies** |
 
-> [!question] Question (p. 35): if the structure is complex and **database/table sharding** is needed — how do you simplify working with the DB? → **DDM**
+> [!IMPORTANT]
+> **Question (p. 35): if the structure is complex and **database/table sharding** is needed — how do you simplify working with the DB? → **DDM****
+>
 
 ---
 
 ### 2.7 DDM — Distributed Database Middleware
-###### [[6. Cloud Database Solution Design.pdf#page=37|Pages 37–44]]
+###### [Pages 37–44](<../Presentations/6. Cloud Database Solution Design.pdf#page=37>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **DDM** — **MySQL-compatible** middleware for solving **distributed scaling** problems.
 > Uses **RDS as the storage engine**; full O&M lifecycle: **automated deployment, database & table sharding, auto scaling, HA**.
 
@@ -252,15 +272,19 @@ Single-node is only suitable for **small and medium** systems.
 
 **DDM architecture (p. 44):** application → DDM → **primary + standby + read replicas** (data synchronization).
 
-> [!tip] When to use DDM?
+> [!TIP]
+> **When to use DDM?**
+>
 > Large data volumes and high concurrency on **MySQL**, when a single RDS can no longer cope with storage/compute/writes, and you don't want to rewrite the application.
 
 ---
 
 ### 2.8 DRS and UGO — migration and replication
-###### [[6. Cloud Database Solution Design.pdf#page=46|Pages 46–49]]
+###### [Pages 46–49](<../Presentations/6. Cloud Database Solution Design.pdf#page=46>)
 
-> [!important] DRS — Data Replication Service
+> [!IMPORTANT]
+> **DRS — Data Replication Service**
+>
 > Migrates DBs to the cloud **with no downtime**. Supports migration between **homogeneous, heterogeneous, distributed, and sharded** DBs. Integrates DB data → DB / DWH / big data **within seconds**.
 
 **How it works (p. 46):** DRS instance (VM) — **data extraction** from the source DB via **JDBC** → **data replay** into the destination DB via JDBC.
@@ -281,7 +305,9 @@ Single-node is only suitable for **small and medium** systems.
 
 Channels: **public network / VPN / Direct Connect / VPC**.
 
-> [!important] UGO — Database and Application Migration UGO (p. 49)
+> [!IMPORTANT]
+> **UGO — Database and Application Migration UGO (p. 49)**
+>
 > For **heterogeneous** migration: **schema migration** and **SQL conversion** of the application. Provides: **DB assessment, object migration, automatic syntax conversion**.
 >
 > Combination: **UGO** — **schema** migration (heterogeneous) → **DRS** — migration and **verification of data** (change logs in real time). Targets: **RDS, GaussDB**.
@@ -289,7 +315,7 @@ Channels: **public network / VPN / Direct Connect / VPC**.
 ---
 
 ## 3. Data Caching
-###### [[6. Cloud Database Solution Design.pdf#page=51|Pages 51–68]]
+###### [Pages 51–68](<../Presentations/6. Cloud Database Solution Design.pdf#page=51>)
 
 ### 3.1 Data by "temperature" (pp. 51–52)
 
@@ -328,10 +354,14 @@ Chain: **customer's phone → web server → app server → RDS**
 
 ### 3.5 DCS and GeminiDB Redis API (pp. 62–64)
 
-> [!important] DCS — Distributed Cache Service
+> [!IMPORTANT]
+> **DCS — Distributed Cache Service**
+>
 > An **in-memory** cache, **Redis-compatible**; online, distributed, reliable, scalable, easy to manage; for **high concurrency and fast access**.
 
-> [!important] GeminiDB Redis API
+> [!IMPORTANT]
+> **GeminiDB Redis API**
+>
 > - **Cloud-native, distributed** architecture, **decoupled storage and compute**
 > - **Fully compatible with Redis 5.0** and earlier
 > - Enterprise features: **dedicated resources**, **no traffic limiting for shards**, scaling **within seconds**, a single DB simplifies the architecture
@@ -363,7 +393,7 @@ Chain: **customer's phone → web server → app server → RDS**
 ---
 
 ## 4. Database Solution Design Principles
-###### [[6. Cloud Database Solution Design.pdf#page=70|Pages 70–76]]
+###### [Pages 70–76](<../Presentations/6. Cloud Database Solution Design.pdf#page=70>)
 
 Five principles: **Security · Reliability · Performance · Cost-effectiveness · Maintainability**
 
@@ -414,9 +444,11 @@ Five principles: **Security · Reliability · Performance · Cost-effectiveness 
 ---
 
 ## 5. Database Solution Design Cases
-###### [[6. Cloud Database Solution Design.pdf#page=78|Page 78]]
+###### [Page 78](<../Presentations/6. Cloud Database Solution Design.pdf#page=78>)
 
-> [!example] Case: a DB for flash sales (e-commerce)
+> [!NOTE]
+> **Case: a DB for flash sales (e-commerce)**
+>
 > Requirements:
 > - Each customer can buy an item **only once** (limited stock)
 > - **Massive concurrency**, data **consistency and reliability**
@@ -434,60 +466,97 @@ Solution guidelines (based on the chapter material):
 ---
 
 ## Quiz
-> [!question] (Single-choice) When you design a database solution using Huawei Cloud services, which of the following services is recommended for reducing the impact of high-concurrency workloads on databases in a single-service scenario?
+> [!IMPORTANT]
+> **(Single-choice) When you design a database solution using Huawei Cloud services, which of the following services is recommended for reducing the impact of high-concurrency workloads on databases in a single-service scenario?**
+>
 > A. GaussDB
 > B. DCS
 > C. RDS
 > D. EVS
 >
-> > [!success]- Answer
-> > **B — DCS** (in-memory cache, Redis-compatible). The cache absorbs the high-concurrency load and reduces DB hits. GaussDB and RDS are DBs themselves; EVS is block storage.
+> <details><summary>Answer</summary>
+>
+> **B — DCS** (in-memory cache, Redis-compatible). The cache absorbs the high-concurrency load and reduces DB hits. GaussDB and RDS are DBs themselves; EVS is block storage.
+>
+> </details>
 
-> [!question] (Single-choice) Which DDS instance type is recommended for small and medium applications that require high availability?
+> [!IMPORTANT]
+> **(Single-choice) Which DDS instance type is recommended for small and medium applications that require high availability?**
+>
 > A. Single node  B. Replica set  C. Cluster  D. Read replica
 >
-> > [!success]- Answer
-> > **B — Replica set**. Cluster — HA + scalability; single node — non-core data.
+> <details><summary>Answer</summary>
+>
+> **B — Replica set**. Cluster — HA + scalability; single node — non-core data.
+>
+> </details>
 
-> [!question] (Single-choice) Which service is used for heterogeneous database schema migration and application SQL conversion?
+> [!IMPORTANT]
+> **(Single-choice) Which service is used for heterogeneous database schema migration and application SQL conversion?**
+>
 > A. DRS  B. DDM  C. UGO  D. DAS
 >
-> > [!success]- Answer
-> > **C — UGO**. DRS migrates and verifies **data**; DDM is for sharding.
-
-> [!question] (True/False) In the lazy loading caching strategy, data is written to both the cache and the database.
+> <details><summary>Answer</summary>
 >
-> > [!success]- Answer
-> > **False** — that's **write-through**. With lazy loading, data is written only to the DB and enters the cache on a cache miss.
+> **C — UGO**. DRS migrates and verifies **data**; DDM is for sharding.
+>
+> </details>
 
-> [!question] (Multiple-choice) Which statements about GeminiDB are correct?
+> [!IMPORTANT]
+> **(True/False) In the lazy loading caching strategy, data is written to both the cache and the database.**
+>
+>
+> <details><summary>Answer</summary>
+>
+> **False** — that's **write-through**. With lazy loading, data is written only to the DB and enters the cache on a cache miss.
+>
+> </details>
+
+> [!IMPORTANT]
+> **(Multiple-choice) Which statements about GeminiDB are correct?**
+>
 > A. Uses decoupled compute and storage
 > B. Compatible with Cassandra, MongoDB, Redis and InfluxDB APIs
 > C. Adding compute nodes requires copying all data
 > D. Compute nodes are stateless
 >
-> > [!success]- Answer
-> > **ABD**. When nodes are added, data is **not copied** — nodes share common data files.
+> <details><summary>Answer</summary>
+>
+> **ABD**. When nodes are added, data is **not copied** — nodes share common data files.
+>
+> </details>
 
-> [!question] (Single-choice) What is the reliability of backup data stored in OBS compared with online data on EVS?
+> [!IMPORTANT]
+> **(Single-choice) What is the reliability of backup data stored in OBS compared with online data on EVS?**
+>
 > A. 9 nines vs 12 nines  B. 12 nines vs 9 nines  C. Both 12 nines  D. Both 9 nines
 >
-> > [!success]- Answer
-> > **B** — backup in OBS: **12 nines**, online on EVS: **9 nines**.
+> <details><summary>Answer</summary>
+>
+> **B** — backup in OBS: **12 nines**, online on EVS: **9 nines**.
+>
+> </details>
 
-> [!question] (Single-choice) Read/write splitting in DDM is most suitable for:
+> [!IMPORTANT]
+> **(Single-choice) Read/write splitting in DDM is most suitable for:**
+>
 > A. Write-intensive, strongly consistent workloads
 > B. Read-intensive, time-insensitive queries
 > C. Distributed transactions across shards
 > D. Schema migration
 >
-> > [!success]- Answer
-> > **B** — reads from replicas have **weak consistency** (delay of fractions of a second).
+> <details><summary>Answer</summary>
+>
+> **B** — reads from replicas have **weak consistency** (delay of fractions of a second).
+>
+> </details>
 
 ---
 
 ## Exam Cheat Sheet
-> [!summary] Must-know
+> [!NOTE]
+> **Must-know**
+>
 > - **Unstructured → OBS**, **structured → SQL (RDS)**, **semi-structured → NoSQL (DDS/GeminiDB)**
 > - **SQL**: tables, integrity by the engine, **strong consistency**, **transactions**, scale: primary + read replicas. **NoSQL**: integrity by the application, strong/**eventual**, **no transactions**, scale: cluster + read replicas
 > - Cloud-native DB: the customer only keeps **development and optimization**

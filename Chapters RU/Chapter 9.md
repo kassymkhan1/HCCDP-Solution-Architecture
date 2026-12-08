@@ -1,40 +1,46 @@
 ---
 tags: [huawei, cloud, exam, chapter-9, distributed, elb, dns, dms, kafka, rabbitmq, rocketmq, loose-coupling]
-source: "[[9. Distributed Architecture Design.pdf]]"
+source: "9. Distributed Architecture Design.pdf"
 ---
 
 # Chapter 9 — Distributed Architecture Design
 
-> [!info] Источник
-> [[9. Distributed Architecture Design.pdf]] (37 стр.)
+> [!NOTE]
+> **Источник**
+>
+> [9. Distributed Architecture Design.pdf](<../Presentations/9. Distributed Architecture Design.pdf>) (37 стр.)
 > Номера страниц ниже — страницы PDF (ссылки открывают нужный слайд).
 
-> [!abstract] Что нужно уметь после главы
+> [!NOTE]
+> **Что нужно уметь после главы**
+>
 > 1. Понимать, зачем нужна **распределённая** и **слабосвязанная (loosely coupled)** архитектура
 > 2. Знать сервисы Huawei Cloud для неё: **ELB, DNS, DMS** (Kafka / RabbitMQ / RocketMQ), EIP, SMN
 > 3. Применять **5 принципов** проектирования к распределённой архитектуре
 
 ## Содержание
-1. [[#1. Distributed Architecture Design]] — стр. 5–10
-2. [[#2. Huawei Cloud Distributed Architecture Design and Implementation]] — стр. 12–26
-   - [[#2.1 ELB — Elastic Load Balance]]
-   - [[#2.2 DNS]]
-   - [[#2.3 DMS — Distributed Message Service]]
-3. [[#3. Five Principles of Solution Design]] — стр. 28–33
-4. [[#Quiz]] · [[#Шпаргалка перед экзаменом]]
+1. [1. Distributed Architecture Design](#1-distributed-architecture-design) — стр. 5–10
+2. [2. Huawei Cloud Distributed Architecture Design and Implementation](#2-huawei-cloud-distributed-architecture-design-and-implementation) — стр. 12–26
+   - [2.1 ELB — Elastic Load Balance](#21-elb--elastic-load-balance)
+   - [2.2 DNS](#22-dns)
+   - [2.3 DMS — Distributed Message Service](#23-dms--distributed-message-service)
+3. [3. Five Principles of Solution Design](#3-five-principles-of-solution-design) — стр. 28–33
+4. [Quiz](#quiz) · [Шпаргалка перед экзаменом](#шпаргалка-перед-экзаменом)
 
 ---
 
 ## 1. Distributed Architecture Design
 
 ### 1.1 Требования клиентов
-###### [[9. Distributed Architecture Design.pdf#page=5|Стр. 5]]
+###### [Стр. 5](<../Presentations/9. Distributed Architecture Design.pdf#page=5>)
 
-> [!quote] Customer feedback
+> [!NOTE]
+> **Customer feedback**
+>
 > При росте трафика **одного сервера недостаточно** → нужна распределённая архитектура, где ресурсы работают **вместе**, а **зависимости между компонентами снижены**: изменения в одном компоненте **не влияют** на другие.
 
 ### 1.2 Преимущества и модели
-###### [[9. Distributed Architecture Design.pdf#page=6|Стр. 6–7]]
+###### [Стр. 6–7](<../Presentations/9. Distributed Architecture Design.pdf#page=6>)
 
 **⭐ Benefits of distributed deployment:**
 - **Better fault recovery** при ошибках
@@ -47,9 +53,11 @@ source: "[[9. Distributed Architecture Design.pdf]]"
 - **Synchronous communication and coordination**
 
 ### 1.3 ⭐ Зачем слабая связанность (loose coupling)
-###### [[9. Distributed Architecture Design.pdf#page=8|Стр. 8–10]]
+###### [Стр. 8–10](<../Presentations/9. Distributed Architecture Design.pdf#page=8>)
 
-> [!warning] Distributed ≠ loosely coupled
+> [!WARNING]
+> **Distributed ≠ loosely coupled**
+>
 > Если **каждый frontend** подключён **ко всем backend**, и наоборот — это распределённая, но **сильно связанная** модель: все серверы зависят друг от друга.
 
 **Примеры слабосвязанных моделей:**
@@ -64,9 +72,11 @@ source: "[[9. Distributed Architecture Design.pdf]]"
 ## 2. Huawei Cloud Distributed Architecture Design and Implementation
 
 ### 2.1 ELB — Elastic Load Balance
-###### [[9. Distributed Architecture Design.pdf#page=12|Стр. 12–18]]
+###### [Стр. 12–18](<../Presentations/9. Distributed Architecture Design.pdf#page=12>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **ELB** автоматически распределяет входящий трафик по **нескольким backend-серверам** согласно **listening rules**. Расширяет возможности приложения и повышает доступность, **устраняя SPOF**.
 
 **Security considerations (стр. 13)**
@@ -105,13 +115,15 @@ source: "[[9. Distributed Architecture Design.pdf]]"
 | **Zero SPOFs** | Health check → трафик только на здоровые серверы |
 | **Cross-AZ load balancing** | Сбой AZ → трафик в **другие AZ** |
 
-> [!tip] ⭐ Ограничение ELB
+> [!TIP]
+> **⭐ Ограничение ELB**
+>
 > ELB распределяет трафик **в пределах одного региона**. Для балансировки **между регионами** → **DNS** (стр. 19).
 
 ---
 
 ### 2.2 DNS
-###### [[9. Distributed Architecture Design.pdf#page=20|Стр. 20–22]]
+###### [Стр. 20–22](<../Presentations/9. Distributed Architecture Design.pdf#page=20>)
 
 **Возможности DNS (стр. 20):**
 - Регистрация доменов и **public DNS resolution**
@@ -132,7 +144,7 @@ source: "[[9. Distributed Architecture Design.pdf]]"
 ---
 
 ### 2.3 DMS — Distributed Message Service
-###### [[9. Distributed Architecture Design.pdf#page=23|Стр. 23–26]]
+###### [Стр. 23–26](<../Presentations/9. Distributed Architecture Design.pdf#page=23>)
 
 **DMS (стр. 23):** высокая пропускная способность и доступность · быстрое развёртывание, **open-source совместимость с Kafka, RocketMQ, RabbitMQ** · **десятки миллионов TPS** · **24/7 O&M**, мониторинг, автообнаружение сбоев
 
@@ -145,15 +157,19 @@ source: "[[9. Distributed Architecture Design.pdf]]"
 | QPS (один узел) | **10⁶** — самый быстрый | **10⁵** | **10⁵** (выше RabbitMQ, ниже Kafka) |
 | Надёжность | Multiple replicas | Multiple replicas | **3 реплики, протокол Raft** — **наиболее консистентный** |
 
-> [!tip] Как запомнить
+> [!TIP]
+> **Как запомнить**
+>
 > **Kafka** — «скорость» (потоки, логи, big data). **RabbitMQ** — «гибкая маршрутизация» (priority, broadcast). **RocketMQ** — «порядок и консистентность» (ordered, delay, Raft).
 
 ---
 
 ## 3. Five Principles of Solution Design
-###### [[9. Distributed Architecture Design.pdf#page=28|Стр. 28–33]]
+###### [Стр. 28–33](<../Presentations/9. Distributed Architecture Design.pdf#page=28>)
 
-> [!important] 5 принципов
+> [!IMPORTANT]
+> **5 принципов**
+>
 > **Security · Reliability · Performance · Cost-effectiveness · Maintainability**
 
 ### 3.1 Security (стр. 29)
@@ -194,56 +210,93 @@ source: "[[9. Distributed Architecture Design.pdf]]"
 ---
 
 ## Quiz
-> [!question] (Single-choice) ELB distributes incoming traffic across backend servers based on the listening rules you specify. Which of the following load balancing algorithms is used to distribute requests to different backend servers based on their weights?
+> [!IMPORTANT]
+> **(Single-choice) ELB distributes incoming traffic across backend servers based on the listening rules you specify. Which of the following load balancing algorithms is used to distribute requests to different backend servers based on their weights?**
+>
 > A. Weighted round robin
 > B. Weighted least connections
 > C. Source IP hash
 > D. Connection ID
 >
-> > [!success]- Ответ
-> > **A — Weighted round robin**. Weighted least connections учитывает ещё и **число текущих соединений**; source IP hash — привязку клиента к серверу.
+> <details><summary>Ответ</summary>
+>
+> **A — Weighted round robin**. Weighted least connections учитывает ещё и **число текущих соединений**; source IP hash — привязку клиента к серверу.
+>
+> </details>
 
-> [!question] (Single-choice) A company needs load balancing across regions. What should be used?
+> [!IMPORTANT]
+> **(Single-choice) A company needs load balancing across regions. What should be used?**
+>
 > A. ELB  B. DNS (geographic/weighted routing)  C. NAT Gateway  D. VPC Peering
 >
-> > [!success]- Ответ
-> > **B — DNS**. ELB работает только **внутри региона**.
+> <details><summary>Ответ</summary>
+>
+> **B — DNS**. ELB работает только **внутри региона**.
+>
+> </details>
 
-> [!question] (Single-choice) Which DMS engine provides the highest single-node QPS?
+> [!IMPORTANT]
+> **(Single-choice) Which DMS engine provides the highest single-node QPS?**
+>
 > A. RabbitMQ  B. RocketMQ  C. Kafka  D. All equal
 >
-> > [!success]- Ответ
-> > **C — Kafka (10⁶ QPS)**. RocketMQ и RabbitMQ — 10⁵.
+> <details><summary>Ответ</summary>
+>
+> **C — Kafka (10⁶ QPS)**. RocketMQ и RabbitMQ — 10⁵.
+>
+> </details>
 
-> [!question] (Single-choice) Which DMS engine uses three replicas and the Raft protocol for the strongest consistency?
+> [!IMPORTANT]
+> **(Single-choice) Which DMS engine uses three replicas and the Raft protocol for the strongest consistency?**
+>
 > A. Kafka  B. RabbitMQ  C. RocketMQ  D. Redis
 >
-> > [!success]- Ответ
-> > **C — RocketMQ**.
-
-> [!question] (True/False) Enabling sticky sessions on ELB fully solves the problem of stateful backend servers.
+> <details><summary>Ответ</summary>
 >
-> > [!success]- Ответ
-> > **False** — нужны **stateless**-серверы.
-
-> [!question] (True/False) DNS provides health checks and automatically removes unhealthy endpoints.
+> **C — RocketMQ**.
 >
-> > [!success]- Ответ
-> > **False** — у DNS **нет health check**; для автопереключения — **Cloud Eye website monitoring**.
+> </details>
 
-> [!question] (Single-choice) In the SMN pub/sub model, which statement is correct?
+> [!IMPORTANT]
+> **(True/False) Enabling sticky sessions on ELB fully solves the problem of stateful backend servers.**
+>
+>
+> <details><summary>Ответ</summary>
+>
+> **False** — нужны **stateless**-серверы.
+>
+> </details>
+
+> [!IMPORTANT]
+> **(True/False) DNS provides health checks and automatically removes unhealthy endpoints.**
+>
+>
+> <details><summary>Ответ</summary>
+>
+> **False** — у DNS **нет health check**; для автопереключения — **Cloud Eye website monitoring**.
+>
+> </details>
+
+> [!IMPORTANT]
+> **(Single-choice) In the SMN pub/sub model, which statement is correct?**
+>
 > A. Publishers must know all subscribers
 > B. Subscribers poll publishers directly
 > C. Publishers and subscribers do not know each other
 > D. Only email notifications are supported
 >
-> > [!success]- Ответ
-> > **C**. Уведомления: email, SMS, вызов функции.
+> <details><summary>Ответ</summary>
+>
+> **C**. Уведомления: email, SMS, вызов функции.
+>
+> </details>
 
 ---
 
 ## Шпаргалка перед экзаменом
-> [!summary] Must-know
+> [!NOTE]
+> **Must-know**
+>
 > - Distributed: **fault recovery**, **massive resource pool**, **load balancing**; модели — **request distribution, task polling, synchronous coordination**
 > - «Все со всеми» = distributed, но **tightly coupled**; loose coupling: **EIP** (скрывает private IP, переносится на другой сервер), **SMN pub/sub** (publisher и subscriber **не знают друг друга**)
 > - **ELB**: устраняет **SPOF**; whitelist/blacklist на listener; **HTTP → HTTPS redirect**; **mutual auth** + **SNI**; EIP скрывает бэкенды; **cross-AZ**; **sticky session не решает** → **stateless**

@@ -1,44 +1,48 @@
 ---
 tags: [huawei, cloud, exam, chapter-5, network, vpc, vpn, direct-connect, nat, eip, dns]
-source: "[[5. Cloud Network Solution Design.pdf]]"
+source: "5. Cloud Network Solution Design.pdf"
 ---
 
 # Chapter 5 — Cloud Network Solution Design
 
-> [!info] Источник
-> [[5. Cloud Network Solution Design.pdf]] (73 стр.)
+> [!NOTE]
+> **Источник**
+>
+> [5. Cloud Network Solution Design.pdf](<../Presentations/5. Cloud Network Solution Design.pdf>) (73 стр.)
 > Номера страниц ниже — страницы PDF (ссылки открывают нужный слайд).
 
-> [!abstract] Что нужно уметь после главы
+> [!NOTE]
+> **Что нужно уметь после главы**
+>
 > 1. Знать сетевые сервисы Huawei Cloud
 > 2. Понимать функции, архитектуру и сценарии **VPC, Security Group, Network ACL, EIP, NAT Gateway, Enterprise Router**
 > 3. Выбирать нужный сетевой сервис под **5 сценариев связности** (см. таблицу ниже)
-> 4. Применять **5 принципов** проектирования к сети (см. [[Chapter 1#4.2 ⭐ Пять принципов проектирования (Five Principles)]])
+> 4. Применять **5 принципов** проектирования к сети (см. [Chapter 1](<Chapter 1.md#42--пять-принципов-проектирования-five-principles>))
 
 ## Содержание
-1. [[#1. Huawei Cloud Network Service Overview]] — стр. 5–6
-2. [[#2. Cloud Network Solution Design]] — стр. 8–57
-   - [[#2.1 VPC — что это и сколько их нужно]]
-   - [[#2.2 Выбор CIDR VPC]]
-   - [[#2.3 Подсети и таблицы маршрутов]]
-   - [[#2.4 Cloud ↔ On-premises: VPN]]
-   - [[#2.5 Cloud ↔ On-premises: Direct Connect]]
-   - [[#2.6 VPC ↔ VPC в одном регионе: VPC Peering]]
-   - [[#2.7 Enterprise Router]]
-   - [[#2.8 VPC Endpoint (VPCEP)]]
-   - [[#2.9 Между регионами: Cloud Connect]]
-   - [[#2.10 Cloud ↔ Internet: EIP]]
-   - [[#2.11 NAT Gateway (SNAT / DNAT)]]
-   - [[#2.12 Elastic Network Interface и Virtual IP]]
-   - [[#2.13 DNS — Domain Name Service]]
-3. [[#3. Five Principles of Network Architecture]] — стр. 59–65
-4. [[#4. Design Cases and Practices]] — стр. 67
-5. [[#Quiz]] · [[#Шпаргалка перед экзаменом]]
+1. [1. Huawei Cloud Network Service Overview](#1-huawei-cloud-network-service-overview) — стр. 5–6
+2. [2. Cloud Network Solution Design](#2-cloud-network-solution-design) — стр. 8–57
+   - [2.1 VPC — что это и сколько их нужно](#21-vpc--что-это-и-сколько-их-нужно)
+   - [2.2 Выбор CIDR VPC](#22-выбор-cidr-vpc)
+   - [2.3 Подсети и таблицы маршрутов](#23-подсети-и-таблицы-маршрутов)
+   - [2.4 Cloud ↔ On-premises: VPN](#24-cloud--on-premises-vpn)
+   - [2.5 Cloud ↔ On-premises: Direct Connect](#25-cloud--on-premises-direct-connect)
+   - [2.6 VPC ↔ VPC в одном регионе: VPC Peering](#26-vpc--vpc-в-одном-регионе-vpc-peering)
+   - [2.7 Enterprise Router](#27-enterprise-router)
+   - [2.8 VPC Endpoint (VPCEP)](#28-vpc-endpoint-vpcep)
+   - [2.9 Между регионами: Cloud Connect](#29-между-регионами-cloud-connect)
+   - [2.10 Cloud ↔ Internet: EIP](#210-cloud--internet-eip)
+   - [2.11 NAT Gateway (SNAT / DNAT)](#211-nat-gateway-snat--dnat)
+   - [2.12 Elastic Network Interface и Virtual IP](#212-elastic-network-interface-и-virtual-ip)
+   - [2.13 DNS — Domain Name Service](#213-dns--domain-name-service)
+3. [3. Five Principles of Network Architecture](#3-five-principles-of-network-architecture) — стр. 59–65
+4. [4. Design Cases and Practices](#4-design-cases-and-practices) — стр. 67
+5. [Quiz](#quiz) · [Шпаргалка перед экзаменом](#шпаргалка-перед-экзаменом)
 
 ---
 
 ## 1. Huawei Cloud Network Service Overview
-###### [[5. Cloud Network Solution Design.pdf#page=5|Стр. 5–6]]
+###### [Стр. 5–6](<../Presentations/5. Cloud Network Solution Design.pdf#page=5>)
 
 Сетевые сервисы делятся на **3 группы**:
 
@@ -50,7 +54,9 @@ source: "[[5. Cloud Network Solution Design.pdf]]"
 
 Общая топология (стр. 6): в **регионе** несколько **VPC**; внутри VPC — **подсети** (subnet), на подсеть вешается **Network ACL**, на ECS — **Security group**. VPC соединяются через **Peering**, с ЦОД — через **VPN / Direct Connect**, между регионами — **Cloud Connect**, в Интернет — **EIP / SNAT / ELB**, к сервисам — **VPC Endpoint**.
 
-> [!important] ⭐ 5 сценариев связности → какой сервис выбрать
+> [!IMPORTANT]
+> **⭐ 5 сценариев связности → какой сервис выбрать**
+>
 > | Сценарий | Сервисы |
 > |---|---|
 > | **Внутри одной VPC** в одном регионе | **VPC и Subnet** (маршруты, Security group, Network ACL) |
@@ -64,9 +70,11 @@ source: "[[5. Cloud Network Solution Design.pdf]]"
 ## 2. Cloud Network Solution Design
 
 ### 2.1 VPC — что это и сколько их нужно
-###### [[5. Cloud Network Solution Design.pdf#page=9|Стр. 9–15]]
+###### [Стр. 9–15](<../Presentations/5. Cloud Network Solution Design.pdf#page=9>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **VPC (Virtual Private Cloud)** — **логически изолированные**, настраиваемые и управляемые **виртуальные сети** для облачных серверов, контейнеров и БД. Повышает compliance и упрощает развёртывание сети.
 
 **Свойства VPC (стр. 10):**
@@ -102,12 +110,14 @@ source: "[[5. Cloud Network Solution Design.pdf]]"
 ---
 
 ### 2.2 Выбор CIDR VPC
-###### [[5. Cloud Network Solution Design.pdf#page=16|Стр. 16–17]]
+###### [Стр. 16–17](<../Presentations/5. Cloud Network Solution Design.pdf#page=16>)
 
 - **Subnet** — диапазон IP внутри VPC. ❗ **Все ресурсы VPC должны находиться в подсетях**
 - Диапазон IP VPC задаётся в нотации **CIDR** (Classless Inter-Domain Routing)
 
-> [!important] Рекомендуемые CIDR для VPC
+> [!IMPORTANT]
+> **Рекомендуемые CIDR для VPC**
+>
 > - **10.0.0.0/8–24**
 > - **172.16.0.0/12–24**
 > - **192.168.0.0/16–24**
@@ -123,12 +133,14 @@ source: "[[5. Cloud Network Solution Design.pdf]]"
 ---
 
 ### 2.3 Подсети и таблицы маршрутов
-###### [[5. Cloud Network Solution Design.pdf#page=18|Стр. 18–20]]
+###### [Стр. 18–20](<../Presentations/5. Cloud Network Solution Design.pdf#page=18>)
 
 #### Зарезервированные адреса (стр. 18) ⭐
 Пример: VPC `192.168.0.0/22` = **1024 адреса** → 4 подсети `/24`, в каждой доступно **251** адрес (256 − 5).
 
-> [!important] 5 зарезервированных адресов в каждой подсети (на примере 192.168.0.0/24)
+> [!IMPORTANT]
+> **5 зарезервированных адресов в каждой подсети (на примере 192.168.0.0/24)**
+>
 > | Адрес | Назначение |
 > |---|---|
 > | `192.168.0.0` | **Network address** (адрес сети, не назначается устройствам) |
@@ -163,9 +175,11 @@ source: "[[5. Cloud Network Solution Design.pdf]]"
 ---
 
 ### 2.4 Cloud ↔ On-premises: VPN
-###### [[5. Cloud Network Solution Design.pdf#page=22|Стр. 22–26]]
+###### [Стр. 22–26](<../Presentations/5. Cloud Network Solution Design.pdf#page=22>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **VPN (Virtual Private Network)** — сквозные приватные каналы связи. **IPsec VPN** создаёт **зашифрованные туннели** между удалёнными пользователями и VPC **через публичную сеть (Интернет)**.
 
 **Сценарии:**
@@ -195,9 +209,11 @@ source: "[[5. Cloud Network Solution Design.pdf]]"
 ---
 
 ### 2.5 Cloud ↔ On-premises: Direct Connect
-###### [[5. Cloud Network Solution Design.pdf#page=27|Стр. 27–31]]
+###### [Стр. 27–31](<../Presentations/5. Cloud Network Solution Design.pdf#page=27>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **Direct Connect** — **стабильное, надёжное выделенное** (dedicated) соединение между on-premises ЦОД и Huawei Cloud. Быстро, безопасно, **low latency**. Обычно — **по оптоволокну** через оператора.
 
 Когда выбирать: **строгие требования к качеству передачи и security compliance**.
@@ -228,15 +244,19 @@ source: "[[5. Cloud Network Solution Design.pdf]]"
 | Время подключения | **Out of the box** (сразу) | Зависит от **скорости стройки оператора** |
 | Стоимость | Дешевле | Дороже |
 
-> [!tip] Как запомнить
+> [!TIP]
+> **Как запомнить**
+>
 > **VPN** — быстро, дёшево, через Интернет. **Direct Connect** — своя «труба»: стабильно, compliant, но долго и дорого. Для HA можно **комбинировать VPN + Direct Connect** (VPN как резерв).
 
 ---
 
 ### 2.6 VPC ↔ VPC в одном регионе: VPC Peering
-###### [[5. Cloud Network Solution Design.pdf#page=33|Стр. 33–34]]
+###### [Стр. 33–34](<../Presentations/5. Cloud Network Solution Design.pdf#page=33>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **VPC peering connection** — сетевое соединение двух VPC для связи по **частным IP-адресам**.
 
 **Характеристики (стр. 33):**
@@ -255,9 +275,11 @@ source: "[[5. Cloud Network Solution Design.pdf]]"
 ---
 
 ### 2.7 Enterprise Router
-###### [[5. Cloud Network Solution Design.pdf#page=35|Стр. 35–36]]
+###### [Стр. 35–36](<../Presentations/5. Cloud Network Solution Design.pdf#page=35>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **Enterprise Router (ER)** — **облачный маршрутизатор**, соединяющий VPC и on-premises сети. Использует **BGP** для изучения маршрутов и **динамического выбора/переключения** соединений → масштабируемость, эффективность O&M, непрерывность сервиса.
 
 **Сценарии:**
@@ -280,15 +302,19 @@ source: "[[5. Cloud Network Solution Design.pdf]]"
 | **VPC в разных регионах** | Все VPC подключаются к cloud connection | Через cloud connection соединяются **только ER каждого региона**; route learning |
 | **ЦОД ↔ несколько VPC** | Нужен **отдельный** Direct Connect/VPN на каждую VPC | **Несколько VPC делят** один Direct Connect / VPN через ER |
 
-> [!tip] Формула full mesh
+> [!TIP]
+> **Формула full mesh**
+>
 > Для **n** VPC нужно **n(n−1)/2** peering-соединений: 4 VPC → 6, 10 VPC → 45. ER превращает mesh в «звезду» (hub-and-spoke).
 
 ---
 
 ### 2.8 VPC Endpoint (VPCEP)
-###### [[5. Cloud Network Solution Design.pdf#page=37|Стр. 37–38]]
+###### [Стр. 37–38](<../Presentations/5. Cloud Network Solution Design.pdf#page=37>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **VPC Endpoint (VPCEP)** — расширяет возможности VPC: **безопасные приватные каналы** от VPC к **endpoint services** **без EIP**.
 
 **Два типа ресурсов:**
@@ -322,9 +348,11 @@ source: "[[5. Cloud Network Solution Design.pdf]]"
 ---
 
 ### 2.9 Между регионами: Cloud Connect
-###### [[5. Cloud Network Solution Design.pdf#page=40|Стр. 40–41]]
+###### [Стр. 40–41](<../Presentations/5. Cloud Network Solution Design.pdf#page=40>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **Cloud Connect** — быстро строит **стабильные, высокоскоростные** сети между **VPC в разных регионах** (и в одном). Сетевые экземпляры — свои или **других аккаунтов** (с их разрешения).
 
 **Сценарии:**
@@ -350,9 +378,11 @@ source: "[[5. Cloud Network Solution Design.pdf]]"
 ---
 
 ### 2.10 Cloud ↔ Internet: EIP
-###### [[5. Cloud Network Solution Design.pdf#page=43|Стр. 43–45, 50]]
+###### [Стр. 43–45, 50](<../Presentations/5. Cloud Network Solution Design.pdf#page=43>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **EIP (Elastic IP)** — **публичный IPv4-адрес**. Привязывается/отвязывается от ECS; для выхода в Интернет использует **публичную полосу (bandwidth)**.
 
 **Биллинг (стр. 43):**
@@ -377,12 +407,16 @@ source: "[[5. Cloud Network Solution Design.pdf]]"
 ---
 
 ### 2.11 NAT Gateway (SNAT / DNAT)
-###### [[5. Cloud Network Solution Design.pdf#page=46|Стр. 46–49, 51]]
+###### [Стр. 46–49, 51](<../Presentations/5. Cloud Network Solution Design.pdf#page=46>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **NAT Gateway** — сервис трансляции адресов для серверов в VPC: **несколько серверов делят один EIP**, чтобы **выходить в Интернет** или **предоставлять сервисы** из Интернета.
 
-> [!warning] Правило
+> [!WARNING]
+> **Правило**
+>
 > - Нужно **предоставлять сервис** в Интернет → можно привязать EIP к серверу
 > - Нужно только **выходить в Интернет** → **не рекомендуется** привязывать EIP к серверу
 > - Нужно выходить в Интернет и **чтобы к серверам нельзя было подключиться напрямую** → **NAT Gateway**
@@ -405,7 +439,7 @@ source: "[[5. Cloud Network Solution Design.pdf]]"
 ---
 
 ### 2.12 Elastic Network Interface и Virtual IP
-###### [[5. Cloud Network Solution Design.pdf#page=52|Стр. 52–53]]
+###### [Стр. 52–53](<../Presentations/5. Cloud Network Solution Design.pdf#page=52>)
 
 #### Elastic Network Interface (стр. 52)
 - Подключается к ECS для сетевого взаимодействия
@@ -423,9 +457,11 @@ source: "[[5. Cloud Network Solution Design.pdf]]"
 ---
 
 ### 2.13 DNS — Domain Name Service
-###### [[5. Cloud Network Solution Design.pdf#page=54|Стр. 54–57]]
+###### [Стр. 54–57](<../Presentations/5. Cloud Network Solution Design.pdf#page=54>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **DNS** — высокодоступный, масштабируемый **авторитативный** DNS-сервис: переводит доменные имена в IP-адреса.
 
 **Характеристики (стр. 54):**
@@ -450,7 +486,7 @@ source: "[[5. Cloud Network Solution Design.pdf]]"
 ---
 
 ## 3. Five Principles of Network Architecture
-###### [[5. Cloud Network Solution Design.pdf#page=59|Стр. 59–65]]
+###### [Стр. 59–65](<../Presentations/5. Cloud Network Solution Design.pdf#page=59>)
 
 Пять принципов: **Security · Reliability · Performance · Cost-effectiveness · Maintainability**
 
@@ -500,7 +536,7 @@ source: "[[5. Cloud Network Solution Design.pdf]]"
 ---
 
 ## 4. Design Cases and Practices
-###### [[5. Cloud Network Solution Design.pdf#page=67|Стр. 67]]
+###### [Стр. 67](<../Presentations/5. Cloud Network Solution Design.pdf#page=67>)
 
 **Кейс:** в сложной среде **одна VPC = одна независимая система** (изоляция). VPC: Production, R&D, Test, **IoV**, **Public VPC** (DNS/NTP, **bastion host**), VPC for financial services.
 
@@ -512,54 +548,91 @@ source: "[[5. Cloud Network Solution Design.pdf]]"
 ---
 
 ## Quiz
-> [!question] (Single-choice) Which of the following network services allows resources in different VPCs to communicate with each other over a private network and allows a cloud service to access the specified port when accessing backend resources in the peer VPC?
+> [!IMPORTANT]
+> **(Single-choice) Which of the following network services allows resources in different VPCs to communicate with each other over a private network and allows a cloud service to access the specified port when accessing backend resources in the peer VPC?**
+>
 > A. VPC Peering
 > B. VPCEP
 > C. Cloud Connect
 > D. ELB
 >
-> > [!success]- Ответ
-> > **B — VPCEP**. Ключевая фраза — «**specified port**»: VPC Endpoint раскрывает **только порты конкретного сервиса**. Peering открывает доступ ко **всем** ресурсам VPC; Cloud Connect — cross-region сеть; ELB — балансировка.
+> <details><summary>Ответ</summary>
+>
+> **B — VPCEP**. Ключевая фраза — «**specified port**»: VPC Endpoint раскрывает **только порты конкретного сервиса**. Peering открывает доступ ко **всем** ресурсам VPC; Cloud Connect — cross-region сеть; ELB — балансировка.
+>
+> </details>
 
-> [!question] (Single-choice) Two VPCs in different regions need to communicate over a high-quality, compliant private network. Which service is the best choice?
+> [!IMPORTANT]
+> **(Single-choice) Two VPCs in different regions need to communicate over a high-quality, compliant private network. Which service is the best choice?**
+>
 > A. VPC Peering  B. Cloud Connect  C. NAT Gateway  D. EIP
 >
-> > [!success]- Ответ
-> > **B — Cloud Connect**. VPC Peering работает **только в одном регионе**.
-
-> [!question] (True/False) Two VPCs with overlapping CIDR blocks can be connected using a VPC peering connection.
+> <details><summary>Ответ</summary>
 >
-> > [!success]- Ответ
-> > **False** — CIDR не должны пересекаться. Пересечение допускает **VPC Endpoint**.
+> **B — Cloud Connect**. VPC Peering работает **только в одном регионе**.
+>
+> </details>
 
-> [!question] (Single-choice) Multiple ECSs without EIPs need to access the Internet, and must not be directly reachable from the Internet. What should be used?
+> [!IMPORTANT]
+> **(True/False) Two VPCs with overlapping CIDR blocks can be connected using a VPC peering connection.**
+>
+>
+> <details><summary>Ответ</summary>
+>
+> **False** — CIDR не должны пересекаться. Пересечение допускает **VPC Endpoint**.
+>
+> </details>
+
+> [!IMPORTANT]
+> **(Single-choice) Multiple ECSs without EIPs need to access the Internet, and must not be directly reachable from the Internet. What should be used?**
+>
 > A. Bind an EIP to each ECS  B. NAT Gateway with an SNAT rule  C. NAT Gateway with a DNAT rule  D. VPC Endpoint
 >
-> > [!success]- Ответ
-> > **B — SNAT**. DNAT — для входящего трафика.
+> <details><summary>Ответ</summary>
+>
+> **B — SNAT**. DNAT — для входящего трафика.
+>
+> </details>
 
-> [!question] (Single-choice) How many reserved IP addresses does each VPC subnet have?
+> [!IMPORTANT]
+> **(Single-choice) How many reserved IP addresses does each VPC subnet have?**
+>
 > A. 2  B. 3  C. 5  D. 8
 >
-> > [!success]- Ответ
-> > **C — 5**: network, gateway (.1), system interface (.253), DHCP (.254), broadcast (.255).
+> <details><summary>Ответ</summary>
+>
+> **C — 5**: network, gateway (.1), system interface (.253), DHCP (.254), broadcast (.255).
+>
+> </details>
 
-> [!question] (Multiple-choice) Which VPC-related components are charged?
+> [!IMPORTANT]
+> **(Multiple-choice) Which VPC-related components are charged?**
+>
 > A. VPC  B. VPN gateway  C. NAT gateway  D. VPC endpoint  E. Subnet
 >
-> > [!success]- Ответ
-> > **BCD**. Основные компоненты VPC (VPC, subnet, route table, security group) — бесплатны.
+> <details><summary>Ответ</summary>
+>
+> **BCD**. Основные компоненты VPC (VPC, subnet, route table, security group) — бесплатны.
+>
+> </details>
 
-> [!question] (Single-choice) Compared with VPN, which is an advantage of Direct Connect?
+> [!IMPORTANT]
+> **(Single-choice) Compared with VPN, which is an advantage of Direct Connect?**
+>
 > A. Can be used out of the box  B. Lower cost  C. Lower latency and better compliance  D. Uses the Internet
 >
-> > [!success]- Ответ
-> > **C**. A, B, D — характеристики VPN.
+> <details><summary>Ответ</summary>
+>
+> **C**. A, B, D — характеристики VPN.
+>
+> </details>
 
 ---
 
 ## Шпаргалка перед экзаменом
-> [!summary] Must-know
+> [!NOTE]
+> **Must-know**
+>
 > - 3 группы: **access** (ELB, EIP, NAT) · **cloud** (VPC, DNS, VPCEP) · **hybrid** (VPN, Direct Connect, Cloud Connect)
 > - 5 сценариев: внутри VPC → **subnet/route**; VPC↔VPC в регионе → **Peering / ER / VPCEP**; ЦОД → **VPN / Direct Connect**; между регионами → **Cloud Connect**; Интернет → **EIP / NAT / DNS**
 > - **VPC** — изолированная SDN, **регион-специфична**; по умолчанию VPC **не связаны** даже в одном регионе; регион — ближе к пользователям

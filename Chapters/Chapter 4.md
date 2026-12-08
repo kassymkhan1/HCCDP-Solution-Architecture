@@ -1,38 +1,42 @@
 ---
 tags: [huawei, cloud, exam, chapter-4, storage, obs, evs, sfs]
-source: "[[4. Cloud Storage Solution Design.pdf]]"
+source: "4. Cloud Storage Solution Design.pdf"
 ---
 
 # Chapter 4 — Cloud Storage Solution Design
 
-> [!info] Source
-> [[4. Cloud Storage Solution Design.pdf]] (42 pages)
+> [!NOTE]
+> **Source**
+>
+> [4. Cloud Storage Solution Design.pdf](<../Presentations/4. Cloud Storage Solution Design.pdf>) (42 pages)
 > Page numbers below refer to PDF pages (links open the corresponding slide).
 
-> [!abstract] What you should be able to do after this chapter
+> [!NOTE]
+> **What you should be able to do after this chapter**
+>
 > 1. Functions and capabilities of **OBS** (buckets, objects, permissions, versions, storage classes, lifecycle)
 > 2. Choose specifications for **EVS** and **SFS / SFS Turbo**
-> 3. Apply the **5 design principles** to storage (see [[Chapter 1#4.2 ⭐ The Five Design Principles]])
+> 3. Apply the **5 design principles** to storage (see [Chapter 1](<../Chapters RU/Chapter 1.md#42--the-five-design-principles>))
 
 ## Contents
-1. [[#1. Storage Service Overview]] — pp. 5–28
-   - [[#1.1 Overview of Huawei Cloud storage services]]
-   - [[#1.2 OBS — Object Storage Service]]
-   - [[#1.3 OBS access permissions]]
-   - [[#1.4 Versioning]]
-   - [[#1.5 OBS storage classes and Lifecycle]]
-   - [[#1.6 EVS — Elastic Volume Service]]
-   - [[#1.7 SFS — Scalable File Service]]
-2. [[#2. Five Principles of Storage Solution Design]] — pp. 30–36
-3. [[#3. Cloud Compute and Storage Service Practices]] — p. 38
-4. [[#Quiz]] · [[#Exam Cheat Sheet]]
+1. [1. Storage Service Overview](#1-storage-service-overview) — pp. 5–28
+   - [1.1 Overview of Huawei Cloud storage services](#11-overview-of-huawei-cloud-storage-services)
+   - [1.2 OBS — Object Storage Service](#12-obs--object-storage-service)
+   - [1.3 OBS access permissions](#13-obs-access-permissions)
+   - [1.4 Versioning](#14-versioning)
+   - [1.5 OBS storage classes and Lifecycle](#15-obs-storage-classes-and-lifecycle)
+   - [1.6 EVS — Elastic Volume Service](#16-evs--elastic-volume-service)
+   - [1.7 SFS — Scalable File Service](#17-sfs--scalable-file-service)
+2. [2. Five Principles of Storage Solution Design](#2-five-principles-of-storage-solution-design) — pp. 30–36
+3. [3. Cloud Compute and Storage Service Practices](#3-cloud-compute-and-storage-service-practices) — p. 38
+4. [Quiz](#quiz) · [Exam Cheat Sheet](#exam-cheat-sheet)
 
 ---
 
 ## 1. Storage Service Overview
 
 ### 1.1 Overview of Huawei Cloud storage services
-###### [[4. Cloud Storage Solution Design.pdf#page=5|Page 5]]
+###### [Page 5](<../Presentations/4. Cloud Storage Solution Design.pdf#page=5>)
 
 | Service | Type | What it does |
 |---|---|---|
@@ -47,15 +51,19 @@ source: "[[4. Cloud Storage Solution Design.pdf]]"
 
 Access protocols: **SFS → NFS/CIFS**, **OBS → OBS API (REST/HTTP)**, **EVS → attached as a disk** to a server.
 
-> [!tip] How to remember
+> [!TIP]
+> **How to remember**
+>
 > **Block = EVS** (a disk for one server) · **File = SFS** (a shared folder for many servers) · **Object = OBS** (a bucket via API/Internet)
 
 ---
 
 ### 1.2 OBS — Object Storage Service
-###### [[4. Cloud Storage Solution Design.pdf#page=6|Pages 6–11]]
+###### [Pages 6–11](<../Presentations/4. Cloud Storage Solution Design.pdf#page=6>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **OBS** — secure, highly reliable object storage for **low-cost storage of huge volumes** of data.
 
 #### Key characteristics (p. 6)
@@ -74,7 +82,9 @@ Access protocols: **SFS → NFS/CIFS**, **OBS → OBS API (REST/HTTP)**, **EVS �
 - **Object** — the **logical storage unit** of OBS
 - Recommendation: put objects **with the same attributes / from the same service** in one bucket → assign them **unified management policies**
 
-> [!important] What an object consists of
+> [!IMPORTANT]
+> **What an object consists of**
+>
 > | Part | Description |
 > |---|---|
 > | **Key** | The object's name; **unique within the bucket** — uniquely identifies the object |
@@ -84,7 +94,7 @@ Access protocols: **SFS → NFS/CIFS**, **OBS → OBS API (REST/HTTP)**, **EVS �
 #### Reliability and availability (p. 9)
 **Reliability 99.9999999999% (12 nines)**, **availability 99.995%**
 
-![[Chapter 3-1796190353995.webp|457]]
+![Chapter 3-1796190353995](<../assets/Chapter-3-1796190353995.webp>)
 
 | Level | Threat | Protection mechanism |
 |---|---|---|
@@ -112,9 +122,11 @@ OBS is used to store backups of **EVS, RDS, DWS** (backup → OBS, restore ← O
 ---
 
 ### 1.3 OBS access permissions
-###### [[4. Cloud Storage Solution Design.pdf#page=12|Pages 12–15]]
+###### [Pages 12–15](<../Presentations/4. Cloud Storage Solution Design.pdf#page=12>)
 
-> [!important] By default
+> [!IMPORTANT]
+> **By default**
+>
 > OBS buckets and objects are **private** — accessible **only to the owner**. Permissions for other users must be **granted explicitly**.
 
 #### Bucket Policies (p. 12)
@@ -161,7 +173,9 @@ Define **which operations** a specific user can perform on buckets and objects.
 - Valid **only while the AK/SK** used to sign it remain valid
 - The user can perform **the specified operations** only within the validity period
 
-> [!tip] What to choose
+> [!TIP]
+> **What to choose**
+>
 > - Public access for everyone → **bucket policy (public read)**
 > - Access for another **account** → **ACL**
 > - Access for IAM users / fine-grained conditions → **bucket policy / IAM**
@@ -170,7 +184,7 @@ Define **which operations** a specific user can perform on buckets and objects.
 ---
 
 ### 1.4 Versioning
-###### [[4. Cloud Storage Solution Design.pdf#page=17|Pages 17–19]]
+###### [Pages 17–19](<../Presentations/4. Cloud Storage Solution Design.pdf#page=17>)
 
 - By default, versioning is **disabled** for new buckets → a new object **overwrites** the old one
 - When enabled → OBS creates a **unique version ID** for each upload
@@ -187,7 +201,7 @@ Define **which operations** a specific user can perform on buckets and objects.
 ---
 
 ### 1.5 OBS storage classes and Lifecycle
-###### [[4. Cloud Storage Solution Design.pdf#page=20|Pages 20–24]]
+###### [Pages 20–24](<../Presentations/4. Cloud Storage Solution Design.pdf#page=20>)
 
 #### Standard — when it fits and when it doesn't (p. 20)
 | ✅ Suitable | ❌ Not suitable |
@@ -220,9 +234,11 @@ Define **which operations** a specific user can perform on buckets and objects.
 ---
 
 ### 1.6 EVS — Elastic Volume Service
-###### [[4. Cloud Storage Solution Design.pdf#page=25|Pages 25–26]]
+###### [Pages 25–26](<../Presentations/4. Cloud Storage Solution Design.pdf#page=25>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **EVS** provides disks for ECS (and BMS) — it is a **mandatory** service for a server.
 
 - **Single-AZ, three copies** (three-copy redundancy) → **reliability 99.9999999%** (**9 nines**)
@@ -244,15 +260,19 @@ Define **which operations** a specific user can perform on buckets and objects.
 | Price | $$$$ | $$$ | $$ | $ |
 | Scenarios | **Heavy DBs**, **HPC** file sharing; ultra-high bandwidth and minimal latency | **I/O-intensive** applications, high-performance **system disks**, core file sharing; mission-critical | **Most workloads**; best price/throughput ratio | Entry-level; has **burst** → workloads with fluctuating pressure, **boot disks** |
 
-> [!tip] How to remember
+> [!TIP]
+> **How to remember**
+>
 > The "cooler" the name, the higher the IOPS: **High I/O (5K) < General Purpose SSD (20K) < Ultra-high I/O (50K) < Extreme SSD (128K)**
 
 ---
 
 ### 1.7 SFS — Scalable File Service
-###### [[4. Cloud Storage Solution Design.pdf#page=27|Pages 27–28]]
+###### [Pages 27–28](<../Presentations/4. Cloud Storage Solution Design.pdf#page=27>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **SFS** — reliable, high-performance **shared file storage** on Huawei Cloud; shared access for many **ECSs, BMSs, and CCE / CCI containers**.
 
 - **NFS** and **CIFS** protocols
@@ -271,13 +291,13 @@ Define **which operations** a specific user can perform on buckets and objects.
 | Advantage | Large capacity, low price | Low latency, high IOPS | Large capacity, low price | Low latency, cost-effectiveness | High IOPS and performance density |
 | Scenarios | Code, logs, file sharing, **enterprise OA** | High-traffic websites, CMS, rendering, AI training, OA | Enterprise OA, **code repositories** | **AI training, EDA, genomics, video rendering** | **Autonomous driving, AIGC, EDA in chip design** |
 
-> [!note]
+> [!NOTE]
 > The table on the slide is densely laid out; the column assignment was reconstructed by meaning. Key point: **Standard = capacity and low cost**, **Performance = low latency**, **HPC = maximum throughput (up to 200 GB/s)**.
 
 ---
 
 ## 2. Five Principles of Storage Solution Design
-###### [[4. Cloud Storage Solution Design.pdf#page=30|Pages 30–36]]
+###### [Pages 30–36](<../Presentations/4. Cloud Storage Solution Design.pdf#page=30>)
 
 Five principles (applied across the whole architecture): **Security · Reliability · Performance · Cost-effectiveness · Maintainability**
 
@@ -303,7 +323,9 @@ Example architecture (p. 31): Region → VPC with subnets in **AZ1 and AZ2**, ea
 - **Enable versioning** for buckets
 - **Back up EVS and SFS**
 
-> [!warning] Don't confuse reliability and availability
+> [!WARNING]
+> **Don't confuse reliability and availability**
+>
 > | Service | Reliability (durability) | Availability SLA |
 > |---|---|---|
 > | EVS | 99.9999999% (9) | 99.95% |
@@ -339,55 +361,82 @@ How to save:
 ---
 
 ## 3. Cloud Compute and Storage Service Practices
-###### [[4. Cloud Storage Solution Design.pdf#page=38|Page 38]]
+###### [Page 38](<../Presentations/4. Cloud Storage Solution Design.pdf#page=38>)
 
 A typical architecture in a region (cn-east-3):
 - **DNS → CDN** (static content from **OBS**)
 - **VPC**: subnets for external access (**NAT Gateway**) → **front-end** (web servers) → **application** (app servers) → **data** (primary databases), in AZ 1
 - Architect's tasks:
-  1. **Choose ECS types and specifications** for different components (see [[Chapter 3]])
+  1. **Choose ECS types and specifications** for different components (see [Chapter 3](<../Chapters RU/Chapter 3.md>))
   2. **Choose storage service types and specifications** (EVS / SFS / OBS)
 
 ---
 
 ## Quiz
-> [!question] (Single-choice) A company found in an annual audit that their OBS resources were over-budget. What can the company do to reduce costs?
+> [!IMPORTANT]
+> **(Single-choice) A company found in an annual audit that their OBS resources were over-budget. What can the company do to reduce costs?**
+>
 > A. Disable versioning for buckets.
 > B. Optimize access policies to grant only required permissions.
 > C. Configure lifecycle policies to transition objects to cost-effective storage classes.
 > D. Enable direct reading for buckets.
 >
-> > [!success]- Answer
-> > **C**. Lifecycle policies move objects to cheaper classes (IA, Archive).
-> > A — disabling versioning doesn't delete already stored versions (they keep being billed). B — is about security, not cost. D — direct reading simplifies access to Archive but doesn't reduce costs by itself.
+> <details><summary>Answer</summary>
+>
+> **C**. Lifecycle policies move objects to cheaper classes (IA, Archive).
+> A — disabling versioning doesn't delete already stored versions (they keep being billed). B — is about security, not cost. D — direct reading simplifies access to Archive but doesn't reduce costs by itself.
+>
+> </details>
 
-> [!question] (Single-choice) Which storage service should be used when multiple ECSs in different AZs need to share the same files via NFS?
+> [!IMPORTANT]
+> **(Single-choice) Which storage service should be used when multiple ECSs in different AZs need to share the same files via NFS?**
+>
 > A. EVS  B. OBS  C. SFS  D. DES
 >
-> > [!success]- Answer
-> > **C — SFS** (NFS/CIFS, multi-instance shared storage).
-
-> [!question] (True/False) OBS cross-region replication can copy data to a bucket owned by another account.
+> <details><summary>Answer</summary>
 >
-> > [!success]- Answer
-> > **False** — cross-account replication is **not supported**.
+> **C — SFS** (NFS/CIFS, multi-instance shared storage).
+>
+> </details>
 
-> [!question] (Multiple-choice) Which elements make up an OBS bucket policy statement?
+> [!IMPORTANT]
+> **(True/False) OBS cross-region replication can copy data to a bucket owned by another account.**
+>
+>
+> <details><summary>Answer</summary>
+>
+> **False** — cross-account replication is **not supported**.
+>
+> </details>
+
+> [!IMPORTANT]
+> **(Multiple-choice) Which elements make up an OBS bucket policy statement?**
+>
 > A. Principals  B. Actions  C. Resources  D. Conditions  E. Effects
 >
-> > [!success]- Answer
-> > **ABCDE** — all five.
+> <details><summary>Answer</summary>
+>
+> **ABCDE** — all five.
+>
+> </details>
 
-> [!question] (Single-choice) Which EVS disk type offers the lowest latency (≈200 μs) and up to 128,000 IOPS?
+> [!IMPORTANT]
+> **(Single-choice) Which EVS disk type offers the lowest latency (≈200 μs) and up to 128,000 IOPS?**
+>
 > A. High I/O  B. General Purpose SSD  C. Ultra-high I/O  D. Extreme SSD
 >
-> > [!success]- Answer
-> > **D — Extreme SSD**.
+> <details><summary>Answer</summary>
+>
+> **D — Extreme SSD**.
+>
+> </details>
 
 ---
 
 ## Exam Cheat Sheet
-> [!summary] Must-know
+> [!NOTE]
+> **Must-know**
+>
 > - **Block = EVS**, **File = SFS** (NFS/CIFS), **Object = OBS** (REST API, Internet)
 > - **CBR** — ECS/EVS backup · **SDRS** — cross-AZ DR, **RPO = 0**, synchronous replication · **DSS** — dedicated storage · **DES** — transfer on physical disks · **CSG** — gateway for hybrid
 > - **OBS**: fully managed, unlimited capacity, object **≤ 48 TB**, reliability **12 nines**, availability **99.995%**

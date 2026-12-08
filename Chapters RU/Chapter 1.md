@@ -1,26 +1,30 @@
 ---
 tags: [huawei, cloud, exam, chapter-1]
-source: "[[1. Architecture Design Methodology on Huawei Cloud.pdf]]"
+source: "1. Architecture Design Methodology on Huawei Cloud.pdf"
 ---
 
 # Chapter 1 — Architecture Design Methodology on Huawei Cloud
 
-> [!info] Источник
-> [[1. Architecture Design Methodology on Huawei Cloud.pdf]] (42 стр.)
+> [!NOTE]
+> **Источник**
+>
+> [1. Architecture Design Methodology on Huawei Cloud.pdf](<../Presentations/1. Architecture Design Methodology on Huawei Cloud.pdf>) (42 стр.)
 
-> [!abstract] Что нужно уметь объяснить после главы
+> [!NOTE]
+> **Что нужно уметь объяснить после главы**
+>
 > 1. Базовые понятия облачных вычислений
 > 2. Инфраструктуру Huawei Cloud (Region, AZ)
 > 3. Движущие силы миграции в облако (3 шт.)
 > 4. **Пять принципов** проектирования облачной архитектуры
 
 ## Содержание
-1. [[#1. Development and Key Features of Cloud Computing]] — стр. 5–8
-2. [[#2. Huawei Cloud Infrastructure]] — стр. 10–13
-3. [[#3. Major Driving Forces for Service Cloud Migration]] — стр. 15–18
-4. [[#4. Cloud Service Architecture Design Principles]] — стр. 20–30
-5. [[#5. Typical Scenario Requirements on the Cloud (Vmall)]] — стр. 32–39
-6. [[#Quiz]] · [[#Шпаргалка перед экзаменом]]
+1. [1. Development and Key Features of Cloud Computing](#1-development-and-key-features-of-cloud-computing) — стр. 5–8
+2. [2. Huawei Cloud Infrastructure](#2-huawei-cloud-infrastructure) — стр. 10–13
+3. [3. Major Driving Forces for Service Cloud Migration](#3-major-driving-forces-for-service-cloud-migration) — стр. 15–18
+4. [4. Cloud Service Architecture Design Principles](#4-cloud-service-architecture-design-principles) — стр. 20–30
+5. [5. Typical Scenario Requirements on the Cloud (Vmall)](#5-typical-scenario-requirements-on-the-cloud-vmall) — стр. 32–39
+6. [Quiz](#quiz) · [Шпаргалка перед экзаменом](#шпаргалка-перед-экзаменом)
 
 ---
 
@@ -46,7 +50,7 @@ Non-virtualization → **Virtualization** → **Cloud** → **Cloud native**
 | 2015 | Основаны **OCI** и **CNCF** | Cloud native |
 | 2018 | **Kubernetes (K8s)** «выпустился» из CNCF (graduation) | Cloud native |
 
-![[Chapter-1796101490534.webp|842]]
+![Chapter-1796101490534](<../assets/Chapter-1796101490534.webp>)
 
 ### 1.3 Модели развёртывания (Deployment Models)
 
@@ -56,13 +60,15 @@ Non-virtualization → **Virtualization** → **Cloud** → **Cloud native**
 | **Public cloud** | Облачный провайдер (Huawei Cloud, AWS, Azure…) | Публике и корпоративным клиентам |
 | **Hybrid cloud** | Комбинация public + private | Снаружи выглядит **как одно облако** |
 
-> [!tip] Ключевые формулировки
+> [!TIP]
+> **Ключевые формулировки**
+>
 > - Private — *owned and managed for exclusive use by a single organization*
 > - Public — *the provider owns and operates the infrastructure*
 > - Hybrid — *combination of public and private, viewed as a single cloud externally*
 
 ### 1.4 Архитектура Huawei Cloud Stack (HCS)
-![[Chapter-1796102033032.webp|616|533x400]]
+![Chapter-1796102033032](<../assets/Chapter-1796102033032.webp>)
 
 ### 1.5 Модели обслуживания (Service Models): IaaS, PaaS, SaaS
 Стек из 9 уровней (снизу вверх): **Networking → Storage → Servers → Virtualization → OS → Middleware → Operating environment (Runtime) → Data → Applications**
@@ -85,7 +91,7 @@ Non-virtualization → **Virtualization** → **Cloud** → **Cloud native**
 - **PaaS** — даёт **среду для разработки и развёртывания** приложений (пример: CCE, RDS). Пользователь — только данные и приложение.
 - **SaaS** — **приложение как сервис** (пример: WeLink, почта). Пользователь просто пользуется.
 
-![[Chapter-1796102669927.webp|616]]
+![Chapter-1796102669927](<../assets/Chapter-1796102669927.webp>)
 
 ### 1.6 Преимущества облака (Cloud Computing Benefits)
 Главная идея: **сосредоточиться на ключевой ценности бизнеса и не делать повторяющуюся работу**.
@@ -117,14 +123,18 @@ Non-virtualization → **Virtualization** → **Cloud** → **Cloud native**
 
 ### 2.2 Region и AZ — определения (часто на экзамене!)
 
-> [!important] Region
+> [!IMPORTANT]
+> **Region**
+>
 > **Region** — совокупность ресурсов, выделенная **по географическому признаку**.
 > - Каждый регион содержит **одну или несколько AZ**
 > - Регионы **полностью изолированы** друг от друга
 > - AZ внутри одного региона общаются по **private network (LAN)**; AZ в **разных** регионах — **не могут** напрямую
 > - Пример имени: `CN East-Shanghai3`, `CN North-Beijing4`, `AF-Johannesburg1`
 
-> [!important] Availability Zone (AZ)
+> [!IMPORTANT]
+> **Availability Zone (AZ)**
+>
 > **AZ** — географическая зона с **независимым электропитанием и сетью** внутри одного региона.
 > - Обычно AZ = **отдельный физический машинный зал / ЦОД**
 > - В регионе **несколько AZ** (1 to n). Если одна AZ отказала — остальные работают
@@ -196,13 +206,17 @@ Non-virtualization → **Virtualization** → **Cloud** → **Cloud native**
 4. **Availability** — при аварии одного ЦОДа второй продолжает работу в реальном времени
 5. **Maintainability** — при сбое сервис восстанавливается/переключается по плану
 
-> [!note] Gartner: "No one size fits all" (Bimodal IT)
+> [!NOTE]
+> **Gartner: "No one size fits all" (Bimodal IT)**
+>
 > - **Systems of record** — традиционный режим (Mode 1): нужна **надёжность** (ITIL, CMMI, COBIT), сильнее governance
 > - **Systems of differentiation** — промежуточный слой
 > - **Systems of innovation** — нелинейный режим (Mode 2): **допускается нестабильность** (DevOps, автоматизация, переиспользование), быстрые изменения
 
 ### 4.2 ⭐ Пять принципов проектирования (Five Principles)
-> [!important] Запомнить: **S-R-P-C-M**
+> [!IMPORTANT]
+> **Запомнить: **S-R-P-C-M****
+>
 > **Security · Reliability · Performance · Cost-effectiveness · Maintainability**
 > Эти 5 принципов применяются **на протяжении всего** процесса проектирования решения.
 
@@ -227,7 +241,9 @@ Non-virtualization → **Virtualization** → **Cloud** → **Cloud native**
 
 ### 4.4 Reliability / High Availability
 
-> [!important] Формула доступности
+> [!IMPORTANT]
+> **Формула доступности**
+>
 > $$\text{Availability} = \frac{MTBF}{MTBF + MTTR}$$
 > - **MTBF** (Mean Time Between Failures, «средний срок жизни») → отражает **Reliability** (непрерывность сервиса)
 > - **MTTR** (Mean Time To Recover) → отражает **Maintainability** (скорость восстановления)
@@ -277,7 +293,9 @@ Non-virtualization → **Virtualization** → **Cloud** → **Cloud native**
 3. **Search for data characteristics and popularity, and design cache** — кэширование по характеру данных (горячие/холодные)
 4. **Achieve system elasticity** — кластеры + функции облака для быстрой эластичности
 
-> [!tip] Ключевая фраза
+> [!TIP]
+> **Ключевая фраза**
+>
 > *Performance does not need to be extreme. Being slightly higher than the standard requirements is sufficient.*
 
 ---
@@ -298,7 +316,9 @@ Non-virtualization → **Virtualization** → **Cloud** → **Cloud native**
 3. **Stay well informed of the system status through monitoring** — **мониторинг — основа** эффективного O&M
 4. **Focus on applications instead of infrastructure** — использовать возможности облака и сосредоточиться на основном бизнесе
 
-> [!tip] *A good architecture should be easy to implement and maintain.*
+> [!TIP]
+> ***A good architecture should be easy to implement and maintain.***
+>
 
 ### 4.8 Когда применяются принципы?
 На **двух этапах**: **Architecture design** (проектирование) и **Architecture acceptance** (приёмка) — по принципам решаются открытые вопросы.
@@ -320,7 +340,9 @@ Non-virtualization → **Virtualization** → **Cloud** → **Cloud native**
 | **Open system** | Внешние участники работают через **API** (open gateway) |
 | **Common services** | RPC framework, message bus, monitoring, configuration center |
 
-> [!important] Обмен сообщениями
+> [!IMPORTANT]
+> **Обмен сообщениями**
+>
 > - **RPC framework** — **синхронная** связь между приложениями (эффективное управление)
 > - **Message bus** — **асинхронные** сообщения (производительность и надёжность)
 
@@ -362,9 +384,9 @@ Register/Log in → Browse & Buy → Order & Pay → Manage orders → Sharing/E
 | **Big data / AI** | CDM, DLF, **MRS**, **DWS**, HBase, ELK, **ModelArts** (модель рекомендаций), DLV |
 | **Monitoring & O&M** | **Cloud Eye**, **LTS**, **CTS**, **AOM**, **SMN** |
 
-![[Chapter-1796104975084.webp|612]]
+![Chapter-1796104975084](<../assets/Chapter-1796104975084.webp>)
 
-![[Chapter-1796104993317.webp|621]]
+![Chapter-1796104993317](<../assets/Chapter-1796104993317.webp>)
 
 ### 5.6 Итоговая эталонная архитектура (стр. 39)
 **DNS → CDN → Region (CN East-Shanghai3) → VPC**, развёрнутая в **2 AZ**:
@@ -375,28 +397,37 @@ Register/Log in → Browse & Buy → Order & Pay → Manage orders → Sharing/E
 - БД: **Primary в AZ1, Standby в AZ2**; **Cache** в каждой AZ
 - **OBS** доступен через **VPC Endpoint** (без выхода в Интернет)
 
-> [!success] Как это связано с 5 принципами
+> [!TIP]
+> **Как это связано с 5 принципами**
+>
 > - **Reliability**: 2 AZ, primary/standby DB, ELB, нет SPOF
 > - **Performance**: CDN, cache, Auto Scaling
 > - **Security**: разделение подсетей, NAT, VPC Endpoint
 > - **Cost**: AS — платим только за реальную нагрузку
 > - **Maintainability**: стандартные managed-сервисы, мониторинг
 
-![[Chapter-1796105080776.webp|639]]
+![Chapter-1796105080776](<../assets/Chapter-1796105080776.webp>)
 
 ---
 
 ## Quiz
-> [!question] (Multiple-choice) After a service system is deployed on Huawei Cloud, in which aspects can we evaluate and optimize it?
+> [!IMPORTANT]
+> **(Multiple-choice) After a service system is deployed on Huawei Cloud, in which aspects can we evaluate and optimize it?**
+>
 > A. Reliability  B. Performance  C. Security  D. Maintainability
 >
-> > [!success]- Ответ
-> > **ABCD** — все перечисленные (это 4 из 5 принципов; пятый — Cost-effectiveness).
+> <details><summary>Ответ</summary>
+>
+> **ABCD** — все перечисленные (это 4 из 5 принципов; пятый — Cost-effectiveness).
+>
+> </details>
 
 ---
 
 ## Шпаргалка перед экзаменом
-> [!summary] Must-know
+> [!NOTE]
+> **Must-know**
+>
 > - **3 deployment models**: Private / Public / Hybrid (hybrid = выглядит как одно облако)
 > - **3 service models**: IaaS (compute+storage) / PaaS (среда разработки) / SaaS (приложение)
 > - **Region** — географически изолирован; **AZ** — независимые питание и сеть, связь внутри региона по private network

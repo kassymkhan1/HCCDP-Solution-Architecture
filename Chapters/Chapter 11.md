@@ -1,15 +1,19 @@
 ---
 tags: [huawei, cloud, exam, chapter-11, dr, ha, rto, rpo, sla, chaos-engineering, two-city-three-center]
-source: "[[11. Disaster Recovery System Design.pdf]]"
+source: "11. Disaster Recovery System Design.pdf"
 ---
 
 # Chapter 11 — Disaster Recovery System Design
 
-> [!info] Source
-> [[11. Disaster Recovery System Design.pdf]] (50 pages)
+> [!NOTE]
+> **Source**
+>
+> [11. Disaster Recovery System Design.pdf](<../Presentations/11. Disaster Recovery System Design.pdf>) (50 pages)
 > Page numbers below refer to PDF pages (links open the corresponding slide). In the PDF, the number on the slide sometimes differs from the page number — go by the links.
 
-> [!abstract] What you should be able to do after this chapter
+> [!NOTE]
+> **What you should be able to do after this chapter**
+>
 > 1. Explain the importance of **backup and DR**, and the concepts of **RTO / RPO**
 > 2. Distinguish **HA** from **fault tolerance**, calculate **availability** (MTBF / MTTR), know the **SLA** table
 > 3. Understand **chaos engineering** and **blast radius**
@@ -17,19 +21,21 @@ source: "[[11. Disaster Recovery System Design.pdf]]"
 > 5. Evaluate a DR architecture across **5 aspects**; walk through **VMALL**
 
 ## Contents
-1. [[#1. Importance of Backup and DR]] — p. 5
-2. [[#2. Definition of Service HA]] — pp. 7–20
-3. [[#3. ⭐ DR solutions — cross-AZ and cross-region HA]] — pp. 22–33
-4. [[#4. Review of DR Architecture from Five Aspects]] — pp. 35–40
-5. [[#5. DR Solution Design and Practices — VMALL]] — pp. 42–46
-6. [[#Quiz]] · [[#Exam Cheat Sheet]]
+1. [1. Importance of Backup and DR](#1-importance-of-backup-and-dr) — p. 5
+2. [2. Definition of Service HA](#2-definition-of-service-ha) — pp. 7–20
+3. [3. ⭐ DR solutions — cross-AZ and cross-region HA](#3--dr-solutions--cross-az-and-cross-region-ha) — pp. 22–33
+4. [4. Review of DR Architecture from Five Aspects](#4-review-of-dr-architecture-from-five-aspects) — pp. 35–40
+5. [5. DR Solution Design and Practices — VMALL](#5-dr-solution-design-and-practices--vmall) — pp. 42–46
+6. [Quiz](#quiz) · [Exam Cheat Sheet](#exam-cheat-sheet)
 
 ---
 
 ## 1. Importance of Backup and DR
-###### [[11. Disaster Recovery System Design.pdf#page=5|Page 5]]
+###### [Page 5](<../Presentations/11. Disaster Recovery System Design.pdf#page=5>)
 
-> [!quote] Customer requirements
+> [!NOTE]
+> **Customer requirements**
+>
 > The system is growing and working well, but if something happens, **business continuity** will suffer. We need to build a **DR system from scratch**.
 
 ---
@@ -37,19 +43,23 @@ source: "[[11. Disaster Recovery System Design.pdf]]"
 ## 2. Definition of Service HA
 
 ### 2.1 ⭐ RTO and RPO
-###### [[11. Disaster Recovery System Design.pdf#page=8|Page 8]]
+###### [Page 8](<../Presentations/11. Disaster Recovery System Design.pdf#page=8>)
 
-> [!important] Objective criteria of "good" DR
+> [!IMPORTANT]
+> **Objective criteria of "good" DR**
+>
 > | Metric | Question | Meaning |
 > |---|---|---|
 > | **RTO** — Recovery Time Objective | How long does **recovery** take? | **Speed** of recovery (from failure to application recovery) |
 > | **RPO** — Recovery Point Objective | To which **point in time** do we recover? | **How much data is lost** (from the last backup to the failure) |
 
-> [!tip] How to remember
+> [!TIP]
+> **How to remember**
+>
 > **RP**O — **P**oint → a "point" in the past, **data**. **RT**O — **T**ime → "time" in the future, **downtime**.
 
 ### 2.2 HA vs Fault tolerance
-###### [[11. Disaster Recovery System Design.pdf#page=9|Page 9]]
+###### [Page 9](<../Presentations/11. Disaster Recovery System Design.pdf#page=9>)
 
 | | Definition |
 |---|---|
@@ -57,7 +67,7 @@ source: "[[11. Disaster Recovery System Design.pdf]]"
 | **HA** | In a disaster, the system **recovers within a defined time without manual intervention** |
 
 ### 2.3 ⭐ SLA — downtime table
-###### [[11. Disaster Recovery System Design.pdf#page=11|Page 11]]
+###### [Page 11](<../Presentations/11. Disaster Recovery System Design.pdf#page=11>)
 
 | Availability | Per year | Per month | Per day |
 |---|---|---|---|
@@ -68,9 +78,11 @@ source: "[[11. Disaster Recovery System Design.pdf]]"
 | **99.999%** | **5.26 min** | 26.28 s | 0.86 s |
 
 ### 2.4 ⭐ Availability formula
-###### [[11. Disaster Recovery System Design.pdf#page=12|Page 12]]
+###### [Page 12](<../Presentations/11. Disaster Recovery System Design.pdf#page=12>)
 
-> [!important] Availability = MTBF / (MTBF + MTTR)
+> [!IMPORTANT]
+> **Availability = MTBF / (MTBF + MTTR)**
+>
 > - **MTBF** (Mean Time Between Failures, "average lifetime") → **Reliability**
 > - **MTTR** (Mean Time To Recover) → **Maintainability**
 > - Expressed as 0.999… or "**x nines**"
@@ -80,9 +92,11 @@ source: "[[11. Disaster Recovery System Design.pdf]]"
 - Example: **OBS SLA = 99.995%** → over **100,000 minutes (~69 days)** unavailability **< 5 minutes**
 
 ### 2.5 DR design goal and measures
-###### [[11. Disaster Recovery System Design.pdf#page=13|Pages 13–14]]
+###### [Pages 13–14](<../Presentations/11. Disaster Recovery System Design.pdf#page=13>)
 
-> [!warning] HA = high cost
+> [!WARNING]
+> **HA = high cost**
+>
 > The goal is **automatic recovery within an acceptable time at an acceptable cost**. This is determined by the **business**.
 
 | Direction | Measures |
@@ -93,9 +107,11 @@ source: "[[11. Disaster Recovery System Design.pdf]]"
 | **Improved security capabilities** | **Automated testing**, **DR drills** |
 
 ### 2.6 ⭐ Chaos Engineering
-###### [[11. Disaster Recovery System Design.pdf#page=15|Pages 15–19]]
+###### [Pages 15–19](<../Presentations/11. Disaster Recovery System Design.pdf#page=15>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **Chaos Engineering** — the discipline of **experimenting on a system** to build confidence in its ability to withstand **turbulent conditions in production**. Better to watch in real time than to react after the fact.
 
 **Online acceptance (p. 16):** availability = **low fault rate** + **fast fault recovery** → analysis of failure scenarios, fault-tolerant architecture, recovery plans, **fault simulations**, deterministic recovery.
@@ -122,7 +138,7 @@ Cycle: fault scenario mining → **fault injection** → observation → fault r
 - Many people are **afraid** of chaos tests in production because the blast radius is hard to control
 
 ### 2.7 HA Architecture Design
-###### [[11. Disaster Recovery System Design.pdf#page=20|Page 20]]
+###### [Page 20](<../Presentations/11. Disaster Recovery System Design.pdf#page=20>)
 
 HA is **not independent** — it's implemented together with: scalability design · software update & rollback · **blast radius reduction** · **tipping point test** · architecture redundancy · **AZ-level fault design** · **flow control** · incorrect content management · dependency management · fault test · **queue design** · pressure test.
 
@@ -131,7 +147,7 @@ HA is **not independent** — it's implemented together with: scalability design
 ## 3. ⭐ DR solutions — cross-AZ and cross-region HA
 
 ### 3.1 Solution 1: Cold Standby DR
-###### [[11. Disaster Recovery System Design.pdf#page=22|Pages 22–24]]
+###### [Pages 22–24](<../Presentations/11. Disaster Recovery System Design.pdf#page=22>)
 
 **Setup:** production — **own data center**; DR — Huawei Cloud.
 - Standby **servers are created but not started**; standby **DBs are running**, data is synchronized
@@ -153,7 +169,7 @@ HA is **not independent** — it's implemented together with: scalability design
 | For whom | Application DR is needed, **very low RTO is not required**, **TCO-sensitive** |
 
 ### 3.2 Solution 2: Hot Standby DR
-###### [[11. Disaster Recovery System Design.pdf#page=25|Pages 25–26]]
+###### [Pages 25–26](<../Presentations/11. Disaster Recovery System Design.pdf#page=25>)
 
 - Standby servers are **running but don't serve** traffic
 - DBs are synchronized (**DRS** or third-party tools)
@@ -168,7 +184,7 @@ HA is **not independent** — it's implemented together with: scalability design
 | For whom | Application DR with **high RTO requirements** |
 
 ### 3.3 Solution 3: Application Active-Active DR
-###### [[11. Disaster Recovery System Design.pdf#page=27|Pages 27–28]]
+###### [Pages 27–28](<../Presentations/11. Disaster Recovery System Design.pdf#page=27>)
 
 - Standby servers are **running and serving** traffic
 - **Intelligent DNS** splits traffic according to a policy (e.g. **80% / 20%**); in a disaster (based on the **domain health check**) — 100% to DR
@@ -183,7 +199,7 @@ HA is **not independent** — it's implemented together with: scalability design
 | For whom | DR for applications with **high reliability** |
 
 ### 3.4 Solution 4: On-Cloud Intra-Region Active-Active DR
-###### [[11. Disaster Recovery System Design.pdf#page=29|Pages 29–30]]
+###### [Pages 29–30](<../Presentations/11. Disaster Recovery System Design.pdf#page=29>)
 
 - Identical servers in **two AZs**, traffic split evenly via **ELB**; **health check** excludes unhealthy ones
 - **Cross-AZ backbone** + **RDS multi-AZ** (primary/standby in different AZs)
@@ -199,7 +215,7 @@ HA is **not independent** — it's implemented together with: scalability design
 | For whom | DR **in the cloud, intra-city**, **zero RPO** |
 
 ### 3.5 Solution 5: On-Cloud Two-City Three-Center DR
-###### [[11. Disaster Recovery System Design.pdf#page=31|Pages 31–32]]
+###### [Pages 31–32](<../Presentations/11. Disaster Recovery System Design.pdf#page=31>)
 
 - Built on active-active (2 AZs in Region 1) + a **standby center in another region**
 - **DNS** routes traffic (100% production → in a disaster 100% DR)
@@ -225,7 +241,7 @@ HA is **not independent** — it's implemented together with: scalability design
 | **Two-city three-center** | 2 AZs + another region | 0 / depends | ≈ 0 / minutes | **Highest** | ELB + DNS |
 
 ### 3.7 DR recommendations (p. 33)
-###### [[11. Disaster Recovery System Design.pdf#page=33|Page 33]]
+###### [Page 33](<../Presentations/11. Disaster Recovery System Design.pdf#page=33>)
 1. **Start DR planning** — begin with something simple
 2. Define the optimization direction **based on business goals**
 3. Design and implement; **regular DR drills** are mandatory
@@ -235,9 +251,11 @@ HA is **not independent** — it's implemented together with: scalability design
 ## 4. Review of DR Architecture from Five Aspects
 
 ### 4.1 Huawei Cloud Two-City Three-Center DR
-###### [[11. Disaster Recovery System Design.pdf#page=35|Page 35]]
+###### [Page 35](<../Presentations/11. Disaster Recovery System Design.pdf#page=35>)
 
-> [!example] Solution
+> [!NOTE]
+> **Solution**
+>
 > **Services:** **ECS, DNS, ELB, Auto Scaling, RDS, OBS** (+ AAD, WAF, Cloud Eye)
 > - Production and DR are in **two different regions**
 > - Production — **2 AZs**, AS works across AZs; DR — **1 AZ**
@@ -249,7 +267,7 @@ HA is **not independent** — it's implemented together with: scalability design
 > - DNS can split the load; DR serves **read-only workloads and analytics**
 
 ### 4.2 Five aspects
-###### [[11. Disaster Recovery System Design.pdf#page=36|Pages 36–40]]
+###### [Pages 36–40](<../Presentations/11. Disaster Recovery System Design.pdf#page=36>)
 
 | Aspect | Key points |
 |---|---|
@@ -262,7 +280,7 @@ HA is **not independent** — it's implemented together with: scalability design
 ---
 
 ## 5. DR Solution Design and Practices — VMALL
-###### [[11. Disaster Recovery System Design.pdf#page=42|Pages 42–46]]
+###### [Pages 42–46](<../Presentations/11. Disaster Recovery System Design.pdf#page=42>)
 
 **⭐ Core requirements (p. 43)**
 
@@ -284,60 +302,102 @@ HA is **not independent** — it's implemented together with: scalability design
 ---
 
 ## Quiz
-> [!question] (Single-choice) When an AZ at the production site fails, which of the following services is used to switch services to the other AZ?
+> [!IMPORTANT]
+> **(Single-choice) When an AZ at the production site fails, which of the following services is used to switch services to the other AZ?**
+>
 > A. Auto Scaling
 > B. Content Delivery Network (CDN)
 > C. Domain Name Service (DNS)
 > D. Elastic Load Balance (ELB)
 >
-> > [!success]- Answer
-> > **D — ELB** (cross-AZ, health check). **DNS** — switchover between **regions / sites**.
+> <details><summary>Answer</summary>
+>
+> **D — ELB** (cross-AZ, health check). **DNS** — switchover between **regions / sites**.
+>
+> </details>
 
-> [!question] (Single-choice) Which metric describes how much data can be lost?
+> [!IMPORTANT]
+> **(Single-choice) Which metric describes how much data can be lost?**
+>
 > A. RTO  B. RPO  C. MTTR  D. SLA
 >
-> > [!success]- Answer
-> > **B — RPO**. RTO — how much time recovery takes.
+> <details><summary>Answer</summary>
+>
+> **B — RPO**. RTO — how much time recovery takes.
+>
+> </details>
 
-> [!question] (Single-choice) A system has MTBF = 999 h and MTTR = 1 h. What is its availability?
+> [!IMPORTANT]
+> **(Single-choice) A system has MTBF = 999 h and MTTR = 1 h. What is its availability?**
+>
 > A. 99%  B. 99.9%  C. 99.99%  D. 90%
 >
-> > [!success]- Answer
-> > **B** — 999 / (999 + 1) = **99.9%**.
+> <details><summary>Answer</summary>
+>
+> **B** — 999 / (999 + 1) = **99.9%**.
+>
+> </details>
 
-> [!question] (Single-choice) What is the approximate yearly downtime for 99.99% availability?
+> [!IMPORTANT]
+> **(Single-choice) What is the approximate yearly downtime for 99.99% availability?**
+>
 > A. 8.76 hours  B. 52.56 minutes  C. 5.26 minutes  D. 3.65 days
 >
-> > [!success]- Answer
-> > **B — 52.56 min**.
+> <details><summary>Answer</summary>
+>
+> **B — 52.56 min**.
+>
+> </details>
 
-> [!question] (Single-choice) Which DR solution achieves RPO = 0 and an RTO of seconds at a low cost?
+> [!IMPORTANT]
+> **(Single-choice) Which DR solution achieves RPO = 0 and an RTO of seconds at a low cost?**
+>
 > A. Cold standby  B. Hot standby  C. Application active-active  D. On-cloud intra-region active-active
 >
-> > [!success]- Answer
-> > **D** — 2 AZs + ELB health check + RDS multi-AZ.
+> <details><summary>Answer</summary>
+>
+> **D** — 2 AZs + ELB health check + RDS multi-AZ.
+>
+> </details>
 
-> [!question] (Single-choice) In red/blue testing, which team creates faults?
+> [!IMPORTANT]
+> **(Single-choice) In red/blue testing, which team creates faults?**
+>
 > A. Red  B. Blue  C. Both  D. Neither
 >
-> > [!success]- Answer
-> > **B — Blue** creates faults, **Red** fixes them.
-
-> [!question] (True/False) High reliability always means high availability.
+> <details><summary>Answer</summary>
 >
-> > [!success]- Answer
-> > **False** — high **maintainability** (low MTTR) is also needed.
+> **B — Blue** creates faults, **Red** fixes them.
+>
+> </details>
 
-> [!question] (Single-choice) In cold standby DR, how are web/app servers at the DR site configured normally?
+> [!IMPORTANT]
+> **(True/False) High reliability always means high availability.**
+>
+>
+> <details><summary>Answer</summary>
+>
+> **False** — high **maintainability** (low MTTR) is also needed.
+>
+> </details>
+
+> [!IMPORTANT]
+> **(Single-choice) In cold standby DR, how are web/app servers at the DR site configured normally?**
+>
 > A. Running and serving traffic  B. Running but idle  C. Created via image + AS with minimum instances = 0, not started  D. Not created
 >
-> > [!success]- Answer
-> > **C**.
+> <details><summary>Answer</summary>
+>
+> **C**.
+>
+> </details>
 
 ---
 
 ## Exam Cheat Sheet
-> [!summary] Must-know
+> [!NOTE]
+> **Must-know**
+>
 > - **RTO** — recovery time (speed) · **RPO** — recovery point (data loss)
 > - **Fault tolerance** — the user doesn't notice the failure · **HA** — recovery within a time **without manual intervention**
 > - SLA: **99.9% = 8.76 h/year** · **99.99% = 52.56 min/year** · **99.999% = 5.26 min/year**

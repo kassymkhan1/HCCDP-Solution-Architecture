@@ -1,40 +1,46 @@
 ---
 tags: [huawei, cloud, exam, chapter-13, containers, cce, cci, swr, serverless, functiongraph, microservices, agile, devops, codearts]
-source: "[[13. Containers and Agility.pdf]]"
+source: "13. Containers and Agility.pdf"
 ---
 
 # Chapter 13 — Containers and Agility
 
-> [!info] Source
-> [[13. Containers and Agility.pdf]] (48 pages)
+> [!NOTE]
+> **Source**
+>
+> [13. Containers and Agility.pdf](<../Presentations/13. Containers and Agility.pdf>) (48 pages)
 > Page numbers below refer to PDF pages (links open the corresponding slide).
 
-> [!abstract] What you should be able to do after this chapter
+> [!NOTE]
+> **What you should be able to do after this chapter**
+>
 > 1. Know Huawei Cloud's container services: **CCE, CCI, SWR**, as well as **serverless / FunctionGraph**
 > 2. Compare architectures: **monolithic → SOA → microservice**
 > 3. Distinguish **waterfall** from **agile**, know the **Agile Manifesto**, **DevOps**
 > 4. Understand how an agile system is built on Huawei Cloud (**CodeArts**, pipeline, gray release)
 
 ## Contents
-1. [[#1. Value and Usage of Containers]] — pp. 5–21
-   - [[#1.1 CCE — Cloud Container Engine]]
-   - [[#1.2 CCI — Cloud Container Instance]]
-   - [[#1.3 SWR — SoftWare Repository for Container]]
-   - [[#1.4 Full-stack container services]]
-   - [[#1.5 Serverless]]
-   - [[#1.6 FunctionGraph]]
-2. [[#2. Container-based Microservice Deployment]] — pp. 23–31
-3. [[#3. Building and Using an Agile System]] — pp. 33–43
-4. [[#Quiz]] · [[#Exam Cheat Sheet]]
+1. [1. Value and Usage of Containers](#1-value-and-usage-of-containers) — pp. 5–21
+   - [1.1 CCE — Cloud Container Engine](#11-cce--cloud-container-engine)
+   - [1.2 CCI — Cloud Container Instance](#12-cci--cloud-container-instance)
+   - [1.3 SWR — SoftWare Repository for Container](#13-swr--software-repository-for-container)
+   - [1.4 Full-stack container services](#14-full-stack-container-services)
+   - [1.5 Serverless](#15-serverless)
+   - [1.6 FunctionGraph](#16-functiongraph)
+2. [2. Container-based Microservice Deployment](#2-container-based-microservice-deployment) — pp. 23–31
+3. [3. Building and Using an Agile System](#3-building-and-using-an-agile-system) — pp. 33–43
+4. [Quiz](#quiz) · [Exam Cheat Sheet](#exam-cheat-sheet)
 
 ---
 
 ## 1. Value and Usage of Containers
 
 ### 1.1 CCE — Cloud Container Engine
-###### [[13. Containers and Agility.pdf#page=5|Pages 5–6]]
+###### [Pages 5–6](<../Presentations/13. Containers and Agility.pdf#page=5>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **CCE** — Huawei Cloud's **container orchestration and scheduling** service.
 
 **Capabilities (p. 5):**
@@ -60,9 +66,11 @@ source: "[[13. Containers and Agility.pdf]]"
 - Hierarchy: **cluster → node → pod → container**
 
 ### 1.2 CCI — Cloud Container Instance
-###### [[13. Containers and Agility.pdf#page=7|Pages 7–9]]
+###### [Pages 7–9](<../Presentations/13. Containers and Agility.pdf#page=7>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **CCI** — a **serverless container engine**: run containers **without creating or managing server clusters**. Applications run on servers, but **all their management is handled by CCI**.
 
 - **Billed by second**, you pay only for workload resources
@@ -72,20 +80,24 @@ source: "[[13. Containers and Agility.pdf]]"
 - Deployment via the **console, kubectl, or Kubernetes API**
 - A unified pool: **x86, Arm64, GPU, Ascend**; scenarios — **AI, CI/CD, genomics**, web applications, functions
 
-> [!tip] ⭐ CCE vs CCI
+> [!TIP]
+> **⭐ CCE vs CCI**
+>
 > **CCE** — you manage the **cluster and nodes** (full control, long-running services). **CCI** — **serverless**, no nodes, **per-second** billing (peaks, batch, CI/CD).
 
 ### 1.3 SWR — SoftWare Repository for Container
-###### [[13. Containers and Agility.pdf#page=10|Pages 10–11]]
+###### [Pages 10–11](<../Presentations/13. Containers and Agility.pdf#page=10>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **SWR** — simple, secure, and reliable management of **container images across their entire lifecycle**. **Push, pull, and manage Docker images** via the **SWR console, Docker API, or Docker CLI**.
 
 - Works with **CCE and CCI** or as an **independent** image registry
 - Usage: via the **console or API**
 
 ### 1.4 Full-stack container services
-###### [[13. Containers and Agility.pdf#page=12|Page 12]]
+###### [Page 12](<../Presentations/13. Containers and Agility.pdf#page=12>)
 
 | Level | Components |
 |---|---|
@@ -97,9 +109,11 @@ source: "[[13. Containers and Agility.pdf]]"
 Properties: **ease of use** · **easy O&M** · **high performance**.
 
 ### 1.5 Serverless
-###### [[13. Containers and Agility.pdf#page=13|Pages 13–17]]
+###### [Pages 13–17](<../Presentations/13. Containers and Agility.pdf#page=13>)
 
-> [!important] What serverless is (p. 13)
+> [!IMPORTANT]
+> **What serverless is (p. 13)**
+>
 > A model in which the **platform** launches, executes, and removes functions and **configures** compute, networking, security, and HA **itself**. The developer writes **only the logic**. The platform watches the **event source** and runs the function when an event occurs; it **automatically** scales for concurrent events and scales down afterwards. Billing — **only for execution time**.
 
 **⭐ Classification (p. 14)**
@@ -119,9 +133,11 @@ Properties: **ease of use** · **easy O&M** · **high performance**.
 - ⭐ Advantages: **fast rollout**, **simple versioning**, **pay per use**, **auto scaling**, **lower O&M costs**
 
 ### 1.6 FunctionGraph
-###### [[13. Containers and Agility.pdf#page=18|Pages 18–21]]
+###### [Pages 18–21](<../Presentations/13. Containers and Agility.pdf#page=18>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **FunctionGraph** — a **serverless function service** (Huawei Cloud's FaaS).
 
 - **Multi-version lifecycle** of functions
@@ -151,7 +167,7 @@ Properties: **ease of use** · **easy O&M** · **high performance**.
 ## 2. Container-based Microservice Deployment
 
 ### 2.1 ⭐ Architecture evolution
-###### [[13. Containers and Agility.pdf#page=23|Page 23]]
+###### [Page 23](<../Presentations/13. Containers and Agility.pdf#page=23>)
 
 | | **1st gen: Monolithic** | **2nd gen: SOA** | **3rd gen: Microservice** |
 |---|---|---|---|
@@ -163,15 +179,17 @@ Properties: **ease of use** · **easy O&M** · **high performance**.
 | Scaling | — | Centralized, **planned downtime** | **Auto scaling**, **hitless** upgrade, DevOps (**CI/CD**) |
 
 ### 2.2 Monolithic
-###### [[13. Containers and Agility.pdf#page=24|Page 24]]
+###### [Page 24](<../Presentations/13. Containers and Agility.pdf#page=24>)
 - **Easy** to deploy and test; works well at an **early** stage
 - As requirements and the team grow, the code "bloats" → **lower** maintainability and flexibility, **higher** cost
 - A typical example — **MVC** (Model, View, Controller)
 
 ### 2.3 ⭐ Microservices
-###### [[13. Containers and Agility.pdf#page=25|Pages 25–28]]
+###### [Pages 25–28](<../Presentations/13. Containers and Agility.pdf#page=25>)
 
-> [!quote] James Lewis & Martin Fowler
+> [!NOTE]
+> **James Lewis & Martin Fowler**
+>
 > The microservice architectural style is an approach to developing a single application as a **suite of small services**, each running **in its own process** and communicating with **lightweight mechanisms** (often an **HTTP resource API**). These services are built **around business capabilities** and are **independently deployable** by fully automated machinery.
 
 **⭐ 4 characteristics — all must be met (p. 26)**
@@ -189,11 +207,13 @@ Properties: **ease of use** · **easy O&M** · **high performance**.
 - **Deploy only the changed** microservice (a monolith — in its entirety)
 - **Free choice of technologies**: MySQL / **Neo4j** (graphs), Java / Node.js
 
-> [!question] Discussion (p. 29)
+> [!IMPORTANT]
+> **Discussion (p. 29)**
+>
 > Are microservices suitable for **all** applications? (no) · Must they be deployed **in containers**? (no — VMs work too, but containers are more convenient)
 
 ### 2.4 From VMs to serverless
-###### [[13. Containers and Agility.pdf#page=31|Page 31]]
+###### [Page 31](<../Presentations/13. Containers and Agility.pdf#page=31>)
 
 | Model | Stack |
 |---|---|
@@ -206,9 +226,11 @@ Properties: **ease of use** · **easy O&M** · **high performance**.
 ## 3. Building and Using an Agile System
 
 ### 3.1 Waterfall
-###### [[13. Containers and Agility.pdf#page=33|Pages 33–34]]
+###### [Pages 33–34](<../Presentations/13. Containers and Agility.pdf#page=33>)
 
-> [!important] Definition
+> [!IMPORTANT]
+> **Definition**
+>
 > **Waterfall** — a **sequential** process: requirements → design → development → testing → deployment → maintenance. Each phase happens **once**, after the previous one is complete. Suitable when **requirements are fixed** or changes are **expensive**.
 
 | ✅ Pros | ❌ Cons |
@@ -220,9 +242,11 @@ Properties: **ease of use** · **easy O&M** · **high performance**.
 | Smooth information transfer: **review** of the deliverable at each phase | |
 
 ### 3.2 ⭐ Agile Manifesto
-###### [[13. Containers and Agility.pdf#page=35|Page 35]]
+###### [Page 35](<../Presentations/13. Containers and Agility.pdf#page=35>)
 
-> [!important] 4 values
+> [!IMPORTANT]
+> **4 values**
+>
 > - **Individuals and interactions** over processes and tools
 > - **Working software** over comprehensive documentation
 > - **Customer collaboration** over contract negotiation
@@ -245,7 +269,7 @@ Properties: **ease of use** · **easy O&M** · **high performance**.
 12. Regular **retrospectives** and adjustment
 
 ### 3.3 ⭐ Agile vs Waterfall
-###### [[13. Containers and Agility.pdf#page=36|Pages 36–37]]
+###### [Pages 36–37](<../Presentations/13. Containers and Agility.pdf#page=36>)
 
 | | **Waterfall** | **Agile** |
 |---|---|---|
@@ -257,9 +281,11 @@ Properties: **ease of use** · **easy O&M** · **high performance**.
 **Methodologies (13th State of Agile Report):** **Scrum — 54%** (leader), multiple methods — 14%, **Scrum/XP — 10%**, **Kanban — 5%**, iterative — 3%, Lean startup — 2%, **XP — 1%**. Also DSDM, FDD, RAD.
 
 ### 3.4 ⭐ DevOps
-###### [[13. Containers and Agility.pdf#page=38|Pages 38–39]]
+###### [Pages 38–39](<../Presentations/13. Containers and Agility.pdf#page=38>)
 
-> [!important] Definition (Wikipedia)
+> [!IMPORTANT]
+> **Definition (Wikipedia)**
+>
 > **DevOps** (Development + Operations) — a **culture, movement, or practice**: collaboration between developers and IT professionals + **automation of software delivery and infrastructure changes** → building, testing, and releasing **faster, more frequently, and more reliably**.
 
 - **Amazon**: extending agility from development to **business and operations**; applications — build, coverage, unit test, packaging, deploy; infrastructure — provisioning, configuration, orchestration
@@ -269,9 +295,11 @@ Properties: **ease of use** · **easy O&M** · **high performance**.
 **DevOps lifecycle (p. 39):** Plan → Code → Build → Test → Release → Deploy → Monitor. **CI** (plan–test) + **CD** (up to deploy). Foundation — **Culture, Automation, Lean, Measurement, Sharing** (CALMS), Agile, **break down barriers**.
 
 ### 3.5 CodeArts and the pipeline
-###### [[13. Containers and Agility.pdf#page=40|Pages 40–43]]
+###### [Pages 40–43](<../Presentations/13. Containers and Agility.pdf#page=40>)
 
-> [!important] CodeArts
+> [!IMPORTANT]
+> **CodeArts**
+>
 > A **one-stop DevSecOps** platform: out-of-the-box cloud services for **requirements, code commits, checks, builds, verification, deployment, and release** across the entire software lifecycle.
 
 **One-stop microservice change platform (p. 41):** value orientation; **urgent items first**; **branch development mode** (feature branches → master → releases); **delivery by feature**.
@@ -294,60 +322,102 @@ Properties: **ease of use** · **easy O&M** · **high performance**.
 ---
 
 ## Quiz
-> [!question] (Multiple-choice) Compared with the waterfall model, what are the advantages of agile development?
+> [!IMPORTANT]
+> **(Multiple-choice) Compared with the waterfall model, what are the advantages of agile development?**
+>
 > A. Timely response to changes
 > B. Short period
 > C. Timely feedback
 > D. Customers engagement
 >
-> > [!success]- Answer
-> > **ABCD**.
+> <details><summary>Answer</summary>
+>
+> **ABCD**.
+>
+> </details>
 
-> [!question] (Single-choice) Which service runs containers without creating or managing server clusters and is billed by second?
+> [!IMPORTANT]
+> **(Single-choice) Which service runs containers without creating or managing server clusters and is billed by second?**
+>
 > A. CCE  B. CCI  C. SWR  D. ECS
 >
-> > [!success]- Answer
-> > **B — CCI** (serverless containers).
+> <details><summary>Answer</summary>
+>
+> **B — CCI** (serverless containers).
+>
+> </details>
 
-> [!question] (Single-choice) What is the maximum number of nodes in a single CCE cluster?
+> [!IMPORTANT]
+> **(Single-choice) What is the maximum number of nodes in a single CCE cluster?**
+>
 > A. 1,000  B. 5,000  C. 10,000  D. Unlimited
 >
-> > [!success]- Answer
-> > **C — 10,000**.
+> <details><summary>Answer</summary>
+>
+> **C — 10,000**.
+>
+> </details>
 
-> [!question] (Single-choice) Which of the following is a FaaS service on Huawei Cloud?
+> [!IMPORTANT]
+> **(Single-choice) Which of the following is a FaaS service on Huawei Cloud?**
+>
 > A. CCE  B. FunctionGraph  C. SWR  D. RFS
 >
-> > [!success]- Answer
-> > **B — FunctionGraph**.
+> <details><summary>Answer</summary>
+>
+> **B — FunctionGraph**.
+>
+> </details>
 
-> [!question] (Multiple-choice) Which are characteristics of microservices?
+> [!IMPORTANT]
+> **(Multiple-choice) Which are characteristics of microservices?**
+>
 > A. Small, single responsibility  B. Run in their own processes  C. Communicate via ESB with centralized governance  D. Independently deployable
 >
-> > [!success]- Answer
-> > **ABD**. An ESB and centralized governance are features of **SOA**.
+> <details><summary>Answer</summary>
+>
+> **ABD**. An ESB and centralized governance are features of **SOA**.
+>
+> </details>
 
-> [!question] (Single-choice) In the Agile Manifesto, which is valued more?
+> [!IMPORTANT]
+> **(Single-choice) In the Agile Manifesto, which is valued more?**
+>
 > A. Following a plan  B. Comprehensive documentation  C. Customer collaboration  D. Processes and tools
 >
-> > [!success]- Answer
-> > **C**. (Also individuals & interactions, working software, responding to change.)
+> <details><summary>Answer</summary>
+>
+> **C**. (Also individuals & interactions, working software, responding to change.)
+>
+> </details>
 
-> [!question] (Single-choice) Which open source project from Huawei is a batch scheduling engine?
+> [!IMPORTANT]
+> **(Single-choice) Which open source project from Huawei is a batch scheduling engine?**
+>
 > A. KubeEdge  B. Karmada  C. Volcano  D. Istio
 >
-> > [!success]- Answer
-> > **C — Volcano**. KubeEdge — edge, Karmada — multi-cloud.
-
-> [!question] (True/False) Microservices must be deployed using containers.
+> <details><summary>Answer</summary>
 >
-> > [!success]- Answer
-> > **False** — containers are convenient but not mandatory.
+> **C — Volcano**. KubeEdge — edge, Karmada — multi-cloud.
+>
+> </details>
+
+> [!IMPORTANT]
+> **(True/False) Microservices must be deployed using containers.**
+>
+>
+> <details><summary>Answer</summary>
+>
+> **False** — containers are convenient but not mandatory.
+>
+> </details>
 
 ---
 
 ## Exam Cheat Sheet
-> [!summary] Must-know
+> [!NOTE]
+> **Must-know**
+>
 > - **CCE**: orchestration, **Kubernetes + Docker**, networks in a **VPC**, **master HA** automatically, **kubectl**; **up to 10,000 nodes**; **Volcano +30%**; overlay **+30% vs Flannel**, underlay **≤ 5%** loss; Kunpeng, **GPU/Ascend**, VM + BMS; hardened runtime, image scanning
 > - **CCI**: **serverless containers**, **per-second** billing, starts in seconds, built-in scheduler, integration with **SWR**; kubectl / K8s API
 > - **SWR**: **Docker image** registry, push/pull via **console, Docker API, Docker CLI**; with CCE/CCI or standalone

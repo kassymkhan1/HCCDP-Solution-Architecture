@@ -1,38 +1,42 @@
 ---
 tags: [huawei, cloud, exam, chapter-4, storage, obs, evs, sfs]
-source: "[[4. Cloud Storage Solution Design.pdf]]"
+source: "4. Cloud Storage Solution Design.pdf"
 ---
 
 # Chapter 4 — Cloud Storage Solution Design
 
-> [!info] Источник
-> [[4. Cloud Storage Solution Design.pdf]] (42 стр.)
+> [!NOTE]
+> **Источник**
+>
+> [4. Cloud Storage Solution Design.pdf](<../Presentations/4. Cloud Storage Solution Design.pdf>) (42 стр.)
 > Номера страниц ниже — страницы PDF (ссылки открывают нужный слайд).
 
-> [!abstract] Что нужно уметь после главы
+> [!NOTE]
+> **Что нужно уметь после главы**
+>
 > 1. Функции и возможности **OBS** (бакеты, объекты, права, версии, классы хранения, lifecycle)
 > 2. Выбирать спецификации **EVS** и **SFS / SFS Turbo**
-> 3. Применять **5 принципов** проектирования к хранилищу (см. [[Chapter 1#4.2 ⭐ Пять принципов проектирования (Five Principles)]])
+> 3. Применять **5 принципов** проектирования к хранилищу (см. [Chapter 1](<Chapter 1.md#42--пять-принципов-проектирования-five-principles>))
 
 ## Содержание
-1. [[#1. Storage Service Overview]] — стр. 5–28
-   - [[#1.1 Обзор storage-сервисов Huawei Cloud]]
-   - [[#1.2 OBS — Object Storage Service]]
-   - [[#1.3 Права доступа в OBS]]
-   - [[#1.4 Versioning]]
-   - [[#1.5 Классы хранения OBS и Lifecycle]]
-   - [[#1.6 EVS — Elastic Volume Service]]
-   - [[#1.7 SFS — Scalable File Service]]
-2. [[#2. Five Principles of Storage Solution Design]] — стр. 30–36
-3. [[#3. Cloud Compute and Storage Service Practices]] — стр. 38
-4. [[#Quiz]] · [[#Шпаргалка перед экзаменом]]
+1. [1. Storage Service Overview](#1-storage-service-overview) — стр. 5–28
+   - [1.1 Обзор storage-сервисов Huawei Cloud](#11-обзор-storage-сервисов-huawei-cloud)
+   - [1.2 OBS — Object Storage Service](#12-obs--object-storage-service)
+   - [1.3 Права доступа в OBS](#13-права-доступа-в-obs)
+   - [1.4 Versioning](#14-versioning)
+   - [1.5 Классы хранения OBS и Lifecycle](#15-классы-хранения-obs-и-lifecycle)
+   - [1.6 EVS — Elastic Volume Service](#16-evs--elastic-volume-service)
+   - [1.7 SFS — Scalable File Service](#17-sfs--scalable-file-service)
+2. [2. Five Principles of Storage Solution Design](#2-five-principles-of-storage-solution-design) — стр. 30–36
+3. [3. Cloud Compute and Storage Service Practices](#3-cloud-compute-and-storage-service-practices) — стр. 38
+4. [Quiz](#quiz) · [Шпаргалка перед экзаменом](#шпаргалка-перед-экзаменом)
 
 ---
 
 ## 1. Storage Service Overview
 
 ### 1.1 Обзор storage-сервисов Huawei Cloud
-###### [[4. Cloud Storage Solution Design.pdf#page=5|Стр. 5]]
+###### [Стр. 5](<../Presentations/4. Cloud Storage Solution Design.pdf#page=5>)
 
 | Сервис | Тип | Что делает |
 |---|---|---|
@@ -47,15 +51,19 @@ source: "[[4. Cloud Storage Solution Design.pdf]]"
 
 Протоколы доступа: **SFS → NFS/CIFS**, **OBS → OBS API (REST/HTTP)**, **EVS → подключается как диск** к серверу.
 
-> [!tip] Как запомнить
+> [!TIP]
+> **Как запомнить**
+>
 > **Block = EVS** (диск одного сервера) · **File = SFS** (общая папка многих серверов) · **Object = OBS** (бакет через API/Интернет)
 
 ---
 
 ### 1.2 OBS — Object Storage Service
-###### [[4. Cloud Storage Solution Design.pdf#page=6|Стр. 6–11]]
+###### [Стр. 6–11](<../Presentations/4. Cloud Storage Solution Design.pdf#page=6>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **OBS** — безопасное, высоконадёжное объектное хранилище для **недорогого хранения огромных объёмов** данных.
 
 #### Ключевые характеристики (стр. 6)
@@ -74,7 +82,9 @@ source: "[[4. Cloud Storage Solution Design.pdf]]"
 - **Object** — **логическая единица хранения** OBS
 - Рекомендации: в один бакет класть объекты **с одинаковыми атрибутами / одного сервиса** → назначать им **единые политики управления**
 
-> [!important] Из чего состоит объект
+> [!IMPORTANT]
+> **Из чего состоит объект**
+>
 > | Часть | Описание |
 > |---|---|
 > | **Key** | Имя объекта; **уникально в пределах бакета** — однозначно идентифицирует объект |
@@ -84,7 +94,7 @@ source: "[[4. Cloud Storage Solution Design.pdf]]"
 #### Надёжность и доступность (стр. 9)
 **Reliability 99.9999999999 % (12 nines)**, **availability 99.995 %**
 
-![[Chapter 3-1796190353995.webp|457]]
+![Chapter 3-1796190353995](<../assets/Chapter-3-1796190353995.webp>)
 
 | Уровень | Угроза | Механизм защиты |
 |---|---|---|
@@ -112,9 +122,11 @@ OBS используется для хранения резервных копи
 ---
 
 ### 1.3 Права доступа в OBS
-###### [[4. Cloud Storage Solution Design.pdf#page=12|Стр. 12–15]]
+###### [Стр. 12–15](<../Presentations/4. Cloud Storage Solution Design.pdf#page=12>)
 
-> [!important] По умолчанию
+> [!IMPORTANT]
+> **По умолчанию**
+>
 > Бакеты и объекты OBS **private** — доступны **только владельцу**. Другим пользователям права нужно **выдать явно**.
 
 #### Bucket Policies (стр. 12)
@@ -161,7 +173,9 @@ OBS используется для хранения резервных копи
 - Действителен, **только пока валидны AK/SK**, которыми он подписан
 - Пользователь выполняет **указанные операции** только в течение срока действия
 
-> [!tip] Что выбрать
+> [!TIP]
+> **Что выбрать**
+>
 > - Публичный доступ всем → **bucket policy (public read)**
 > - Доступ другому **аккаунту** → **ACL**
 > - Доступ IAM-пользователям / тонкие условия → **bucket policy / IAM**
@@ -170,7 +184,7 @@ OBS используется для хранения резервных копи
 ---
 
 ### 1.4 Versioning
-###### [[4. Cloud Storage Solution Design.pdf#page=17|Стр. 17–19]]
+###### [Стр. 17–19](<../Presentations/4. Cloud Storage Solution Design.pdf#page=17>)
 
 - По умолчанию в новых бакетах versioning **выключен** → новый объект **перезаписывает** старый
 - Если включён → OBS создаёт **уникальный version ID** для каждой загрузки
@@ -187,7 +201,7 @@ OBS используется для хранения резервных копи
 ---
 
 ### 1.5 Классы хранения OBS и Lifecycle
-###### [[4. Cloud Storage Solution Design.pdf#page=20|Стр. 20–24]]
+###### [Стр. 20–24](<../Presentations/4. Cloud Storage Solution Design.pdf#page=20>)
 
 #### Standard — когда подходит, а когда нет (стр. 20)
 | ✅ Подходит | ❌ Не подходит |
@@ -220,9 +234,11 @@ OBS используется для хранения резервных копи
 ---
 
 ### 1.6 EVS — Elastic Volume Service
-###### [[4. Cloud Storage Solution Design.pdf#page=25|Стр. 25–26]]
+###### [Стр. 25–26](<../Presentations/4. Cloud Storage Solution Design.pdf#page=25>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **EVS** предоставляет диски для ECS (и BMS) — это **обязательный** (mandatory) сервис для сервера.
 
 - **Single-AZ, три копии** (three-copy redundancy) → **надёжность 99.9999999 %** (**9 девяток**)
@@ -244,15 +260,19 @@ OBS используется для хранения резервных копи
 | Цена | $$$$ | $$$ | $$ | $ |
 | Сценарии | **Тяжёлые БД**, **HPC** file sharing; ультра-высокая полоса и минимальная задержка | **I/O-intensive** приложения, высокопроизводительные **системные диски**, core file sharing; mission-critical | **Большинство нагрузок**; лучшее соотношение цена/throughput | Entry-level; есть **burst** → нагрузки с нестабильным давлением, **boot disks** |
 
-> [!tip] Как запомнить
+> [!TIP]
+> **Как запомнить**
+>
 > Чем «круче» имя, тем выше IOPS: **High I/O (5K) < General Purpose SSD (20K) < Ultra-high I/O (50K) < Extreme SSD (128K)**
 
 ---
 
 ### 1.7 SFS — Scalable File Service
-###### [[4. Cloud Storage Solution Design.pdf#page=27|Стр. 27–28]]
+###### [Стр. 27–28](<../Presentations/4. Cloud Storage Solution Design.pdf#page=27>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **SFS** — надёжное высокопроизводительное **общее файловое хранилище** в Huawei Cloud; общий доступ для множества **ECS, BMS и контейнеров CCE / CCI**.
 
 - Протоколы **NFS** и **CIFS**
@@ -271,13 +291,13 @@ OBS используется для хранения резервных копи
 | Преимущество | Большая ёмкость, низкая цена | Низкая задержка, высокие IOPS | Большая ёмкость, низкая цена | Низкая задержка, выгодность | Высокие IOPS и плотность производительности |
 | Сценарии | Код, логи, file sharing, **enterprise OA** | Нагруженные сайты, CMS, рендеринг, AI training, OA | Enterprise OA, **репозитории кода** | **AI training, EDA, генетика, видеорендеринг** | **Автопилот (autonomous driving), AIGC, EDA в дизайне чипов** |
 
-> [!note]
+> [!NOTE]
 > Таблица на слайде свёрстана плотно; распределение колонок восстановлено по смыслу. Главное: **Standard = ёмкость и дешевизна**, **Performance = низкая задержка**, **HPC = максимальная пропускная способность (до 200 GB/s)**.
 
 ---
 
 ## 2. Five Principles of Storage Solution Design
-###### [[4. Cloud Storage Solution Design.pdf#page=30|Стр. 30–36]]
+###### [Стр. 30–36](<../Presentations/4. Cloud Storage Solution Design.pdf#page=30>)
 
 Пять принципов (используются во всей архитектуре): **Security · Reliability · Performance · Cost-effectiveness · Maintainability**
 
@@ -303,7 +323,9 @@ OBS используется для хранения резервных копи
 - **Включать versioning** для бакетов
 - **Делать бэкапы EVS и SFS**
 
-> [!warning] Не путать reliability и availability
+> [!WARNING]
+> **Не путать reliability и availability**
+>
 > | Сервис | Reliability (durability) | Availability SLA |
 > |---|---|---|
 > | EVS | 99.9999999 % (9) | 99.95 % |
@@ -339,55 +361,82 @@ OBS используется для хранения резервных копи
 ---
 
 ## 3. Cloud Compute and Storage Service Practices
-###### [[4. Cloud Storage Solution Design.pdf#page=38|Стр. 38]]
+###### [Стр. 38](<../Presentations/4. Cloud Storage Solution Design.pdf#page=38>)
 
 Типовая архитектура в регионе (cn-east-3):
 - **DNS → CDN** (статика из **OBS**)
 - **VPC**: подсети external access (**NAT Gateway**) → **front-end** (web-серверы) → **application** (app-серверы) → **data** (primary databases), в AZ 1
 - Задачи архитектора:
-  1. **Выбрать типы и спецификации ECS** для разных компонентов (см. [[Chapter 3]])
+  1. **Выбрать типы и спецификации ECS** для разных компонентов (см. [Chapter 3](<Chapter 3.md>))
   2. **Выбрать типы и спецификации storage-сервисов** (EVS / SFS / OBS)
 
 ---
 
 ## Quiz
-> [!question] (Single-choice) A company found in an annual audit that their OBS resources were over-budget. What can the company do to reduce costs?
+> [!IMPORTANT]
+> **(Single-choice) A company found in an annual audit that their OBS resources were over-budget. What can the company do to reduce costs?**
+>
 > A. Disable versioning for buckets.
 > B. Optimize access policies to grant only required permissions.
 > C. Configure lifecycle policies to transition objects to cost-effective storage classes.
 > D. Enable direct reading for buckets.
 >
-> > [!success]- Ответ
-> > **C**. Lifecycle-политики переводят объекты в более дешёвые классы (IA, Archive).
-> > A — отключение versioning не удаляет уже сохранённые версии (они продолжают тарифицироваться). B — про безопасность, не про стоимость. D — direct reading упрощает доступ к Archive, но сам по себе не снижает затраты.
+> <details><summary>Ответ</summary>
+>
+> **C**. Lifecycle-политики переводят объекты в более дешёвые классы (IA, Archive).
+> A — отключение versioning не удаляет уже сохранённые версии (они продолжают тарифицироваться). B — про безопасность, не про стоимость. D — direct reading упрощает доступ к Archive, но сам по себе не снижает затраты.
+>
+> </details>
 
-> [!question] (Single-choice) Which storage service should be used when multiple ECSs in different AZs need to share the same files via NFS?
+> [!IMPORTANT]
+> **(Single-choice) Which storage service should be used when multiple ECSs in different AZs need to share the same files via NFS?**
+>
 > A. EVS  B. OBS  C. SFS  D. DES
 >
-> > [!success]- Ответ
-> > **C — SFS** (NFS/CIFS, multi-instance shared storage).
-
-> [!question] (True/False) OBS cross-region replication can copy data to a bucket owned by another account.
+> <details><summary>Ответ</summary>
 >
-> > [!success]- Ответ
-> > **False** — cross-account replication **не поддерживается**.
+> **C — SFS** (NFS/CIFS, multi-instance shared storage).
+>
+> </details>
 
-> [!question] (Multiple-choice) Which elements make up an OBS bucket policy statement?
+> [!IMPORTANT]
+> **(True/False) OBS cross-region replication can copy data to a bucket owned by another account.**
+>
+>
+> <details><summary>Ответ</summary>
+>
+> **False** — cross-account replication **не поддерживается**.
+>
+> </details>
+
+> [!IMPORTANT]
+> **(Multiple-choice) Which elements make up an OBS bucket policy statement?**
+>
 > A. Principals  B. Actions  C. Resources  D. Conditions  E. Effects
 >
-> > [!success]- Ответ
-> > **ABCDE** — все пять.
+> <details><summary>Ответ</summary>
+>
+> **ABCDE** — все пять.
+>
+> </details>
 
-> [!question] (Single-choice) Which EVS disk type offers the lowest latency (≈200 μs) and up to 128,000 IOPS?
+> [!IMPORTANT]
+> **(Single-choice) Which EVS disk type offers the lowest latency (≈200 μs) and up to 128,000 IOPS?**
+>
 > A. High I/O  B. General Purpose SSD  C. Ultra-high I/O  D. Extreme SSD
 >
-> > [!success]- Ответ
-> > **D — Extreme SSD**.
+> <details><summary>Ответ</summary>
+>
+> **D — Extreme SSD**.
+>
+> </details>
 
 ---
 
 ## Шпаргалка перед экзаменом
-> [!summary] Must-know
+> [!NOTE]
+> **Must-know**
+>
 > - **Block = EVS**, **File = SFS** (NFS/CIFS), **Object = OBS** (REST API, Интернет)
 > - **CBR** — бэкап ECS/EVS · **SDRS** — cross-AZ DR, **RPO = 0**, синхронная репликация · **DSS** — выделенное хранилище · **DES** — перенос на физических дисках · **CSG** — шлюз для гибрида
 > - **OBS**: fully managed, неограниченная ёмкость, объект **≤ 48 TB**, reliability **12 девяток**, availability **99.995 %**

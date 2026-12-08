@@ -1,37 +1,41 @@
 ---
 tags: [huawei, cloud, exam, chapter-8, om, cloud-eye, apm, lts, aom, rfs]
-source: "[[8. Cloud O&M Solution Design.pdf]]"
+source: "8. Cloud O&M Solution Design.pdf"
 ---
 
 # Chapter 8 — Cloud O&M Solution Design
 
-> [!info] Источник
-> [[8. Cloud O&M Solution Design.pdf]] (47 стр.)
+> [!NOTE]
+> **Источник**
+>
+> [8. Cloud O&M Solution Design.pdf](<../Presentations/8. Cloud O&M Solution Design.pdf>) (47 стр.)
 > Номера страниц ниже — страницы PDF (ссылки открывают нужный слайд).
 
-> [!abstract] Что нужно уметь после главы
+> [!NOTE]
+> **Что нужно уметь после главы**
+>
 > 1. Понимать **многоуровневое O&M-решение** Huawei Cloud
 > 2. Знать функции, архитектуру и сценарии **Cloud Eye, APM, AOM, LTS**
 > 3. Понимать **automated O&M** (скрипты, задания, **RFS**)
 > 4. Уметь **различать** четыре O&M-сервиса и выбирать нужный
 
 ## Содержание
-1. [[#1. Huawei Cloud Multi-Dimensional O&M]] — стр. 5–10
-2. [[#2. Key O&M Services]] — стр. 12–38
-   - [[#2.1 Cloud Eye]]
-   - [[#2.2 APM — Application Performance Management]]
-   - [[#2.3 LTS — Log Tank Service]]
-   - [[#2.4 AOM — Application Operations Management]]
-   - [[#2.5 ⭐ Сравнение AOM, Cloud Eye, LTS, APM]]
-3. [[#3. O&M Solution Design and Practice]] — стр. 40–43
-4. [[#Quiz]] · [[#Шпаргалка перед экзаменом]]
+1. [1. Huawei Cloud Multi-Dimensional O&M](#1-huawei-cloud-multi-dimensional-om) — стр. 5–10
+2. [2. Key O&M Services](#2-key-om-services) — стр. 12–38
+   - [2.1 Cloud Eye](#21-cloud-eye)
+   - [2.2 APM — Application Performance Management](#22-apm--application-performance-management)
+   - [2.3 LTS — Log Tank Service](#23-lts--log-tank-service)
+   - [2.4 AOM — Application Operations Management](#24-aom--application-operations-management)
+   - [2.5 ⭐ Сравнение AOM, Cloud Eye, LTS, APM](#25--сравнение-aom-cloud-eye-lts-apm)
+3. [3. O&M Solution Design and Practice](#3-om-solution-design-and-practice) — стр. 40–43
+4. [Quiz](#quiz) · [Шпаргалка перед экзаменом](#шпаргалка-перед-экзаменом)
 
 ---
 
 ## 1. Huawei Cloud Multi-Dimensional O&M
 
 ### 1.1 Pain points облачного O&M
-###### [[8. Cloud O&M Solution Design.pdf#page=5|Стр. 5]]
+###### [Стр. 5](<../Presentations/8. Cloud O&M Solution Design.pdf#page=5>)
 
 | Проблема | Суть |
 |---|---|
@@ -39,9 +43,11 @@ source: "[[8. Cloud O&M Solution Design.pdf]]"
 | **Low observability, slow response** | Решение проблем зависит от **опыта** инженеров; много платформ и инструментов; зависимости, топология и логи **не управляются централизованно** |
 
 ### 1.2 ⭐ O&M Panorama — кто за что отвечает
-###### [[8. Cloud O&M Solution Design.pdf#page=7|Стр. 7–8]]
+###### [Стр. 7–8](<../Presentations/8. Cloud O&M Solution Design.pdf#page=7>)
 
-> [!important] Уровни мониторинга
+> [!IMPORTANT]
+> **Уровни мониторинга**
+>
 > | Вопрос | Уровень | Сервис |
 > |---|---|---|
 > | Как мониторить **бизнес-уровень**? (API, трейсы) | Application performance | **APM** — API performance monitoring, trace monitoring |
@@ -54,7 +60,7 @@ source: "[[8. Cloud O&M Solution Design.pdf]]"
 - **One-stop O&M**: **AOM + LTS + APM** — мониторинг ресурсов и производительности на всех уровнях: infrastructure (VM, диски, сети, контейнеры, кластеры) → platform software (ОС, БД, middleware, процессы) → application (микросервисы, производительность). Модель **IaaS/PaaS/SaaS**.
 
 ### 1.3 Сценарии
-###### [[8. Cloud O&M Solution Design.pdf#page=9|Стр. 9–10]]
+###### [Стр. 9–10](<../Presentations/8. Cloud O&M Solution Design.pdf#page=9>)
 
 **Scenario 1 — APM: ассоциативный анализ и поиск сбоев (стр. 9)**
 - **Application-centric**: связь сервисов, инстансов, хостов и middleware (модель Application → Component → Instance → Host)
@@ -73,9 +79,11 @@ source: "[[8. Cloud O&M Solution Design.pdf]]"
 ## 2. Key O&M Services
 
 ### 2.1 Cloud Eye
-###### [[8. Cloud O&M Solution Design.pdf#page=12|Стр. 12–14]]
+###### [Стр. 12–14](<../Presentations/8. Cloud O&M Solution Design.pdf#page=12>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **Cloud Eye** — **multi-dimensional resource monitoring** service: мониторинг ресурсов, правила алармов, обнаружение исключений, быстрая реакция на изменения.
 
 **Функции (стр. 12):** data collection → processing → storage → alarm notification → display
@@ -110,9 +118,11 @@ source: "[[8. Cloud O&M Solution Design.pdf]]"
 ---
 
 ### 2.2 APM — Application Performance Management
-###### [[8. Cloud O&M Solution Design.pdf#page=16|Стр. 16–21]]
+###### [Стр. 16–21](<../Presentations/8. Cloud O&M Solution Design.pdf#page=16>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **APM** обнаруживает и диагностирует проблемы live-сети в **distributed microservice architecture** для лучшего user experience.
 
 **Вызовы O&M (стр. 16):** много сервисов · сложные связи вызовов и скрытые проблемы производительности · плохой опыт → **высокий churn rate**
@@ -149,9 +159,11 @@ source: "[[8. Cloud O&M Solution Design.pdf]]"
 ---
 
 ### 2.3 LTS — Log Tank Service
-###### [[8. Cloud O&M Solution Design.pdf#page=23|Стр. 23–29]]
+###### [Стр. 23–29](<../Presentations/8. Cloud O&M Solution Design.pdf#page=23>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **LTS** собирает логи с **хостов и облачных сервисов**, анализирует большие объёмы в реальном времени → оптимизация доступности и производительности, решения в реальном времени, O&M, анализ трендов.
 
 **Функции (стр. 23):** источники — **ELB, ECS, container, open source** logs → log cleaning, real-time analysis, intelligent clustering, SQL engine →
@@ -182,7 +194,9 @@ source: "[[8. Cloud O&M Solution Design.pdf]]"
 - **Сбор и анализ**: логи **централизованно**; разработчики видят логи **без входа на сбойный сервер**
 - **Service optimization**: события и алармы (визиты, клики) → поиск bottleneck'ов → расширение или **downgrade** трафика
 
-> [!warning] ⭐ LTS vs CTS
+> [!WARNING]
+> **⭐ LTS vs CTS**
+>
 > | | **LTS** | **CTS** |
 > |---|---|---|
 > | Фокус | Централизованное **управление, анализ и поиск логов** | **Аудит и compliance операций** с облачными ресурсами |
@@ -195,9 +209,11 @@ source: "[[8. Cloud O&M Solution Design.pdf]]"
 ---
 
 ### 2.4 AOM — Application Operations Management
-###### [[8. Cloud O&M Solution Design.pdf#page=31|Стр. 31–38]]
+###### [Стр. 31–38](<../Presentations/8. Cloud O&M Solution Design.pdf#page=31>)
 
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **AOM** мониторит **сотни метрик** облачных сервисов в реальном времени, обнаруживает алармы **хостов и процессов**, поддерживает **association analysis** и поиск по логам. Обслуживает ресурсы, приложения и user experience — для IT-менеджеров, O&M и разработчиков.
 
 **Функции (стр. 31):** application monitoring · host monitoring · **auto application discovery** · dashboard · alarm management · log management
@@ -224,11 +240,13 @@ source: "[[8. Cloud O&M Solution Design.pdf]]"
 ---
 
 ### 2.5 ⭐ Сравнение AOM, Cloud Eye, LTS, APM
-###### [[8. Cloud O&M Solution Design.pdf#page=35|Стр. 35–36]]
+###### [Стр. 35–36](<../Presentations/8. Cloud O&M Solution Design.pdf#page=35>)
 
 **Общее:** все четыре **мониторят производительность приложений** (response time, throughput, error rate) и **отправляют алармы** по порогам.
 
-> [!important] Различия
+> [!IMPORTANT]
+> **Различия**
+>
 > | Сервис | Фокус | Какие данные |
 > |---|---|---|
 > | **AOM** | Мониторинг приложений, **comprehensive operations management**, **automated O&M** | Метрики производительности **приложений** |
@@ -236,16 +254,20 @@ source: "[[8. Cloud O&M Solution Design.pdf]]"
 > | **LTS** | **Единое управление и анализ логов** | **Логи** приложений (сбор, хранение, поиск, анализ) |
 > | **Cloud Eye** | Производительность и алармы **облачных ресурсов** | Метрики **облачных ресурсов** |
 
-> [!tip] Как запомнить
+> [!TIP]
+> **Как запомнить**
+>
 > **Cloud Eye** — «глаз» на ресурсы (ECS, EVS, VPC). **AOM** — «диспетчер» приложений и O&M. **APM** — «микроскоп» трейсов и кода. **LTS** — «архив» логов. **CTS** — «журнал аудита» операций.
 
 ---
 
 ## 3. O&M Solution Design and Practice
-###### [[8. Cloud O&M Solution Design.pdf#page=40|Стр. 40–43]]
+###### [Стр. 40–43](<../Presentations/8. Cloud O&M Solution Design.pdf#page=40>)
 
 ### 3.1 Game App Monitoring (стр. 40)
-> [!example] AOM + APM для игр
+> [!NOTE]
+> **AOM + APM для игр**
+>
 > **Pain points:** как собирать **50+ метрик на узел за секунды**? как настроить алармы на ключевые метрики (сеть, **packet loss**)? как быстро найти сбой при аларме?
 > **Решение AOM + APM:** анализ алармов, логов, производительности, **full-link tracing**; мониторинг **200+ метрик за секунды**; связь хостов, приложений и middleware (**Redis, MySQL, MongoDB**); **пакетная** настройка правил порогов
 > **Benefits:** one-stop готовая платформа мониторинга/алармов · метрики ресурсов, приложений, middleware за секунды · real-time пороги и уведомления · association analysis
@@ -256,7 +278,9 @@ source: "[[8. Cloud O&M Solution Design.pdf]]"
 - **Job management** — создание/выполнение/изменение заданий на хостах
 
 ### 3.3 ⭐ RFS — Resource Formation Service (стр. 42)
-> [!important] Определение
+> [!IMPORTANT]
+> **Определение**
+>
 > **RFS** автоматически создаёт облачные ресурсы **пакетами** — эффективно, безопасно, **согласованно** (Infrastructure as Code).
 
 1. Описать параметры в шаблоне **HCL** (Terraform): **.tf, .tf.json или .zip**
@@ -273,54 +297,91 @@ source: "[[8. Cloud O&M Solution Design.pdf]]"
 ---
 
 ## Quiz
-> [!question] (Multiple-choice) A customer deploys their service system on Huawei Cloud and now plans to deploy an O&M system. Which of the following services are recommended?
+> [!IMPORTANT]
+> **(Multiple-choice) A customer deploys their service system on Huawei Cloud and now plans to deploy an O&M system. Which of the following services are recommended?**
+>
 > A. Application Operations Management (AOM)
 > B. Application Performance Management (APM)
 > C. Log Tank Service (LTS)
 > D. Data Encryption Workshop (DEW)
 >
-> > [!success]- Ответ
-> > **ABC**. DEW — сервис **шифрования** (безопасность данных), не O&M.
+> <details><summary>Ответ</summary>
+>
+> **ABC**. DEW — сервис **шифрования** (безопасность данных), не O&M.
+>
+> </details>
 
-> [!question] (Single-choice) How long can Cloud Eye retain metric data, and for what period can it be viewed on the console?
+> [!IMPORTANT]
+> **(Single-choice) How long can Cloud Eye retain metric data, and for what period can it be viewed on the console?**
+>
 > A. 1 year / 1 month  B. 5 years / 6 months  C. 6 months / 5 years  D. Forever / 1 year
 >
-> > [!success]- Ответ
-> > **B** — хранение **до 5 лет**, в консоли — **последние 6 месяцев**. Агрегация — каждые **5 минут**.
+> <details><summary>Ответ</summary>
+>
+> **B** — хранение **до 5 лет**, в консоли — **последние 6 месяцев**. Агрегация — каждые **5 минут**.
+>
+> </details>
 
-> [!question] (Single-choice) Which service is designed for audit and compliance of cloud resource operations?
+> [!IMPORTANT]
+> **(Single-choice) Which service is designed for audit and compliance of cloud resource operations?**
+>
 > A. LTS  B. AOM  C. CTS  D. APM
 >
-> > [!success]- Ответ
-> > **C — CTS**. LTS — анализ логов и troubleshooting.
+> <details><summary>Ответ</summary>
+>
+> **C — CTS**. LTS — анализ логов и troubleshooting.
+>
+> </details>
 
-> [!question] (Single-choice) A developer needs to locate a performance bottleneck in code across microservices without modifying code. Which service?
+> [!IMPORTANT]
+> **(Single-choice) A developer needs to locate a performance bottleneck in code across microservices without modifying code. Which service?**
+>
 > A. Cloud Eye  B. APM  C. LTS  D. RFS
 >
-> > [!success]- Ответ
-> > **B — APM**: non-intrusive агенты + **full-link (distributed) tracing**.
+> <details><summary>Ответ</summary>
+>
+> **B — APM**: non-intrusive агенты + **full-link (distributed) tracing**.
+>
+> </details>
 
-> [!question] (Multiple-choice) Where can LTS transfer logs?
+> [!IMPORTANT]
+> **(Multiple-choice) Where can LTS transfer logs?**
+>
 > A. OBS  B. DIS  C. DMS (Kafka)  D. EVS
 >
-> > [!success]- Ответ
-> > **ABC**. OBS — холодное хранение, DIS — к EI, DMS — real-time consumption.
+> <details><summary>Ответ</summary>
+>
+> **ABC**. OBS — холодное хранение, DIS — к EI, DMS — real-time consumption.
+>
+> </details>
 
-> [!question] (Single-choice) Which template formats does RFS accept?
+> [!IMPORTANT]
+> **(Single-choice) Which template formats does RFS accept?**
+>
 > A. .yaml only  B. .tf, .tf.json, .zip (HCL)  C. .json (CloudFormation)  D. .sh scripts
 >
-> > [!success]- Ответ
-> > **B**.
-
-> [!question] (True/False) Cloud Eye must be manually enabled before it starts monitoring ECS metrics.
+> <details><summary>Ответ</summary>
 >
-> > [!success]- Ответ
-> > **False** — Cloud Eye **автоматически** включён для всех пользователей. (Для метрик ОС — memory, disk — ставится **agent**.)
+> **B**.
+>
+> </details>
+
+> [!IMPORTANT]
+> **(True/False) Cloud Eye must be manually enabled before it starts monitoring ECS metrics.**
+>
+>
+> <details><summary>Ответ</summary>
+>
+> **False** — Cloud Eye **автоматически** включён для всех пользователей. (Для метрик ОС — memory, disk — ставится **agent**.)
+>
+> </details>
 
 ---
 
 ## Шпаргалка перед экзаменом
-> [!summary] Must-know
+> [!NOTE]
+> **Must-know**
+>
 > - Pain points: сложные инструменты, **мало автоматизации**, **низкая observability**
 > - Panorama: **APM** — бизнес/API/трейсы · **AOM** — приложения, алармы, ресурсы, middleware · **Cloud Eye / CTS** — инфраструктура · **LTS** — логи
 > - **One-stop O&M = AOM + LTS + APM**

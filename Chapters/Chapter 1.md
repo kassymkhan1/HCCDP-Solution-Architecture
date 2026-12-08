@@ -1,26 +1,30 @@
 ---
 tags: [huawei, cloud, exam, chapter-1]
-source: "[[1. Architecture Design Methodology on Huawei Cloud.pdf]]"
+source: "1. Architecture Design Methodology on Huawei Cloud.pdf"
 ---
 
 # Chapter 1 — Architecture Design Methodology on Huawei Cloud
 
-> [!info] Source
-> [[1. Architecture Design Methodology on Huawei Cloud.pdf]] (42 pages)
+> [!NOTE]
+> **Source**
+>
+> [1. Architecture Design Methodology on Huawei Cloud.pdf](<../Presentations/1. Architecture Design Methodology on Huawei Cloud.pdf>) (42 pages)
 
-> [!abstract] What you should be able to explain after this chapter
+> [!NOTE]
+> **What you should be able to explain after this chapter**
+>
 > 1. Basic concepts of cloud computing
 > 2. Huawei Cloud infrastructure (Region, AZ)
 > 3. Driving forces of cloud migration (3 of them)
 > 4. The **five principles** of cloud architecture design
 
 ## Contents
-1. [[#1. Development and Key Features of Cloud Computing]] — pp. 5–8
-2. [[#2. Huawei Cloud Infrastructure]] — pp. 10–13
-3. [[#3. Major Driving Forces for Service Cloud Migration]] — pp. 15–18
-4. [[#4. Cloud Service Architecture Design Principles]] — pp. 20–30
-5. [[#5. Typical Scenario Requirements on the Cloud (Vmall)]] — pp. 32–39
-6. [[#Quiz]] · [[#Exam Cheat Sheet]]
+1. [1. Development and Key Features of Cloud Computing](#1-development-and-key-features-of-cloud-computing) — pp. 5–8
+2. [2. Huawei Cloud Infrastructure](#2-huawei-cloud-infrastructure) — pp. 10–13
+3. [3. Major Driving Forces for Service Cloud Migration](#3-major-driving-forces-for-service-cloud-migration) — pp. 15–18
+4. [4. Cloud Service Architecture Design Principles](#4-cloud-service-architecture-design-principles) — pp. 20–30
+5. [5. Typical Scenario Requirements on the Cloud (Vmall)](#5-typical-scenario-requirements-on-the-cloud-vmall) — pp. 32–39
+6. [Quiz](#quiz) · [Exam Cheat Sheet](#exam-cheat-sheet)
 
 ---
 
@@ -46,7 +50,7 @@ Non-virtualization → **Virtualization** → **Cloud** → **Cloud native**
 | 2015 | **OCI** and **CNCF** founded | Cloud native |
 | 2018 | **Kubernetes (K8s)** "graduates" from CNCF (graduation) | Cloud native |
 
-![[Chapter-1796101490534.webp|842]]
+![Chapter-1796101490534](<../assets/Chapter-1796101490534.webp>)
 
 ### 1.3 Deployment Models
 
@@ -56,13 +60,15 @@ Non-virtualization → **Virtualization** → **Cloud** → **Cloud native**
 | **Public cloud** | The cloud provider (Huawei Cloud, AWS, Azure…) | The public and enterprise customers |
 | **Hybrid cloud** | A combination of public + private | Looks **like a single cloud** from the outside |
 
-> [!tip] Key wording
+> [!TIP]
+> **Key wording**
+>
 > - Private — *owned and managed for exclusive use by a single organization*
 > - Public — *the provider owns and operates the infrastructure*
 > - Hybrid — *combination of public and private, viewed as a single cloud externally*
 
 ### 1.4 Huawei Cloud Stack (HCS) architecture
-![[Chapter-1796102033032.webp|616|533x400]]
+![Chapter-1796102033032](<../assets/Chapter-1796102033032.webp>)
 
 ### 1.5 Service Models: IaaS, PaaS, SaaS
 A 9-layer stack (bottom to top): **Networking → Storage → Servers → Virtualization → OS → Middleware → Operating environment (Runtime) → Data → Applications**
@@ -85,7 +91,7 @@ A 9-layer stack (bottom to top): **Networking → Storage → Servers → Virtua
 - **PaaS** — provides an **environment for developing and deploying** applications (e.g. CCE, RDS). The user handles only data and the application.
 - **SaaS** — **application as a service** (e.g. WeLink, email). The user simply uses it.
 
-![[Chapter-1796102669927.webp|616]]
+![Chapter-1796102669927](<../assets/Chapter-1796102669927.webp>)
 
 ### 1.6 Cloud Computing Benefits
 Main idea: **focus on core business value and stop doing repetitive work**.
@@ -117,14 +123,18 @@ Main idea: **focus on core business value and stop doing repetitive work**.
 
 ### 2.2 Region and AZ — definitions (frequently on the exam!)
 
-> [!important] Region
+> [!IMPORTANT]
+> **Region**
+>
 > **Region** — a set of resources grouped **by geographic location**.
 > - Each region contains **one or more AZs**
 > - Regions are **completely isolated** from each other
 > - AZs within one region communicate over a **private network (LAN)**; AZs in **different** regions **cannot** communicate directly
 > - Example names: `CN East-Shanghai3`, `CN North-Beijing4`, `AF-Johannesburg1`
 
-> [!important] Availability Zone (AZ)
+> [!IMPORTANT]
+> **Availability Zone (AZ)**
+>
 > **AZ** — a geographic zone with **independent power and network** within one region.
 > - Usually an AZ = **a separate physical equipment room / data center**
 > - A region has **several AZs** (1 to n). If one AZ fails, the others keep working
@@ -196,13 +206,17 @@ The architecture must provide **high reliability, high security, consistency, co
 4. **Availability** — if one data center fails, the second continues working in real time
 5. **Maintainability** — on failure, the service recovers/switches over according to plan
 
-> [!note] Gartner: "No one size fits all" (Bimodal IT)
+> [!NOTE]
+> **Gartner: "No one size fits all" (Bimodal IT)**
+>
 > - **Systems of record** — traditional mode (Mode 1): **reliability** is required (ITIL, CMMI, COBIT), stronger governance
 > - **Systems of differentiation** — intermediate layer
 > - **Systems of innovation** — nonlinear mode (Mode 2): **instability is tolerated** (DevOps, automation, reuse), rapid changes
 
 ### 4.2 ⭐ The Five Design Principles
-> [!important] Remember: **S-R-P-C-M**
+> [!IMPORTANT]
+> **Remember: **S-R-P-C-M****
+>
 > **Security · Reliability · Performance · Cost-effectiveness · Maintainability**
 > These 5 principles apply **throughout the entire** solution design process.
 
@@ -227,7 +241,9 @@ The architecture must provide **high reliability, high security, consistency, co
 
 ### 4.4 Reliability / High Availability
 
-> [!important] Availability formula
+> [!IMPORTANT]
+> **Availability formula**
+>
 > $$\text{Availability} = \frac{MTBF}{MTBF + MTTR}$$
 > - **MTBF** (Mean Time Between Failures, "average lifetime") → reflects **Reliability** (service continuity)
 > - **MTTR** (Mean Time To Recover) → reflects **Maintainability** (speed of recovery)
@@ -277,7 +293,9 @@ The architecture must provide **high reliability, high security, consistency, co
 3. **Search for data characteristics and popularity, and design cache** — caching according to data characteristics (hot/cold)
 4. **Achieve system elasticity** — clusters + cloud features for rapid elasticity
 
-> [!tip] Key phrase
+> [!TIP]
+> **Key phrase**
+>
 > *Performance does not need to be extreme. Being slightly higher than the standard requirements is sufficient.*
 
 ---
@@ -298,7 +316,9 @@ The architecture must provide **high reliability, high security, consistency, co
 3. **Stay well informed of the system status through monitoring** — **monitoring is the foundation** of efficient O&M
 4. **Focus on applications instead of infrastructure** — use cloud capabilities and focus on the core business
 
-> [!tip] *A good architecture should be easy to implement and maintain.*
+> [!TIP]
+> ***A good architecture should be easy to implement and maintain.***
+>
 
 ### 4.8 When are the principles applied?
 At **two stages**: **Architecture design** and **Architecture acceptance** — open questions are resolved using the principles.
@@ -320,7 +340,9 @@ At **two stages**: **Architecture design** and **Architecture acceptance** — o
 | **Open system** | External participants work through **APIs** (open gateway) |
 | **Common services** | RPC framework, message bus, monitoring, configuration center |
 
-> [!important] Messaging
+> [!IMPORTANT]
+> **Messaging**
+>
 > - **RPC framework** — **synchronous** communication between applications (efficient governance)
 > - **Message bus** — **asynchronous** messages (performance and reliability)
 
@@ -362,9 +384,9 @@ Register/Log in → Browse & Buy → Order & Pay → Manage orders → Sharing/E
 | **Big data / AI** | CDM, DLF, **MRS**, **DWS**, HBase, ELK, **ModelArts** (recommendation model), DLV |
 | **Monitoring & O&M** | **Cloud Eye**, **LTS**, **CTS**, **AOM**, **SMN** |
 
-![[Chapter-1796104975084.webp|612]]
+![Chapter-1796104975084](<../assets/Chapter-1796104975084.webp>)
 
-![[Chapter-1796104993317.webp|621]]
+![Chapter-1796104993317](<../assets/Chapter-1796104993317.webp>)
 
 ### 5.6 Final reference architecture (p. 39)
 **DNS → CDN → Region (CN East-Shanghai3) → VPC**, deployed across **2 AZs**:
@@ -375,28 +397,37 @@ Register/Log in → Browse & Buy → Order & Pay → Manage orders → Sharing/E
 - DB: **Primary in AZ1, Standby in AZ2**; **Cache** in each AZ
 - **OBS** accessed via **VPC Endpoint** (no Internet egress)
 
-> [!success] How this maps to the 5 principles
+> [!TIP]
+> **How this maps to the 5 principles**
+>
 > - **Reliability**: 2 AZs, primary/standby DB, ELB, no SPOF
 > - **Performance**: CDN, cache, Auto Scaling
 > - **Security**: subnet separation, NAT, VPC Endpoint
 > - **Cost**: AS — pay only for actual load
 > - **Maintainability**: standard managed services, monitoring
 
-![[Chapter-1796105080776.webp|639]]
+![Chapter-1796105080776](<../assets/Chapter-1796105080776.webp>)
 
 ---
 
 ## Quiz
-> [!question] (Multiple-choice) After a service system is deployed on Huawei Cloud, in which aspects can we evaluate and optimize it?
+> [!IMPORTANT]
+> **(Multiple-choice) After a service system is deployed on Huawei Cloud, in which aspects can we evaluate and optimize it?**
+>
 > A. Reliability  B. Performance  C. Security  D. Maintainability
 >
-> > [!success]- Answer
-> > **ABCD** — all of the above (these are 4 of the 5 principles; the fifth is Cost-effectiveness).
+> <details><summary>Answer</summary>
+>
+> **ABCD** — all of the above (these are 4 of the 5 principles; the fifth is Cost-effectiveness).
+>
+> </details>
 
 ---
 
 ## Exam Cheat Sheet
-> [!summary] Must-know
+> [!NOTE]
+> **Must-know**
+>
 > - **3 deployment models**: Private / Public / Hybrid (hybrid = looks like a single cloud)
 > - **3 service models**: IaaS (compute+storage) / PaaS (development environment) / SaaS (application)
 > - **Region** — geographically isolated; **AZ** — independent power and network, communication within a region over a private network
